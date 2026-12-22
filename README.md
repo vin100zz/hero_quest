@@ -13,16 +13,27 @@ Un jeu d’exploration de donjon en solo, en français, sur ordinateur et télé
 3. Attaquez un adversaire adjacent ou choisissez **Fouiller** pour chercher des pièges, des trésors ou des portes secrètes. Vous pouvez aussi agir avant de vous déplacer.
 4. Choisissez **Fin du tour** pour laisser jouer les monstres découverts.
 
-## Jouer hors ligne
+## Installer et jouer hors ligne
 
-Téléchargez [index.html](https://raw.githubusercontent.com/vin100zz/hero_quest/main/index.html) et ouvrez le fichier dans un navigateur moderne. Les images, la police et le code sont intégrés. Aucun serveur ni outil de compilation n’est nécessaire. Recharger la page relance la partie. Cette version ne propose pas encore d’installation PWA ni de sauvegarde persistante.
+Ouvrez [la Crypte de cristal](https://vin100zz.github.io/hero_quest/) avec une connexion Internet.
+
+- **Ordinateur et Android** — Dans Chrome ou Edge, ouvrez **Pause → Installer le jeu**. Si le navigateur ne propose pas directement l’installation, suivez les indications affichées.
+- **iPhone et iPad** — Dans Safari, ouvrez **Partager → Sur l’écran d’accueil**, activez **Ouvrir comme app web** si proposé, puis touchez **Ajouter**. Consultez le [guide Apple](https://support.apple.com/fr-fr/guide/iphone/iphea86e5236/ios).
+
+Lancez le jeu depuis son icône une première fois avec Internet. Attendez la mention **Prêt hors ligne** dans **Pause** avant de passer en mode avion. Vous pouvez aussi jouer hors ligne depuis le navigateur qui a mis le jeu en cache.
+
+## Reprendre une partie
+
+Chaque action enregistre la partie sur cet appareil, y compris les résultats des dés avant leur animation. Rouvrez le jeu pour reprendre avec les mêmes points de vie, les mêmes cartes et les mêmes salles découvertes. **Pause** indique l’heure de sauvegarde. **Nouvelle partie** demande confirmation avant de remplacer la progression.
+
+La sauvegarde dépend du profil du navigateur ou de l’application installée. Commencez la partie dans la version que vous comptez utiliser. Il n’y a pas de synchronisation entre appareils. La navigation privée ou l’effacement des données du site peuvent entraîner la perte de la partie.
 
 ## Développement
 
-Avec Node.js, lancez les tests depuis la racine du dépôt.
+Sans compilation, servez la racine du dépôt sur `localhost` pour activer le service worker. Le fichier `index.html` reste jouable seul. Avec Node.js 20 ou plus récent, lancez les tests depuis la racine du dépôt.
 
 ```sh
-node --test tests/dice.test.mjs tests/exploration.test.mjs
+node --test tests/dice.test.mjs tests/exploration.test.mjs tests/pwa.test.mjs
 ```
 
-GitHub Pages publie directement la racine de la branche `main`. Les [règles et choix de conception](ANALYSE.md) et les [ressources graphiques](ILLUSTRATIONS.md) sont documentés dans le dépôt.
+GitHub Pages publie directement la racine de la branche `main`. Lors de toute modification de `index.html`, du manifeste ou des icônes, incrémentez la version du cache dans `sw.js`. Les [règles et choix de conception](ANALYSE.md) et les [ressources graphiques](ILLUSTRATIONS.md) sont documentés dans le dépôt.

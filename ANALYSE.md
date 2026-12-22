@@ -92,7 +92,7 @@ Exécuter `node --test tests/dice.test.mjs tests/exploration.test.mjs` pour cont
 
 Les adversaires découverts jouent successivement lorsque le joueur termine son tour. Le [résumé des actions](apercus/mobile-adversaires.png) indique les conséquences même si la caméra regarde ailleurs. Le journal reste accessible dans Pause. Sur [ordinateur](apercus/bureau-salle.png), le panneau latéral montre leur rôle et leur vie après leur apparition.
 
-La démonstration choisit les trajets des monstres par le plus court chemin libre. Les torches et les cristaux de décor n’ont pas d’effet. La quête s’arrête au cristal ou à la défaite de Lyra. La version installable et la sauvegarde persistante restent à développer.
+La démonstration choisit les trajets des monstres par le plus court chemin libre. Les torches et les cristaux de décor n’ont pas d’effet. La quête s’arrête au cristal ou à la défaite de Lyra. La [version installable](README.md) conserve la partie sur l’appareil.
 
 ## Lisibilité sur téléphone
 
@@ -126,17 +126,17 @@ Un point à clarifier avant de figer les règles est la défense des héros. La 
 
 ## Architecture de la PWA
 
-**Un moteur local en TypeScript** reçoit une commande, valide sa légalité et produit un nouvel état et des événements. Le rendu peut rester en HTML et CSS pour les boutons et les cases, avec une couche SVG pour les chemins. La caméra transforme les coordonnées du plateau en positions à l’écran et inversement. La salle centrale couvre les colonnes 11 à 16 et les lignes 8 à 12 en comptant à partir de 1. La position d’un mur ou d’un piège vient des données de quête, sans dépendre des pixels de l’image.
+**Le moteur local en JavaScript** traite les actions dans la page du jeu. Le rendu combine HTML, CSS et SVG. La caméra transforme les coordonnées du plateau en positions à l’écran et inversement. La salle centrale couvre les colonnes 11 à 16 et les lignes 8 à 12 en comptant à partir de 1. La position d’un mur ou d’un piège vient des données de quête, sans dépendre des pixels de l’image.
 
 **Une quête en données** contient le terrain, les passages, le mobilier, les apparitions, les déclencheurs, l’objectif et les récompenses. Conserver à part l’état révélé au joueur. Pour le solo, attribuer à chaque adversaire un comportement local, avec des règles de déplacement, de portée et de choix d’action reproductibles. Le journal explique la décision. Aucun service distant n’est nécessaire pendant une partie.
 
 | Moment | Comportement attendu |
 |---|---|
 | Première visite connectée | Servir en HTTPS, déclarer le manifeste et les icônes. Le service worker met en cache la coque du jeu, la police, les dessins et les données de la quête. Afficher « Prêt hors ligne » après vérification de toutes les ressources. Voir [installation](https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable) et [cache des PWA](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Caching) sur MDN. |
-| Chaque décision validée | Écrire dans une transaction [IndexedDB](https://developer.mozilla.org/fr/docs/Web/API/IndexedDB_API) la version de quête, le tour, les positions, les effets, les secrets révélés, les tirages, les inventaires et la dernière commande. Rendre un jet récupérable avant son animation. |
-| Réouverture en mode avion | Charger le jeu depuis le cache et restaurer le dernier état valide. Un arrêt après un jet doit rendre le même résultat. En cas d’écriture impossible, prévenir le joueur et proposer l’export. |
-| Changement de version | Télécharger les ressources dans un second cache. Migrer une copie de la sauvegarde et conserver la précédente jusqu’à validation. Proposer le redémarrage entre deux parties. |
-| Changement d’appareil | Exporter puis importer une sauvegarde JSON versionnée et contrôlée. Demander la persistance du stockage si disponible. Une suppression des données du site peut effacer la partie. Voir [quotas et éviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria). |
+| Chaque décision validée | L’état versionné tient dans quelques kilo-octets. Une écriture synchrone dans `localStorage` conserve le tour, les positions, les effets, les secrets, la pioche, les inventaires et les événements en attente avant leur animation. La clé inclut le chemin du projet. |
+| Réouverture en mode avion | Le service worker sert le jeu depuis le cache. Le moteur valide la sauvegarde et restaure les choix obligatoires et les lancers en cours. Une copie précédente sert de secours. Si le stockage est bloqué, le jeu le signale et reste jouable. |
+| Changement de version | Le nouveau service worker prépare un cache séparé. Il attend la réussite du téléchargement complet avant de prendre le relais et de retirer l’ancien cache de ce projet. La partie en cours reste ouverte. |
+| Changement d’appareil | La sauvegarde reste locale. La suppression des données du site peut effacer la partie. Voir [quotas et éviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria). |
 
 ## Premier jalon recommandé
 

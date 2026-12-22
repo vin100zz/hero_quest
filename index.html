@@ -1,5 +1,11 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#201d47"><title>HeroQuest · Crypte de cristal</title>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="La Crypte">
+<link rel="icon" type="image/png" href="./icons/192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <style>
 body{margin:0;min-height:100svh;display:grid;align-items:center;background:radial-gradient(ellipse at center,#474893,transparent 71%),linear-gradient(135deg,#161338,#292557);padding:16px;box-sizing:border-box}
 body #hq-demo>section{min-height:0}button{cursor:pointer}
@@ -279,6 +285,13 @@ body .hq .end{min-height:44px;font-size:17px;padding:6px 8px 10px}
 .hq .history{text-align:left}
 .hq .history div+div{padding-top:8px;border-top:1px solid #5b5694}
 .hq .window .yellow{color:#ffde64}
+.hq .window .progress{gap:5px;text-align:left}
+.hq .progress .line{font-size:15px}
+.hq .progress output{color:#a7ffd9;text-align:right}
+.hq .window .install{--hi:#37cdb5;--lo:#108e88}
+.hq .install[hidden]{display:none}
+.hq .window .restart{min-height:44px;color:#ffddaa;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.hq .window .help{line-height:1.45;text-align:left;color:#eef3ff}
 @container(min-width:700px){
   .hq .buttons{grid-template-columns:repeat(2,1fr);gap:11px}
   .hq .cmd{height:77px;font-size:16px}
@@ -318,6 +331,54 @@ body .hq .end{min-height:44px;font-size:17px;padding:6px 8px 10px}
 <script>
 (()=>{
 const root=document.getElementById('hq-demo');
+const standalone=matchMedia('(display-mode: standalone)');
+let installed=standalone.matches||navigator.standalone,installPrompt=null,offlineReady=false;
+let offlineStatus='Préparation…';
+function updateAppStatus(){
+  const label=offlineReady?(navigator.onLine?'Prêt hors ligne':'Hors connexion'):offlineStatus;
+  root.querySelectorAll('[data-offline]').forEach(node=>node.textContent=label);
+  root.querySelectorAll('[data-do="install"]').forEach(node=>node.hidden=!!installed);
+}
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  installPrompt=event;
+  updateAppStatus();
+});
+window.addEventListener('appinstalled',()=>{
+  installed=true;installPrompt=null;updateAppStatus();
+});
+async function prepareOffline(){
+  if(location.protocol==='file:')offlineStatus='Fichier local';
+  else if(!('serviceWorker' in navigator)||!('caches' in window))offlineStatus='Hors ligne indisponible';
+  else{
+    try{
+      const sw=navigator.serviceWorker;
+      let worker=sw.controller;
+      if(worker?.scriptURL!==new URL('./sw.js',window.location.href).href){
+        const registration=await sw.register('./sw.js',{updateViaCache:'none'});
+        worker=registration.active||registration.waiting||registration.installing;
+        if(!worker||worker.state==='redundant')throw new Error();
+        if(worker.state!=='activated'){
+          await new Promise((resolve,reject)=>worker.addEventListener('statechange',()=>{
+            if(worker.state==='redundant')reject();
+            if(worker.state==='activated')resolve();
+          }));
+        }
+      }
+      offlineReady=await new Promise(resolve=>{
+        const channel=new MessageChannel();
+        const timeout=setTimeout(()=>resolve(false),15000);
+        channel.port1.onmessage=e=>{clearTimeout(timeout);channel.port1.close();resolve(e.data)};
+        worker.postMessage('offline-check',[channel.port2]);
+      });
+      if(!offlineReady)offlineStatus='Cache incomplet';
+    }catch{offlineStatus='Hors ligne indisponible'}
+  }
+  updateAppStatus();
+}
+window.addEventListener('online',()=>offlineReady?updateAppStatus():prepareOffline());
+window.addEventListener('offline',updateAppStatus);
+prepareOffline();
 const shapes={
  coins:'<g fill="#ffa51b"><rect x="3" y="31" width="27" height="10" rx="4"/><rect x="3" y="23" width="27" height="10" rx="4"/><ellipse cx="16" cy="23" rx="13" ry="5" fill="#ffef80"/><circle cx="31" cy="26" r="14" fill="#ffdb3a"/><circle cx="31" cy="26" r="9" stroke="#dc7d15"/><path d="M31 19l5 7-5 7-5-7Z" fill="#fff49e" stroke="none"/></g><path fill="#fff79d" stroke="#7d4518" stroke-width="1.5" d="M15 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>',
  warn:'<path fill="#ffbd2e" d="M20 6q4-6 8 0l17 31q2 6-5 6H8q-7 0-5-6Z"/><path stroke-width="6" d="M24 17v9m0 8v.1"/>',
@@ -456,8 +517,75 @@ const square=(a,k,alt)=>btn(a,ico(k),'smallbtn',alt);
 const face=n=>'<span class="portrait p'+n+' now">'+sprite(n)+'</span>';
 const clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
 const parties={};
+// Une copie complète tient dans quelques ko. L'écriture synchrone précède le
+// rendu du jet, y compris si l'application est fermée pendant l'animation.
+function validGame(data){
+  if(data?.version!==5)return false;
+  const all=(a,test)=>Array.isArray(a)&&a.every(test);
+  const natural=n=>Number.isSafeInteger(n)&&n>=0;
+  const cell=p=>natural(p)&&p<W*H;
+  const safeText=t=>typeof t==='string'&&!/[<>]/.test(t);
+  const roll=a=>all(a,v=>natural(v)&&v>=1&&v<=6)&&a.length<=3;
+  const actor=n=>n===0||natural(n)&&n>=4&&n<data.pos.length;
+  const validEvent=r=>{
+    if(r?.kind==='move')return roll(r.values)&&r.values.length===2;
+    if(r?.kind==='test')return roll(r.values)&&[r.title,r.summary,r.detail].every(safeText);
+    if(r?.kind==='card')return [r.title,r.detail,r.icon].every(safeText)&&Object.hasOwn(shapes,r.icon);
+    return r?.kind==='combat'&&actor(r.attacker)&&actor(r.defender)&&roll(r.attack)&&roll(r.defence)
+      &&[r.before,r.after,r.hits,r.blocks,r.damage].every(natural);
+  };
+  const cards=makeDeck();
+  return all(data.pos,p=>p===-1||cell(p))&&cell(data.pos[0])&&data.pos.length>=6&&data.pos.length<=names.length
+    &&all(data.life,natural)&&data.life.length===data.pos.length
+    &&[data.round,data.steps,data.gold,data.potions].every(natural)
+    &&[data.act,data.tools,data.crystal,data.forceEnd].every(b=>typeof b==='boolean')
+    &&['idle','walk','attack'].includes(data.mode)
+    &&(data.movement===null||roll(data.movement)&&data.movement.length===2)
+    &&all(data.pending,validEvent)&&all(data.log,safeText)
+    &&all(data.met,n=>n!==0&&actor(n))&&(data.order===null||all(data.order,actor))
+    &&['seen','known','spent','pits','rubble','escape'].every(key=>all(data[key],cell))
+    &&['open','secrets','looted'].every(key=>all(data[key],natural))
+    &&all(data.deck,c=>cards.includes(c));
+}
+function createSlot(key){
+  let current=null,stamp='',warning='';
+  function read(){
+    try{
+      const raw=window.localStorage.getItem(key);
+      if(!raw)return null;
+      for(const value of [raw,window.localStorage.getItem(key+'.previous')]){
+        let record;
+        try{record=JSON.parse(value)}catch{continue}
+        if(!validGame(record?.game)||!Number.isSafeInteger(record.time))continue;
+        current=record;stamp=JSON.stringify(record.game);
+        warning=value===raw?'':'Copie précédente restaurée';
+        return JSON.parse(stamp);
+      }
+      warning='Sauvegarde illisible';
+    }catch{warning='Sauvegarde indisponible'}
+    return null;
+  }
+  function write(game,reset=false){
+    const next=JSON.stringify(game);
+    if(next===stamp&&!reset)return;
+    try{
+      const store=window.localStorage;
+      const record={time:Date.now(),game:JSON.parse(next)};
+      if(current&&!reset){
+        try{store.setItem(key+'.previous',JSON.stringify(current))}catch{}
+      }
+      store.setItem(key,JSON.stringify(record));
+      if(reset)store.removeItem(key+'.previous');
+      current=record;stamp=next;warning='';
+    }catch{warning='Partie non sauvegardée'}
+  }
+  return {read,write,get warning(){return warning},get time(){
+    return current?new Date(current.time).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'—';
+  }};
+}
 function setup(el,device){
  let s=initial(),modal='',info=0,msg='',focusBefore=null,options={dots:true};
+ let slot=null;
  let cam={x:13,y:9.5,size:0},previous=null,lens,world,notice='',timer;
  const pointers=new Map();
  let gesture=null, dragged=false,ignoreClick=false,touchHandled=false;
@@ -572,15 +700,18 @@ function setup(el,device){
      }
    });
  }
- function save(){
+ function save(reset=false){
+   slot?.write(s,reset);
+   if(slot?.warning)notice=slot.warning;
    parties[device]=s;
    window.openai?.setWidgetState?.({modelContent:{vue:device,mode:'solo'},privateContent:parties}).catch(()=>{});
  }
  function restore(saved){
    const prior=saved?.privateContent?.[device];
    const data=prior?.version===4?{...initial(),...prior,version:5}:prior;
-   if(data?.version===5&&data.pos?.length>=6&&data.life?.length===data.pos.length&&Array.isArray(data.pending)&&Array.isArray(data.known)){
+   if(validGame(data)){
      s=data;modal=s.pending.length?'dice':s.crystal?'win':!s.life[0]?(s.potions&&!s.declined?'revive':'loss'):s.escape.length?'escape':'';msg='';parties[device]=s;
+     cam={x:X(s.pos[0])+.5,y:Y(s.pos[0])+.5,size:0};previous=null;notice=slot?.warning||'';
    }
    render();
  }
@@ -957,7 +1088,22 @@ function setup(el,device){
       body=note('Lyra est à 0 PV. Utiliser une potion de soin maintenant ?')+pouch+btn('drink','Boire la potion','end')+btn('decline','Accepter la défaite','bluebtn');
     }else if(modal==='pause'){
       title='Pause';
-      body=team()+inset(row('Solo · Hors ligne','Manche '+s.round))+btn('journal','Journal de quête','bluebtn')+btn('reset','Rejouer la démo','bluebtn')+btn('close','Reprendre','end');
+      body=team()+'<div class="inset progress" role="status">'+
+        row('Manche '+s.round,'<output data-offline></output>')+
+        (slot?.warning?'<div class="warning">'+slot.warning+'</div>':row('Sauvegarde auto',slot?.time||'Session'))+'</div>'+
+        btn('close','Reprendre','end')+btn('journal','Journal de quête','bluebtn')+
+        btn('install','Installer le jeu','bluebtn install')+btn('new','Nouvelle partie','restart');
+    }else if(modal==='install'){
+      title='Installation';
+      const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+      const guide=window.location.protocol==='file:'?'Ouvre la version en ligne du jeu pour l’installer.':
+        apple?'Dans Safari, touche <b>Partager</b>, puis <b>Sur l’écran d’accueil</b>. Active <b>Ouvrir comme app web</b> si nécessaire, puis touche <b>Ajouter</b>.':
+        /Android/.test(navigator.userAgent)?'Dans le menu ⋮ de Chrome, choisis <b>Ajouter à l’écran d’accueil</b>, puis <b>Installer</b>.':
+        'Dans Chrome ou Edge, utilise l’icône d’installation dans la barre d’adresse ou la commande d’installation du menu. Sur Mac, dans Safari, choisis <b>Fichier → Ajouter au Dock</b>.';
+      body='<div class="help">'+guide+'</div>'+inset('<div data-offline></div>'+note('Ouvre le jeu installé une première fois avec Internet et attends « Prêt hors ligne ». La partie reste sur cet appareil.'))+btn('pause','Retour','end');
+    }else if(modal==='new'){
+      title='Recommencer ?';
+      body=note('Ta sauvegarde de la manche '+s.round+' sera remplacée par une nouvelle partie.')+btn('pause','Garder ma partie','end')+btn('reset','Recommencer','bluebtn');
     }else if(modal==='journal'){
       title='Journal';
       body='<div class="inset history">'+s.log.map(t=>'<div>'+t+'</div>').join('')+'</div>'+btn('close','Retour au jeu','end');
@@ -1004,9 +1150,10 @@ function setup(el,device){
     const side='<div class="panel"><div class="line desktop"><span class="sub">Adversaires · IA</span>'+btn('journal',ico('book')+' Journal','center','Journal')+'</div><div class="desktop">'+team()+'</div>'+hint+
        btn('who'+a,face(a,'now')+'<span class="hero-info"><b>'+names[a]+'</b>'+bar(a)+'</span>'+stats(a),'person',names[a]+', fiche du héros')+
        '<div class="buttons">'+cmd('walk','boot','Bouger','',!!s.movement&&!s.steps)+cmd('attack','sword','Attaquer','red',!s.act)+cmd('search','search','Fouiller','green',!s.act)+cmd('bag','bag','Sac','violet',false)+'</div>'+
-       btn('pass','Fin du tour'+ico('next'),'end')+'<div class="foot desktop center">'+ico('ok')+'Solo · Hors ligne</div></div>';
+       btn('pass','Fin du tour'+ico('next'),'end')+'<div class="foot desktop center">Solo · <span data-offline></span></div></div>';
     const old=el.querySelector(':focus')?.dataset.do;
     el.innerHTML='<div class="game"><div style="display:contents" '+(modal?'inert':'')+'>'+field+side+'</div>'+popup()+'</div>';
+    updateAppStatus();
     bindCamera();
     animateRoll();
     clearTimeout(timer);
@@ -1025,29 +1172,34 @@ function setup(el,device){
      const finished=s.pending.shift();
      afterEffects();
      if(finished.kind==='move'&&cam.size<34)centerHero();
-     render();save();return;
+     save();render();return;
    }
    if(modal==='escape'){
      const to=Number(key.slice(4));
      if(!key.startsWith('exit')||!s.escape.includes(to))return;
      const from=s.pos[0];s.escape=[];s.pos[0]=to;reveal(to);
      if(trapAt(to)&&trapAt(to)!=='chest')trigger(to,from);else afterEffects();
-     render();save();return;
+     save();render();return;
    }
    if(modal==='revive'){
      if(key==='drink')potion();else if(key==='decline'){modal='loss';s.declined=true;s.order=null;s.escape=[]}else return;
-     render();save();return;
+     save();render();return;
    }
    if(key==='map'){toggleMap();return}
    if(key==='home'){centerHero();return}
    if(key==='plus'||key==='minus'){zoom(cam.size*(key==='plus'?1.26:1/1.26));return}
    msg='';notice='';
+   if(key==='install'&&installPrompt){
+     const prompt=installPrompt;installPrompt=null;
+     prompt.prompt().catch(()=>{if(modal==='pause'){modal='install';render()}});
+     return;
+   }
    if(key==='reset'){s=initial();modal='';cam={x:13,y:9.5,size:0};previous=null}
    else if(key==='close'&&s.life[0]&&!s.crystal){modal=''}
    else if(key==='drink'&&modal==='bag'){potion()}
    else if(modal==='search'&&['loot','secrets','traps'].includes(key)){search(key)}
    else if(modal==='hazard'&&(key==='enter'||key==='disarm'||key.startsWith('jump'))){handleTrap(info,key,+key.slice(4))}
-   else if(['pause','journal','bag'].includes(key)){modal=key;info=a}
+   else if(['pause','journal','bag','install','new'].includes(key)){modal=key;info=a}
    else if(key.startsWith('who')){info=+key.slice(3);modal='who'}
    else if(key.startsWith('door')){openDoor(doors.find(d=>d.key===+key.slice(4)))}
    else if(key==='walk'){if(!s.movement)rollMovement();else if(s.steps){s.mode='walk';centerHero()}else msg='Déplacement déjà joué'}
@@ -1069,7 +1221,7 @@ function setup(el,device){
       else if(i>=0){info=i;modal=i>=4&&s.act&&targets().includes(i)?'attack':'who'}
       else if(s.steps&&reach().includes(v)){travel(moves().get(v))}
    }
-   render();save();
+   save(key==='reset');render();
  }
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)doAction(b.dataset.do)});
 
@@ -1082,8 +1234,22 @@ function setup(el,device){
    }
    if(['+','-','Home'].includes(e.key)){e.preventDefault();doAction(e.key==='Home'?'home':e.key==='+'?'plus':'minus')}
  });
- restore(window.openai?.widgetState);
- window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+ if(window.openai?.setWidgetState){
+   restore(window.openai.widgetState);
+   window.addEventListener('openai:set_globals',e=>restore(e.detail?.globals?.widgetState));
+ }else{
+   const key='crypte:'+new URL('.',window.location.href).pathname+':partie';
+   slot=createSlot(key);
+   function resume(){
+     const game=slot.read();
+     if(!game&&!slot.warning)slot.write(s);
+     if(slot.warning)notice=slot.warning;
+     restore({privateContent:{[device]:game}});
+   }
+   resume();
+   window.addEventListener('storage',e=>{if(e.key===key&&e.newValue)resume()});
+   window.addEventListener('pageshow',e=>{if(e.persisted)resume()});
+ }
  if(globalThis.Tweak){
    const controls=new Tweak({container:el,onChange:()=>el.classList.toggle('no-dots',!options.dots)});
    controls.addToggle(options,'dots',{label:'Points sur les cases accessibles'});
