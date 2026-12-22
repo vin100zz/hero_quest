@@ -1,0 +1,147 @@
+# HeroQuest sur téléphone et ordinateur
+
+## Plateau continu et partie solo
+
+**Un humain contrôle Lyra et affronte deux adversaires gérés sur l’appareil.** Le plateau reste entier pendant la partie. Les 26 colonnes, 19 lignes et 22 salles reprennent la géométrie de l’image fournie. Les passages et le décor sont propres à cette démonstration. La caméra est indépendante du mouvement du personnage. Explorer le plan ne consomme rien et ne change pas le tour.
+
+Ouvrir [la maquette autonome](index.html) dans un navigateur. Les illustrations, la police et les interactions sont incluses. Un rechargement relance la démonstration.
+
+| Action | Téléphone | Ordinateur |
+|---|---|---|
+| Explorer | Glisser dans n’importe quelle direction | Cliquer-glisser. Maj + molette défile horizontalement. |
+| Agrandir ou réduire | Écarter ou rapprocher deux doigts | Tourner la molette au-dessus du plateau, sans touche supplémentaire. Le zoom suit le pointeur. |
+| Ouvrir une porte | Toucher la porte | Cliquer sur la porte |
+| Se repérer | Toucher la carte en haut à droite puis une zone | Cliquer sur la carte puis sur une zone. Un second clic sur la carte restitue la vue précédente. |
+| Retrouver Lyra | Toucher le viseur | Cliquer sur le viseur |
+| Se déplacer | Lancer les deux dés rouges puis toucher une case marquée | Lancer les deux dés rouges puis cliquer sur une case marquée |
+
+Le premier zoom présente environ huit colonnes sur un téléphone de 390 pixels. À l’échelle du plateau entier, les cases seraient trop petites pour jouer avec précision. Dans cette vue, le carré jaune représente Lyra et les cercles rouges indiquent les ennemis. Une pression agrandit la zone choisie. Les commandes restent fixes sous la carte ou à droite selon la largeur de l’écran.
+
+## Brouillard de guerre
+
+La [salle de départ](apercus/mobile-salle.png) et ses portes sont visibles au début. La brume cache l’emplacement des autres salles, leur décor et les monstres. Le zoom, le déplacement de la caméra et la [vue d’ensemble](apercus/mobile-plateau.png) respectent les mêmes limites. Le nombre de salles explorées est visible dans Pause et dans le panneau latéral sur grand écran.
+
+Une pression sur une porte accessible fait avancer Lyra jusqu’au seuil et ouvre la porte. Seul le trajet coûte des cases. L’ouverture conserve l’action et les pas restants. Une salle ouverte se découvre en entier. Dans un couloir, Lyra voit en ligne droite jusqu’aux murs. Chaque case traversée peut dévoiler un embranchement. Les passages ouverts et les zones découvertes restent visibles pendant la partie.
+
+Les ennemis attendent d’être découverts avant de jouer. Un monstre caché n’apparaît ni dans les cibles, ni dans le journal, ni dans la liste des adversaires. Après sa découverte, son pion reste visible sur le plateau jusqu’à sa défaite. Un monstre actif emprunte les passages déjà révélés.
+
+## Lancers de dés
+
+Les [règles express de Ludovox](https://ludovox.fr/wp-content/uploads/ressources/heroquest.pdf) décrivent le tour et les conditions de réussite des dés. La démonstration complète les indications de la fiche avec la [composition des dés physiques](https://www.thedailydungeonmaster.com/2022/03/15/heroquest-product-unboxing) et un [tableau des caractéristiques des monstres](https://davesgeektools.com/hq/monster-chart/).
+
+**Déplacement.** Choisir **Lancer les dés** ou **Bouger** pour obtenir la [somme de deux dés rouges](apercus/mobile-des.png). Chaque dé donne de 1 à 6. Lyra peut dépenser tout ou partie du total, sans relancer les dés pendant son tour. L’ouverture d’une porte adjacente est gratuite. Après avoir avancé puis attaqué, Lyra perd les pas inutilisés. Si elle attaque avant d’avancer, elle peut encore se déplacer.
+
+**Combat.** Une seule attaque par tour, sur une case voisine en ligne droite, sans franchir un mur ou une porte fermée. Chaque dé blanc porte trois crânes, deux boucliers blancs et un noir. Chaque crâne à l’attaque compte pour une touche. Sans crâne, la résolution s’arrête. Sinon, le défenseur lance ses dés automatiquement. Chaque bouclier de sa couleur annule une touche. Les points de vie perdus correspondent aux touches restantes, dans la limite des points de vie disponibles.
+
+| Personnage | Mouvement maximal | Dés d’attaque | Dés de défense | Bouclier efficace | PV au départ |
+|---|---|---|---|---|---|
+| Lyra | 2 dés rouges | 3 | 2 | Blanc | 6 sur 8 |
+| Gobelin | 10 cases | 2 | 1 | Noir | 1 sur 1 |
+| Squelette | 6 cases | 2 | 2 | Noir | 1 sur 1 |
+
+Lyra est un personnage original. La valeur de trois dés pour son épée est un choix de la démonstration. La défense à deux dés suit la page 3 du PDF. Les monstres utilisent leur déplacement fixe pour s’approcher au contact, puis attaquent chacun leur tour. Le [résultat de la défense de Lyra](apercus/mobile-defense.png) indique les symboles obtenus et la variation des PV.
+
+**Animation.** Le navigateur tire les faces localement avec `crypto.getRandomValues`. Les valeurs de 252 à 255 sont rejetées pour que chaque face corresponde au même nombre de valeurs possibles. Le jeu fixe le résultat avant de faire tourner les dés en 3D. **Voir le résultat** termine l’animation et conserve les mêmes faces. La préférence système de réduction des animations affiche directement le résultat.
+
+Exécuter `node --test tests/dice.test.mjs` pour vérifier la répartition des faces, les sommes des deux dés et les règles de blocage. Les exemples illustrés montrent des jets de test reproductibles. Les jets en jeu sont aléatoires.
+
+## Fouille et passages secrets
+
+Ouvrir [Fouiller](apercus/mobile-fouille.png) pour choisir une recherche. Consulter les choix ou fermer le menu ne coûte rien. Une recherche validée consomme l’action du tour, même si elle ne donne rien. Le menu explique pourquoi une recherche est indisponible.
+
+| Choix | Conditions | Résultat |
+|---|---|---|
+| Trésors | Dans une salle sans monstre, une fois par salle pour Lyra | Résoudre un coffre dangereux, attribuer le trésor spécial prévu par la quête ou piocher une carte. |
+| Pièges | Aucun monstre en vue | Signaler les pièges du lieu par un avertissement jaune. Le piège reste armé. |
+| Portes secrètes | Aucun monstre en vue | Révéler toutes les portes cachées du lieu. Elles portent une étoile et restent fermées jusqu’à leur ouverture. |
+
+Le lieu est la salle entière ou, dans un couloir, les segments rectilignes visibles de Lyra. Le champ de vision suit une ligne entre les centres des cases. Les murs, portes fermées et décombres interrompent la vue. Une porte ouverte peut donc laisser voir un ennemi situé hors de la salle. Dans ce cas, seule la recherche de trésor reste possible. Ces distinctions suivent les [pages 2 et 3 de la fiche Ludovox](https://ludovox.fr/wp-content/uploads/ressources/heroquest.pdf#page=2).
+
+**Essai rapide.** Dans la salle initiale, chercher les passages secrets, finir le tour puis chercher les pièges. Une [porte étoilée et deux avertissements](apercus/mobile-reperes.png) sont visibles. Lancer les dés, s’approcher d’un avertissement et le toucher pour voir les options. Les repères des pièges connus sont une aide de mémoire propre à l’interface. Les vraies cases de fosse et de décombres n’apparaissent qu’au déclenchement.
+
+### Trésors et sac
+
+Le [livret Hasbro, pages 14 à 19](https://www.hasbro.com/common/documents/60D52426B94D40B98A9E78EE4DD8BF94/98F182D542EF4C82A63E1A446009C31D.pdf#page=7) précise les points absents de la fiche express, dont la limite d’une recherche de trésor par héros et par salle, et la remise en jeu des cartes de danger. Le tirage choisit uniformément une carte parmi celles qui restent. L’or et les potions sont retirés de la pioche et rejoignent le [sac de Lyra](apercus/mobile-sac.png). Un monstre errant est placé à côté de Lyra, attaque immédiatement puis reste sur le plateau. Si toutes les cases adjacentes sont occupées, il apparaît sur la case libre la plus proche de la salle sans attaque immédiate.
+
+Les valeurs suivantes sont des choix pour **la Crypte de cristal**. Le PDF ne fournit ni les cartes complètes ni les notes de cette quête originale.
+
+- La pioche contient 24 cartes, dont neuf bourses de 10 à 50 pièces, cinq potions de soin, cinq gobelins errants et cinq dangers causant 1 dégât sans défense. Une potion rend jusqu’à 4 PV et peut être utilisée immédiatement à 0 PV.
+- Trois caches spéciales contiennent 50, 75 ou 100 pièces. Chacune peut être récupérée une fois. Le cristal est un objectif indépendant qui se débloque après la défaite des deux gardiens. Fouiller la salle centrale plus tôt ne bloque pas la fin de quête.
+- Lyra commence avec une trousse à outils. La disposition des pièges et des portes secrètes est propre au scénario. Un coffre piégé contient une aiguille qui coûte 1 PV et met fin au tour. Son contenu reste disponible lors d’un tour ultérieur.
+
+### Traverser une case piégée
+
+Le déplacement se résout pas à pas. Le calcul du chemin ne tient pas compte des dangers cachés. Dès qu’ils sont connus, il évite de les traverser automatiquement. Les monstres ne déclenchent pas les pièges.
+
+- **Sauter** depuis une case voisine exige deux pas disponibles et une case d’arrivée libre. Choisir la [direction d’arrivée](apercus/mobile-saut.png). Un crâne déclenche le piège, un bouclier permet de passer. Un saut réussi laisse le piège en place.
+- **Désarmer** demande la trousse, une action disponible et un pas pour atteindre la case depuis une case voisine. Sur une case de coffre déjà occupée par Lyra, aucun pas supplémentaire n’est requis. Un bouclier neutralise le piège. Un crâne le déclenche.
+- **Oubliettes** — perte de 1 PV, arrêt du tour et réduction d’un dé en attaque et en défense jusqu’à la sortie. La fosse reste sur le plateau.
+- **Éboulement** — lancer trois dés blancs sans défense. Perdre 1 PV par crâne, choisir la [case de repli](apercus/mobile-eboulement.png) puis terminer le tour. Les décombres bloquent le passage.
+- **Lance** — lancer un dé blanc. Un crâne coûte 1 PV et met fin au tour. Un bouclier permet de continuer. La lance est ensuite inactive.
+- **Coffre piégé** — une recherche de trésor imprudente déclenche son effet. Si Lyra l’a repéré, elle doit le désamorcer avant de le fouiller lors d’un autre tour.
+
+Exécuter `node --test tests/dice.test.mjs tests/exploration.test.mjs` pour contrôler les dés, les recherches, les récompenses, les pièges et les passages cachés.
+
+## Essayer la maquette
+
+1. Lancer les dés et ouvrir la porte nord. Vérifier la [découverte du couloir](apercus/mobile-decouverte.png). Utiliser les pas restants pour rejoindre le gobelin si possible.
+2. [Attaquer](apercus/mobile-combat.png) le gobelin au contact. S’il survit, il pourra riposter à son tour. Ouvrir la porte du nord-ouest depuis le couloir et observer la [nouvelle salle](apercus/mobile-brouillard.png).
+3. Vaincre le squelette puis revenir dans la salle centrale et fouiller pour récupérer le cristal. La durée du parcours varie selon les jets. Pour rejouer, ouvrir Pause puis choisir « Rejouer la démo ».
+
+### Adversaires autonomes
+
+Les adversaires découverts jouent successivement lorsque le joueur termine son tour. Le [résumé des actions](apercus/mobile-adversaires.png) indique les conséquences même si la caméra regarde ailleurs. Le journal reste accessible dans Pause. Sur [ordinateur](apercus/bureau-salle.png), le panneau latéral montre leur rôle et leur vie après leur apparition.
+
+La démonstration choisit les trajets des monstres par le plus court chemin libre. Les torches et les cristaux de décor n’ont pas d’effet. La quête s’arrête au cristal ou à la défaite de Lyra. La version installable et la sauvegarde persistante restent à développer.
+
+## Lisibilité sur téléphone
+
+Les références Archero et Richesses guident le choix de grandes silhouettes aux contours sombres, de couleurs franches et d’icônes accompagnées d’un verbe. Les illustrations ont été créées pour cette proposition. La carte et le jeu utilisent la même grille, à des échelles différentes.
+
+### Mesures au zoom initial
+
+| Fenêtre | Case jouable en pixels CSS | Disposition |
+|---|---|---|
+| 320 × 568 | 44 × 44 | Consigne abrégée, actions sous le plateau |
+| 390 × 844 | 47 × 47 | Portrait standard |
+| 1 280 × 800 | 61 × 61 | Adversaires et actions à droite |
+
+Le parcours a été exécuté dans Chrome sans réseau aux formats 320 × 568, 390 × 844 et 1 280 × 800. Il reste à tester sur de vrais appareils, notamment les encoches, les barres de navigation, la rotation et l’usage à une main. Pour évaluer la première prise en main, demander aux joueurs de retrouver leur personnage sur le plan, de choisir une case et d’expliquer les conditions de fouille. Relever les erreurs de cible et les hésitations.
+
+## Des règles à l’interface
+
+La [Règle Express de Ludovox](https://ludovox.fr/wp-content/uploads/ressources/heroquest.pdf) décrit la structure d’une partie en trois pages. Elle ne contient ni le livre complet des quêtes, ni toutes les cartes, ni toutes les caractéristiques nécessaires au moteur. Les décisions ci-dessous distinguent la lecture de cette fiche des adaptations proposées.
+
+| Référence | Conséquence pour la version jouable |
+|---|---|
+| Page 1 · tour du héros | Suivre séparément le mouvement et l’action. Autoriser les deux ordres, sans redonner de points après l’action. Le mouvement peut s’arrêter avant le maximum. |
+| Page 1 · déplacements | Calculer les chemins orthogonaux. Bloquer les cases occupées par un adversaire. Traiter les exceptions de terrain dans les règles. |
+| Page 1 · exploration | Séparer le plan statique de la quête secrète. Ouvrir une porte accessible sans consommer l’action. Révéler les éléments visibles et recalculer la portée. |
+| Page 2 · combat et sorts | Montrer cible, dés d’attaque et défense avant validation. Journaliser les résultats. Vérifier la visibilité et retirer les sorts dépensés. |
+| Pages 2 et 3 · recherches | Déplier « Fouiller » en choix distincts pour trésors, pièges et passages secrets. Expliquer chaque interdiction en fonction de la pièce et du champ de vision. Prévoir le désamorçage séparément. |
+| Page 3 · phase adverse | Après Lyra, activer les deux adversaires encore en jeu. Proposer une réaction de survie admissible avant de retirer un personnage à zéro point de vie. |
+| Page 3 · fin de quête | Distinguer la réalisation de l’objectif et l’extraction. Au retour, appliquer la récompense une seule fois. Prévoir la défaite de Lyra. |
+
+Un point à clarifier avant de figer les règles est la défense des héros. La page 1 la lie à l’équipement et la page 3 décrit un jet de deux dés. Prévoir une valeur de base et des modificateurs configurables, puis vérifier leur priorité avec l’édition de référence. Les personnages, pouvoirs et valeurs de cette démonstration sont illustratifs.
+
+## Architecture de la PWA
+
+**Un moteur local en TypeScript** reçoit une commande, valide sa légalité et produit un nouvel état et des événements. Le rendu peut rester en HTML et CSS pour les boutons et les cases, avec une couche SVG pour les chemins. La caméra transforme les coordonnées du plateau en positions à l’écran et inversement. La salle centrale couvre les colonnes 11 à 16 et les lignes 8 à 12 en comptant à partir de 1. La position d’un mur ou d’un piège vient des données de quête, sans dépendre des pixels de l’image.
+
+**Une quête en données** contient le terrain, les passages, le mobilier, les apparitions, les déclencheurs, l’objectif et les récompenses. Conserver à part l’état révélé au joueur. Pour le solo, attribuer à chaque adversaire un comportement local, avec des règles de déplacement, de portée et de choix d’action reproductibles. Le journal explique la décision. Aucun service distant n’est nécessaire pendant une partie.
+
+| Moment | Comportement attendu |
+|---|---|
+| Première visite connectée | Servir en HTTPS, déclarer le manifeste et les icônes. Le service worker met en cache la coque du jeu, la police, les dessins et les données de la quête. Afficher « Prêt hors ligne » après vérification de toutes les ressources. Voir [installation](https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable) et [cache des PWA](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Caching) sur MDN. |
+| Chaque décision validée | Écrire dans une transaction [IndexedDB](https://developer.mozilla.org/fr/docs/Web/API/IndexedDB_API) la version de quête, le tour, les positions, les effets, les secrets révélés, les tirages, les inventaires et la dernière commande. Rendre un jet récupérable avant son animation. |
+| Réouverture en mode avion | Charger le jeu depuis le cache et restaurer le dernier état valide. Un arrêt après un jet doit rendre le même résultat. En cas d’écriture impossible, prévenir le joueur et proposer l’export. |
+| Changement de version | Télécharger les ressources dans un second cache. Migrer une copie de la sauvegarde et conserver la précédente jusqu’à validation. Proposer le redémarrage entre deux parties. |
+| Changement d’appareil | Exporter puis importer une sauvegarde JSON versionnée et contrôlée. Demander la persistance du stockage si disponible. Une suppression des données du site peut effacer la partie. Voir [quotas et éviction](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria). |
+
+## Premier jalon recommandé
+
+1. **Une quête complète** sur le plateau continu, avec au moins deux salles reliées par un couloir, une porte, un piège, une fouille, deux ennemis, un objectif et un retour à l’escalier. Vérifier les deux ordres d’action, les obstacles et le secret des cases non explorées.
+2. **Une reprise fiable** sur Android, iPhone et ordinateur. Installer, couper le réseau, quitter juste après les dés, relancer et terminer la quête sans rejouer le jet. Répéter après une mise à jour interrompue.
+3. **Une partie solo équilibrée** avec plusieurs profils d’adversaires locaux. Vérifier qu’aucun ennemi ne traverse un mur, que les tirs respectent la visibilité et que le journal permet de comprendre les décisions adverses même hors champ.
+
+Avant une diffusion publique, inventorier séparément le nom, le plateau fourni et les contenus d’édition envisagés, et vérifier les autorisations correspondantes. Les [sources graphiques de la proposition](ILLUSTRATIONS.md) sont documentées à part.
