@@ -18,6 +18,7 @@ function game(...bytes) {
   const stub = { addEventListener(){}, querySelector(){return null} };
   const api=runInNewContext(logic+`
     lens={clientWidth:390,clientHeight:410}; cam.size=47;
+    s.life[0]=6; // Scénarios de la quête initiale avec Lyra déjà blessée.
     return {s,id,graph,zone,paths,doors,searchBlock,visible,reveal,travel,decorations,
       targets,reach,trigger,opponents,resolveCombat,get modal(){return modal},
       run(...actions){for(const key of actions)doAction(key)}};

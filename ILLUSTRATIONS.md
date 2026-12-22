@@ -2,6 +2,14 @@
 
 L’outil intégré de génération d’images a créé les deux planches originales ci-dessous. Le fichier autonome intègre les versions WebP et la police [Nunito](assets/Nunito-LICENSE.txt). Les icônes de commande ont été dessinées en SVG dans la maquette. Les contours et les couleurs des salles reprennent la disposition de [l’image fournie](assets/plateau.png).
 
+### [Accueil](assets/accueil.webp)
+
+Illustration créée avec l’outil intégré imagegen à partir de la planche [des pions](assets/pions.webp). Le titre et les boutons sont composés en HTML. La version WebP est intégrée dans la page pour le jeu hors ligne.
+
+Consigne finale
+
+Use case: illustration-story. A professional mobile fantasy dungeon game's splash illustration, square 1:1, no text or logo. Reference image: match the exact four friendly hero sprite designs from the sheet, ignore the two monsters. Paint a single dynamic full-bleed scene of these four brave adventurers running toward the viewer through an ancient vaulted purple stone crypt. Orange ponytail warrior with blue and gold armor and her sword charging front center, sturdy red-bearded horned dwarf holding his axe to the left, blond green-hooded pointy-eared elf archer on the right, and lilac-haired magician in purple witch hat with gold star casting magic behind them. Cute heroic chibi proportions, bold crisp dark outlines, brilliant cel shading, premium polished colorful 2D game key art with cyan rim light and golden sparks. Vast deep indigo vaulted arch in the upper center, luminous turquoise crystal clusters growing along the sides, warm wall torches and scattered coins on foreground flagstones. Important composition: keep the upper third clear dark indigo vault with faint blue haze and a few sparkles for my title overlay. All four faces well separated, across the mid to lower half from 42% to 73% height, no cropped faces. Lively, adventurous, cohesive. No words, UI, borders, extra characters or watermarks.
+
 ### [Salle](assets/salle.png) · [WebP](assets/salle.webp)
 
 Consigne finale

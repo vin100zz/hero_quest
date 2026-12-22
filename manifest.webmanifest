@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Crypte de cristal",
   "short_name": "La Crypte",
-  "description": "Explore la crypte avec Lyra et retrouve le cristal dans ce jeu de plateau solo hors ligne.",
+  "description": "Choisis ton héros, explore la crypte et retrouve le cristal dans ce jeu de plateau solo hors ligne.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",

@@ -2,7 +2,9 @@
 
 ## Plateau continu et partie solo
 
-**Un humain contrôle Lyra et affronte deux adversaires gérés sur l’appareil.** Le plateau reste entier pendant la partie. Les 26 colonnes, 19 lignes et 22 salles reprennent la géométrie de l’image fournie. Les passages et le décor sont propres à cette démonstration. La caméra est indépendante du mouvement du personnage. Explorer le plan ne consomme rien et ne change pas le tour.
+**Un humain choisit un héros et affronte deux adversaires gérés sur l’appareil.** Le plateau reste entier pendant la partie. Les 26 colonnes, 19 lignes et 22 salles reprennent la géométrie de l’image fournie. Les passages et le décor sont propres à cette démonstration. La caméra est indépendante du mouvement du personnage. Explorer le plan ne consomme rien et ne change pas le tour.
+
+L’accueil propose les [quatre profils jouables](README.md#choisir-un-héros). Les exemples ci-dessous utilisent Lyra. Les parties de la première version conservent leurs PV et leur historique. En l’absence de héros enregistré, elles reprennent avec Lyra et le profil du Barbare.
 
 Ouvrir [la maquette autonome](index.html) dans un navigateur. Les illustrations, la police et les interactions sont incluses. Un rechargement relance la démonstration.
 
@@ -35,7 +37,10 @@ Les [règles express de Ludovox](https://ludovox.fr/wp-content/uploads/ressource
 
 | Personnage | Mouvement maximal | Dés d’attaque | Dés de défense | Bouclier efficace | PV au départ |
 |---|---|---|---|---|---|
-| Lyra | 2 dés rouges | 3 | 2 | Blanc | 6 sur 8 |
+| Lyra · Barbare | 2 dés rouges | 3 | 2 | Blanc | 8 |
+| Borin · Nain | 2 dés rouges | 2 | 2 | Blanc | 7 |
+| Elio · Elfe | 2 dés rouges | 2 | 2 | Blanc | 6 |
+| Mira · Enchanteur | 2 dés rouges | 1 | 2 | Blanc | 4 |
 | Gobelin | 10 cases | 2 | 1 | Noir | 1 sur 1 |
 | Squelette | 6 cases | 2 | 2 | Noir | 1 sur 1 |
 
@@ -74,7 +79,7 @@ Les valeurs suivantes sont des choix pour **la Crypte de cristal**. Le PDF ne fo
 Le déplacement se résout pas à pas. Le calcul du chemin ne tient pas compte des dangers cachés. Dès qu’ils sont connus, il évite de les traverser automatiquement. Les monstres ne déclenchent pas les pièges.
 
 - **Sauter** depuis une case voisine exige deux pas disponibles et une case d’arrivée libre. Choisir la [direction d’arrivée](apercus/mobile-saut.png). Un crâne déclenche le piège, un bouclier permet de passer. Un saut réussi laisse le piège en place.
-- **Désarmer** demande la trousse, une action disponible et un pas pour atteindre la case depuis une case voisine. Sur une case de coffre déjà occupée par Lyra, aucun pas supplémentaire n’est requis. Un bouclier neutralise le piège. Un crâne le déclenche.
+- **Désarmer** demande la trousse, une action disponible et un pas pour atteindre la case depuis une case voisine. Sur une case de coffre déjà occupée par Lyra, aucun pas supplémentaire n’est requis. Un bouclier neutralise le piège. Un crâne le déclenche. Le Nain peut désamorcer sans trousse et échoue uniquement sur un bouclier noir, conformément à la [page 3 de la fiche Ludovox](https://ludovox.fr/wp-content/uploads/ressources/heroquest.pdf#page=3).
 - **Oubliettes** — perte de 1 PV, arrêt du tour et réduction d’un dé en attaque et en défense jusqu’à la sortie. La fosse reste sur le plateau.
 - **Éboulement** — lancer trois dés blancs sans défense. Perdre 1 PV par crâne, choisir la [case de repli](apercus/mobile-eboulement.png) puis terminer le tour. Les décombres bloquent le passage.
 - **Lance** — lancer un dé blanc. Un crâne coûte 1 PV et met fin au tour. Un bouclier permet de continuer. La lance est ensuite inactive.

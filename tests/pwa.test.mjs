@@ -18,7 +18,8 @@ function open(storage, ...bytes) {
     slot=createSlot('partie');
     restore({privateContent:{test:slot.read()}});
     cam.size=47;
-    return {get game(){return s},get modal(){return modal},slot,save,run:doAction,trigger,id};
+    return {get game(){return s},get modal(){return modal},slot,save,run:doAction,trigger,id,
+      showLobby(){lobby=true;modal=''},hero,resolveCombat,canDisarm,handleTrap};
   }
   setup(stub,'test')`, {stub,crypto,window:{localStorage:storage},ResizeObserver:class {}});
 }
@@ -26,6 +27,77 @@ function memory(){
   const entries = new Map();
   return {getItem:k=>entries.get(k),setItem:(k,v)=>entries.set(k,v),removeItem:k=>entries.delete(k)};
 }
+
+test('Chaque héros conserve ses PV et utilise les dés de sa classe',()=>{
+  for(const [id,role,hp,attack] of [[0,'Barbare',8,3],[1,'Elfe',6,2],[2,'Enchanteur',4,1],[3,'Nain',7,2]]){
+    const storage=memory();
+    const player=open(storage);
+    player.showLobby();player.run('pick'+id);
+    assert.equal(storage.getItem('partie'),undefined);
+    player.run('new');
+    const loaded=open(storage,...Array(attack).fill(1));
+    assert.equal(loaded.hero().role,role);
+    assert.equal(loaded.game.life[0],hp);
+    loaded.resolveCombat(0,4);
+    assert.equal(loaded.game.pending[0].attack.length,attack);
+  }
+});
+
+test('Changer de héros puis annuler préserve une sauvegarde de Lyra sans champ hero',()=>{
+  const storage=memory();
+  const old=open(storage,1,5);
+  delete old.game.hero;
+  old.game.life[0]=6;
+  old.run('walk');
+  const raw=storage.getItem('partie');
+  const player=open(storage);
+  player.showLobby();player.run('pick2');player.run('new');
+  assert.equal(player.modal,'new');
+  player.run('close');player.run('resume');
+  assert.equal(storage.getItem('partie'),raw);
+  assert.equal(player.hero().name,'Lyra');
+  assert.equal(player.modal,'dice');
+  assert.deepEqual([...player.game.movement],[2,6]);
+  assert.equal(player.game.life[0],6);
+});
+
+test('Le Nain désarme sans outils, seul un bouclier noir déclenche la lance',()=>{
+  for(let roll=0;roll<6;roll++){
+    const player=open(memory(),roll);
+    player.showLobby();player.run('pick3');player.run('new');
+    const s=player.game,p=player.id(14,8);
+    s.pos[0]=player.id(13,8);s.steps=2;s.known.push(p);
+    assert.equal(s.tools,false);assert.ok(player.canDisarm(p));
+    player.handleTrap(p,'disarm');
+    assert.equal(s.life[0],roll===3?6:7);
+    assert.equal(s.act,false);
+  }
+});
+
+test('Le soin est plafonné et ne revient pas au tour suivant après reprise',()=>{
+  const storage=memory(),player=open(storage);
+  player.showLobby();player.run('pick1');player.run('new');
+  player.game.life[0]=4;
+  player.run('bag');player.run('heal');
+  assert.equal(player.game.life[0],6);assert.equal(player.game.act,false);
+  const loaded=open(storage);
+  loaded.run('advance');loaded.run('pass');loaded.game.life[0]=5;
+  loaded.run('bag');loaded.run('heal');
+  assert.equal(loaded.game.life[0],5);
+});
+
+test('Éclair exige une cible visible et son effet est conservé sans double dégât',()=>{
+  const storage=memory(),player=open(storage);
+  player.showLobby();player.run('pick2');player.run('new');
+  player.run('bag');player.run('aimBolt');
+  assert.equal(player.modal,'bag');
+  player.game.met=[4];player.game.pos[4]=player.id(14,9);
+  player.run('aimBolt');player.run('bolt4');
+  const loaded=open(storage);
+  assert.equal(loaded.game.life[4],0);assert.equal(loaded.game.pos[4],-1);
+  assert.equal(loaded.game.bolted,true);assert.equal(loaded.game.act,false);
+  assert.equal(loaded.game.pending.length,1);
+});
 
 test('La fermeture pendant le lancer conserve les dés et les pas sans relancer',()=>{
   const storage=memory();
@@ -69,7 +141,8 @@ test('Une copie indépendante protège contre une sauvegarde endommagée',()=>{
   const recovered=open(storage);
   assert.match(recovered.slot.warning,/précédente/);
   assert.equal(recovered.modal,'dice');
-  recovered.run('advance');recovered.run('new');recovered.run('reset');
+  recovered.run('advance');recovered.run('pause');recovered.run('menu');
+  recovered.run('new');recovered.run('reset');
   assert.equal(storage.getItem('partie.previous'),undefined);
   assert.equal(open(storage).game.movement,null);
 });
