@@ -133,6 +133,15 @@ Mira peut utiliser la dague, le bâton, les brassards et la trousse. Borin désa
 
 La dague et la hachette s’utilisent au contact sans être perdues. À distance, chaque lancer consomme un exemplaire, même en cas d’échec. Après la perte de la dernière arme portée, le héros attaque à mains nues avec un dé. Ouvrez le sac pour sélectionner une arme de réserve.
 
+## Les 15 meubles
+
+Touchez un meuble sur le plateau ou choisissez **Fouiller** puis son nom. Examiner sa fiche est gratuit. Le mobilier apparaît à la découverte de la salle. Un meuble occupe une ou deux cases et reste en place après la fouille.
+
+1. **Chercher des pièges** inspecte le sol et le mobilier pour une action. Aucun monstre ne doit être en vue. Un triangle jaune signale chaque danger découvert.
+2. **Désarmer** demande de se placer dans la salle contre un côté du meuble, avec une trousse à outils ou le Nain. Une tentative coûte une action. Un bouclier sur le meuble indique que le mécanisme est neutralisé.
+3. **Chercher un trésor** consomme une action. Il faut une salle sans monstre. Ouvrir un coffre, remuer les cendres ou fouiller la salle donne accès au même butin, une seule fois. La coche verte indique que le trésor a été pris.
+
+Une fouille imprudente déclenche un piège caché et termine le tour. Le trésor reste disponible au tour suivant. En campagne, le butin prévu par la quête et les artefacts ont priorité. [Détail des trouvailles et des pièges](ANALYSE.md#les-15-meubles).
 ## Premier tour
 
 1. Lancez les dés rouges pour connaître le nombre de cases disponibles.

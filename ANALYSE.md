@@ -56,7 +56,7 @@ Ouvrir [Fouiller](apercus/mobile-fouille.png) pour choisir une recherche. Consul
 
 | Choix | Conditions | Résultat |
 |---|---|---|
-| Trésors | Dans une salle sans monstre, une fois par salle pour Lyra | Résoudre un coffre dangereux, attribuer le trésor spécial prévu par la quête ou piocher une carte. |
+| Trésors | Dans une salle sans monstre, une fois par salle | Résoudre le piège du meuble, attribuer le trésor spécial ou piocher une carte. |
 | Pièges | Aucun monstre en vue | Signaler les pièges du lieu par un avertissement jaune. Le piège reste armé. |
 | Portes secrètes | Aucun monstre en vue | Révéler toutes les portes cachées du lieu. Elles portent une étoile et restent fermées jusqu’à leur ouverture. |
 
@@ -64,6 +64,27 @@ Le lieu est la salle entière ou, dans un couloir, les segments rectilignes visi
 
 **Essai rapide.** Dans la salle initiale, chercher les passages secrets, finir le tour puis chercher les pièges. Une [porte étoilée et deux avertissements](apercus/mobile-reperes.png) sont visibles. Lancer les dés, s’approcher d’un avertissement et le toucher pour voir les options. Les repères des pièges connus sont une aide de mémoire propre à l’interface. Les vraies cases de fosse et de décombres n’apparaissent qu’au déclenchement.
 
+### Les 15 meubles
+
+Les [15 pièces de la boîte](https://www.lad.education/pdf/regle-jeu/heroquest-regle-jeu-1990-games-workshop.pdf#page=3) correspondent à 11 types de meubles. La [fiche Ludovox, page 2](https://ludovox.fr/wp-content/uploads/ressources/heroquest.pdf#page=2) renvoie aux notes de quête pour les effets des pièges. Les emplacements, les illustrations, les récompenses et les effets suivants sont propres à la Crypte de cristal.
+
+| Meuble | Fouille en quête libre | Piège en quête libre |
+|---|---|---|
+| Trône | Soulever le coussin pour piocher une carte | Aucun |
+| 3 coffres | Passeur, guet et marées donnent respectivement 75, 50 et 100 pièces | Aiguille sur les deux derniers |
+| 2 tables | Le banquet rend 2 PV ou donne une potion à pleine vie. Les cartes cachent 35 pièces | Vapeur au banquet |
+| 2 bibliothèques | Les reliures du phare cachent 45 pièces et les registres des marées 30 | Fléchette au phare |
+| Établi alchimique | Une potion | Vapeur |
+| Table du sorcier | Récupérer le premier sort utilisé dont l’effet a pris fin ou recevoir 30 pièces à défaut | Rune |
+| Sarcophage | Soulever la dalle pour trouver 65 pièces | Rune |
+| Chevalet de torture | Desserrer le treuil pour trouver 25 pièces | Fléchette |
+| Cheminée | Remuer les cendres pour trouver 40 pièces | Aucun |
+| Râtelier d’armes | Une dague dans le sac sans changer l’arme équipée | Fléchette |
+| Armoire | Une potion | Aiguille |
+
+Une aiguille, une fléchette ou une vapeur coûte 1 PV et une rune 2 PV, sans défense. Le mécanisme se déclenche une seule fois. Les meubles bloquent le déplacement des figurines et la pose de renforts. Ils occupent une ou deux cases pour préserver les accès sur ce plateau et laissent les lignes de vue dégagées.
+
+En campagne, chaque chapitre désigne ses propres pièges. Les trésors de scénario, objectifs et artefacts priment sur le tableau. Un meuble piégé sans trésor de scénario garde la cache du tableau. Ailleurs, le héros pioche une carte. Les deux commandes de fouille partagent la même sauvegarde par salle.
 ### Trésors et sac
 
 Le [livret Hasbro, pages 14 à 19](https://www.hasbro.com/common/documents/60D52426B94D40B98A9E78EE4DD8BF94/98F182D542EF4C82A63E1A446009C31D.pdf#page=7) précise les points absents de la fiche express, dont la limite d’une recherche de trésor par héros et par salle, et la remise en jeu des cartes de danger. Le tirage choisit uniformément une carte parmi celles qui restent. L’or et les potions sont retirés de la pioche et rejoignent le [sac de Lyra](apercus/mobile-sac.png). Un monstre errant est placé à côté de Lyra, attaque immédiatement puis reste sur le plateau. Si toutes les cases adjacentes sont occupées, il apparaît sur la case libre la plus proche de la salle sans attaque immédiate.
@@ -79,11 +100,11 @@ Les valeurs suivantes sont des choix pour **la Crypte de cristal**. Le PDF ne fo
 Le déplacement se résout pas à pas. Le calcul du chemin ne tient pas compte des dangers cachés. Dès qu’ils sont connus, il évite de les traverser automatiquement. Les monstres ne déclenchent pas les pièges.
 
 - **Sauter** depuis une case voisine exige deux pas disponibles et une case d’arrivée libre. Choisir la [direction d’arrivée](apercus/mobile-saut.png). Un crâne déclenche le piège, un bouclier permet de passer. Un saut réussi laisse le piège en place.
-- **Désarmer** demande la trousse, une action disponible et un pas pour atteindre la case depuis une case voisine. Sur une case de coffre déjà occupée par Lyra, aucun pas supplémentaire n’est requis. Un bouclier neutralise le piège. Un crâne le déclenche. Le Nain peut désamorcer sans trousse et échoue uniquement sur un bouclier noir, conformément à la [page 3 de la fiche Ludovox](https://ludovox.fr/wp-content/uploads/ressources/heroquest.pdf#page=3).
+- **Désarmer** demande une trousse et une action. Pour un piège au sol, prévoir un pas depuis la case voisine. Pour un meuble, se placer contre un de ses côtés dans la salle et rester sur place. Un bouclier neutralise le piège. Un crâne le déclenche. Le Nain peut désamorcer sans trousse et échoue uniquement sur un bouclier noir, conformément à la [page 3 de la fiche Ludovox](https://ludovox.fr/wp-content/uploads/ressources/heroquest.pdf#page=3).
 - **Oubliettes** — perte de 1 PV, arrêt du tour et réduction d’un dé en attaque et en défense jusqu’à la sortie. La fosse reste sur le plateau.
 - **Éboulement** — lancer trois dés blancs sans défense. Perdre 1 PV par crâne, choisir la [case de repli](apercus/mobile-eboulement.png) puis terminer le tour. Les décombres bloquent le passage.
 - **Lance** — lancer un dé blanc. Un crâne coûte 1 PV et met fin au tour. Un bouclier permet de continuer. La lance est ensuite inactive.
-- **Coffre piégé** — une recherche de trésor imprudente déclenche son effet. Si Lyra l’a repéré, elle doit le désamorcer avant de le fouiller lors d’un autre tour.
+- **Meuble piégé** — une recherche de trésor imprudente déclenche son effet. Après détection, il faut le désamorcer avant de le fouiller lors d’un autre tour.
 
 Exécuter `node --test tests/dice.test.mjs tests/exploration.test.mjs` pour contrôler les dés, les recherches, les récompenses, les pièges et les passages cachés.
 

@@ -20,6 +20,7 @@ function game(...bytes) {
     lens={clientWidth:390,clientHeight:410}; cam.size=47;
     s.life[0]=6; // Scénarios de la quête initiale avec Lyra déjà blessée.
     return {s,id,graph,zone,paths,doors,searchBlock,visible,reveal,travel,decorations,
+      furniture,furnishing,campaign,chapterSetup,hazards,bestiary,trapAt,empty,validGame,prepareBook,restore,
       targets,reach,trigger,opponents,resolveCombat,get modal(){return modal},
       run(...actions){for(const key of actions)doAction(key)}};
   }
@@ -28,6 +29,160 @@ function game(...bytes) {
   return api;
 }
 
+test('Les 15 meubles laissent les portes, objectifs et figurines accessibles dans les 14 quêtes',()=>{
+  const g=game(), {s,furniture,furnishing}=g;
+  assert.equal(furniture.length,15);
+  assert.equal(new Set(furniture.map(f=>f.room)).size,15);
+  assert.equal(new Set(furniture.map(f=>f.kind)).size,11);
+  assert.equal(furnishing.size,furniture.flatMap(f=>f.cells).length);
+  g.bestiary(s);
+  for(const p of s.pos)assert.ok(!furnishing.has(p));
+  for(const d of g.doors)assert.ok(!furnishing.has(d.a)&&!furnishing.has(d.b));
+  for(const f of furniture)for(const p of f.cells){
+    assert.equal(g.zone[p],f.room,f.name);
+    assert.ok(!g.hazards.has(p)||g.hazards.get(p)==='chest');
+  }
+  for(const [i,q] of g.campaign.entries()){
+    g.chapterSetup(s,i);
+    s.seen=Array.from(g.zone.keys());
+    s.open=g.doors.filter(d=>!d.secret).map(d=>d.key);
+    const routes=g.paths(s.pos[0]);
+    for(const p of s.pos)if(p>=0)assert.ok(routes.has(p),q.title+' · '+p);
+    for(const p of q.traps){
+      assert.ok(g.hazards.has(p));
+      if(g.hazards.get(p)==='chest'){
+        assert.notEqual(g.zone[p],q.start);
+        assert.ok(!q.goals.some(([kind,z])=>kind==='loot'&&z===g.zone[p]));
+      }
+    }
+    for(const f of furniture){
+      assert.ok(f.cells.some(p=>g.graph[p].some(v=>g.zone[v]===f.room&&routes.has(v))),q.title+' · '+f.name);
+      for(const p of f.cells)assert.ok(!g.empty(p)&&!routes.has(p));
+    }
+  }
+});
+
+test('Le brouillard masque les meubles et examiner une salle distante ne consomme rien',()=>{
+  const g=game(),f=g.furniture.find(f=>f.kind==='altar');
+  const board=()=>g.decorations(new Set(g.s.seen));
+  assert.ok(!board().includes(f.name));
+  g.reveal(f.at);
+  assert.ok(board().includes(f.name));
+  assert.ok(!board().includes('piège repéré'));
+  g.run('t'+f.at,'loot');
+  assert.equal(g.modal,'furniture');
+  assert.ok(g.s.act);
+  assert.equal(g.s.gold,0);
+  assert.equal(g.s.known.length,0);
+});
+
+test('Chaque meuble partage la fouille de sa salle et remet son gain une seule fois',()=>{
+  for(const f of game().furniture){
+    const g=game(0),{s}=g;
+    s.life[5]=0;
+    s.pos[0]=g.graph[f.at].find(p=>g.zone[p]===f.room&&!g.furnishing.has(p));
+    g.reveal(s.pos[0]);
+    if(f.trap){
+      g.run('t'+f.at,'loot');
+      assert.equal(s.life[0],f.trap==='rune'?4:5,f.name);
+      assert.equal(s.looted.length,0);
+      assert.equal(s.gold,0);
+      assert.ok(s.forceEnd&&s.spent.includes(f.at));
+      g.run('advance');
+      assert.equal(s.round,2);
+    }
+    g.run('t'+f.cells.at(-1),'loot');
+    assert.ok(g.validGame(s),f.name);
+    assert.ok(s.looted.includes(f.room)&&!s.act,f.name);
+    if(f.gift==='heal')assert.equal(s.potions,1);
+    else if(f.gift==='ration')assert.equal(s.life[0],7);
+    else if(f.gift==='dagger')assert.equal(s.gear.stock.dagger,1);
+    else assert.equal(s.gold,f.gift==='scroll'?30:f.gift==='deck'?10:f.gift);
+    g.run('advance','pass','search','loot');
+    assert.equal(s.looted.length,1);
+    assert.equal(g.searchBlock('loot'),'Salle déjà fouillée');
+  }
+});
+
+test('Désarmer depuis le second côté du meuble reste sur place et coûte une action',()=>{
+  const g=game(1),{s}=g;
+  g.here(7,6);s.tools=true;
+  const p=g.id(8,7);
+  g.run('search','inspect','traps','advance','pass');
+  assert.ok(s.known.includes(p));
+  assert.equal(g.searchBlock('loot'),'Désarme le meuble');
+  g.run('t'+p,'disarm');
+  assert.ok(!s.act&&s.spent.includes(p));
+  assert.equal(s.pos[0],g.id(7,6));
+  assert.equal(s.life[0],6);
+});
+
+test('Un échec de désamorçage déclenche le piège et laisse le butin disponible',()=>{
+  const g=game(0),{s}=g;
+  g.here(1,12);s.tools=true;
+  g.run('search','traps','advance','pass','search','inspect','disarm');
+  assert.equal(s.pending.length,2);
+  assert.equal(s.life[0],5);
+  assert.equal(s.pos[0],g.id(1,12));
+  g.run('advance','advance','search','loot');
+  assert.equal(s.gold,25);
+});
+
+test('Le grimoire du sorcier ne recharge pas les sorts en cours',()=>{
+  const g=game(),{s}=g;
+  g.here(15,2);s.spent.push(g.id(15,1));
+  g.prepareBook(s,['fire']);
+  s.magic.used.push('courage','flame');s.magic.effects.push('courage');
+  g.run('search','inspect','loot');
+  assert.deepEqual([...s.magic.used],['courage']);
+  assert.equal(s.gold,0);
+});
+
+test('Le coffre de quête remet la corde et son artefact au lieu du contenu libre',()=>{
+  const g=game(),{s}=g;
+  s.relics={count:0,used:[]};g.chapterSetup(s,0);s.life[4]=0;g.here(10,3);
+  g.run('t'+g.id(9,3),'loot');
+  assert.equal(s.gold,25);
+  assert.equal(s.relics.count,1);
+  assert.ok(s.carrying);
+});
+
+test('La campagne pioche pour un meuble ordinaire et réserve les caches aux salles prévues',()=>{
+  const g=game(0),{s}=g;
+  g.chapterSetup(s,0);
+  g.here(2,2);
+  g.run('search','inspect','loot');
+  assert.equal(s.gold,10);
+  assert.equal(s.deck.length,23);
+  g.run('advance','pass');
+  s.life[6]=0;g.here(7,6);
+  g.run('search','loot','advance','search','inspect','loot');
+  assert.equal(s.life[0],7);
+  assert.equal(s.deck.length,23);
+});
+
+test('Le Nain désamorce sans trousse, sauf sur un bouclier noir, et doit toucher le meuble',()=>{
+  for(const sample of [0,3]){
+    const g=game(sample),{s}=g;
+    s.hero=3;g.here(5,5);
+    g.run('search','traps','advance','pass','search','inspect','disarm');
+    assert.ok(s.act&&!s.spent.length);
+    g.here(7,6);
+    g.run('disarm');
+    assert.ok(!s.act&&s.spent.includes(g.id(8,7)));
+    assert.equal(s.life[0],sample===3?5:6);
+  }
+});
+test('Une ancienne sauvegarde garde son piège désarmé et permet de quitter un meuble',()=>{
+  const g=game(),{s}=g;
+  const old=g.id(15,3),p=g.id(15,1);
+  s.spent.push(old);s.known.push(old);
+  g.here(15,1);
+  g.restore({privateContent:{test:s}});
+  assert.ok(s.spent.includes(p)&&s.known.includes(p));
+  assert.equal(g.trapAt(p),null);
+  assert.ok(g.paths(p).has(g.id(15,2)));
+});
 test('Un monstre hors de la salle ne bloque que les recherches à vue',()=>{
   const g=game();
   g.s.pos[4]=g.id(12,6);
