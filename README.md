@@ -12,10 +12,23 @@ Sur l’accueil, touchez un portrait pour comparer les héros, puis **Nouvelle p
 |---|---:|---:|---:|---|
 | Lyra · Barbare | 8 | 3 | 2 | Épée large et grande endurance |
 | Borin · Nain | 7 | 2 | 2 | Désamorce sans outils. Seul un bouclier noir déclenche le piège. |
-| Elio · Elfe | 6 | 2 | 2 | Soin de 4 PV au maximum |
-| Mira · Enchanteur | 4 | 1 | 2 | Soin et éclair à distance |
+| Elio · Elfe | 6 | 2 | 2 | 1 groupe de 3 sorts |
+| Mira · Enchanteur | 4 | 1 | 2 | 3 groupes de 3 sorts |
 
-Cette quête solo propose une sélection réduite de sorts dans **Sac / Sorts**. Chaque sort coûte une action et ne peut servir qu’une fois par partie. L’éclair fait perdre 1 PV à un ennemi visible.
+## Choisir et lancer les sorts
+
+Avec Elio ou Mira, sélectionnez **Nouvelle partie**, puis touchez les éléments souhaités. Comme vous jouez un seul héros, les quatre éléments sont disponibles au départ. Touchez à nouveau un élément pour le retirer. Validez le choix avant de remplacer une sauvegarde.
+
+| Élément | Sorts | Utilité |
+|---|---|---|
+| Air | Vent vif, Tempête, Génie | Lancer quatre dés de déplacement, faire passer un tour ou invoquer le Génie pour ouvrir une porte ou attaquer. |
+| Feu | Boule de feu, Feu du courroux, Courage | Viser un monstre ou renforcer la prochaine attaque. |
+| Eau | Eau de guérison, Sommeil, Voile de brume | Récupérer des PV, endormir un ennemi vivant ou traverser ses cases. |
+| Terre | Guérison corporelle, Peau de roc, Passe-muraille | Récupérer des PV, renforcer la défense ou traverser les murs. |
+
+Ouvrez **Sac / Sorts**, choisissez un élément, puis un sort et sa cible. Une carte grisée indique pourquoi elle est indisponible. Le sort dépense une action et sa carte disparaît des sorts disponibles pour cette quête, même si le monstre résiste. Au moment de tomber à 0 PV, un soin encore disponible peut vous sauver si vous avez gardé votre action.
+
+Les anciennes sauvegardes de l’Elfe et de l’Enchanteur proposent de choisir les groupes à la première reprise. Un ancien soin déjà lancé consomme le premier soin sélectionné. Un ancien éclair déjà lancé consomme Feu du courroux si vous choisissez le Feu.
 
 ![La crypte sur ordinateur](apercus/bureau-salle.png)
 

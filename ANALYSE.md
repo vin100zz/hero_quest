@@ -129,6 +129,19 @@ La [Règle Express de Ludovox](https://ludovox.fr/wp-content/uploads/ressources/
 
 Un point à clarifier avant de figer les règles est la défense des héros. La page 1 la lie à l’équipement et la page 3 décrit un jet de deux dés. Prévoir une valeur de base et des modificateurs configurables, puis vérifier leur priorité avec l’édition de référence. Les personnages, pouvoirs et valeurs de cette démonstration sont illustratifs.
 
+## Magie élémentaire en solo
+
+La [fiche Ludovox](https://ludovox.fr/wp-content/uploads/ressources/heroquest.pdf) précise les quatre groupes, la ligne de vue, la défausse et la possibilité de se soigner à 0 PV. Elle ne contient pas les douze cartes. Le [livret Hasbro](https://www.hasbro.com/common/instruct/HeroQuest-QuestbookfortheElf%2Cthemagicofthemirror.pdf#page=5) précise la répartition des groupes. Dans cette quête, un seul héros est présent. L’Elfe choisit un groupe et l’Enchanteur trois, sans réservation pour le personnage absent.
+
+Les [parchemins de La Forteresse de Kellar](https://assets-us-01.kc-usercontent.com/500e0a65-283d-00ef-33b2-7f1f20488fe2/eb676ecd-bf46-41a9-9436-d6082eb0341c/HEROQUEST_KELLARS_KEEP.pdf#page=15) détaillent notamment les jets de résistance, le Génie, Tempête et les effets de combat. Les [sorts de déplacement](https://heroquestelf.neocities.org/Elemental) complètent ces références.
+
+- Les deux sorts de feu directs infligent un ou deux dégâts. Chaque dé rouge à 5 ou 6 en annule un. Courage renforce la prochaine attaque de deux dés tant qu’au moins un ennemi reste en vue.
+- Le Génie attaque à cinq dés ou ouvre une porte déjà repérée, y compris un passage secret découvert. La porte peut être éloignée. L’attaque, elle, exige une ligne de vue.
+- Un gobelin endormi perd son déplacement, son attaque et sa défense. Il teste son réveil dès le lancer puis au début de son tour avec un dé rouge par point d’esprit. Un seul 6 suffit. Le squelette est immunisé.
+- Peau de roc ajoute un dé de défense jusqu’au premier dégât. Les deux soins rendent jusqu’à quatre points sans dépasser le maximum du héros.
+- Vent vif donne quatre dés au prochain jet de déplacement. Le voile et le passage à travers les murs durent un déplacement. Les cases bloquées restent interdites, les murs ne deviennent pas des portes et les autres figurines ne profitent pas du passage. Les cases inconnues sont explorées pas à pas.
+- Le grimoire enregistre les groupes retenus, les sorts déjà lancés, les effets actifs et les cibles affectées. Une reprise conserve les jets en attente sans les rejouer.
+
 ## Architecture de la PWA
 
 **Le moteur local en JavaScript** traite les actions dans la page du jeu. Le rendu combine HTML, CSS et SVG. La caméra transforme les coordonnées du plateau en positions à l’écran et inversement. La salle centrale couvre les colonnes 11 à 16 et les lignes 8 à 12 en comptant à partir de 1. La position d’un mur ou d’un piège vient des données de quête, sans dépendre des pixels de l’image.
