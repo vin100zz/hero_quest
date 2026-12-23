@@ -135,6 +135,7 @@ test('Les quatre groupes ont trois sorts distincts et les sélections incomplèt
 test('Une ancienne partie de Mira garde sa manche et ses sorts déjà dépensés',()=>{
   const storage=memory(),p=open(storage);
   Object.assign(p.game,{hero:2,healed:true,bolted:true,round:7});
+  delete p.game.gear; // La partie antérieure aux grimoires ne possédait pas encore d’inventaire.
   p.game.life[0]=3;p.save();
   const u=open(storage);
   u.showLobby();u.run('resume');assert.equal(u.modal,'schools');

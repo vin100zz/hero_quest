@@ -1,7 +1,7 @@
 // Le document contient aussi le moteur, la police et les illustrations.
 // Incrémenter la version à chaque modification des ressources précachées.
 const prefix = 'crypte:' + self.registration.scope + ':';
-const version = prefix + '4';
+const version = prefix + '5';
 const url = path => new URL(path, self.registration.scope).href;
 const page = url('index.html');
 const files = [

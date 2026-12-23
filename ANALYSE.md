@@ -72,7 +72,7 @@ Les valeurs suivantes sont des choix pour **la Crypte de cristal**. Le PDF ne fo
 
 - La pioche contient 24 cartes, dont neuf bourses de 10 à 50 pièces, cinq potions de soin, cinq gobelins errants et cinq dangers causant 1 dégât sans défense. Une potion rend jusqu’à 4 PV et peut être utilisée immédiatement à 0 PV.
 - Trois caches spéciales contiennent 50, 75 ou 100 pièces. Chacune peut être récupérée une fois. Le cristal est un objectif indépendant qui se débloque après la défaite des deux gardiens. Fouiller la salle centrale plus tôt ne bloque pas la fin de quête.
-- Lyra commence avec une trousse à outils. La disposition des pièges et des portes secrètes est propre au scénario. Un coffre piégé contient une aiguille qui coûte 1 PV et met fin au tour. Son contenu reste disponible lors d’un tour ultérieur.
+- La trousse à outils s’achète à l’armurerie. Les anciennes sauvegardes conservent leur trousse. La disposition des pièges et des portes secrètes est propre au scénario. Un coffre piégé contient une aiguille qui coûte 1 PV et met fin au tour. Son contenu reste disponible lors d’un tour ultérieur.
 
 ### Traverser une case piégée
 
@@ -91,7 +91,15 @@ Exécuter `node --test tests/dice.test.mjs tests/exploration.test.mjs` pour cont
 
 1. Lancer les dés et ouvrir la porte nord. Vérifier la [découverte du couloir](apercus/mobile-decouverte.png). Utiliser les pas restants pour rejoindre le gobelin si possible.
 2. [Attaquer](apercus/mobile-combat.png) le gobelin au contact. S’il survit, il pourra riposter à son tour. Ouvrir la porte du nord-ouest depuis le couloir et observer la [nouvelle salle](apercus/mobile-brouillard.png).
-3. Vaincre le squelette puis revenir dans la salle centrale et fouiller pour récupérer le cristal. La durée du parcours varie selon les jets. Pour rejouer, ouvrir Pause puis choisir « Rejouer la démo ».
+3. Vaincre le squelette puis revenir dans la salle centrale et fouiller pour récupérer le cristal. Rapporter le cristal à l’escalier doré sur la case de départ. L’arrivée valide immédiatement la quête si le héros y a déjà pris le cristal.
+
+### Équipement entre les quêtes
+
+La [fiche Ludovox, pages 2 et 3](https://ludovox.fr/wp-content/uploads/ressources/heroquest.pdf#page=2) associe l’attaque à l’arme, réserve les achats à l’intervalle entre deux quêtes et prévoit la récompense après le retour à l’escalier. Elle ne contient pas les prix. Le [catalogue](README.md#inventaire-et-armurerie) s’appuie sur les [tarifs du jeu de base](https://www.heroscribe.org/baloban/MainGame.htm), les [caractéristiques des cartes](https://www.scribd.com/document/631807916/Heroquest-Armoryv3) et les [précisions sur l’édition de 2021](https://forum.yeoldeinn.com/viewtopic.php?p=114019). Les illustrations des articles sont des pictogrammes SVG originaux intégrés au document.
+
+La Crypte propose une seule mission rejouable. La prime de 150 pièces, le changement gratuit de matériel et le maintien des plates après le jet de déplacement sont des choix de ce scénario solo. Vent vif double le nombre de dés de déplacement, y compris sous les plates. La hachette reste l’arme de départ de Borin. Le tir utilise la ligne de vue des sorts. À une case en diagonale, l’arbalète peut tirer si le passage est dégagé.
+
+La sauvegarde enregistre la prime une seule fois, le stock, les objets équipés, la trousse et les achats. La transition vers la quête suivante conserve les possessions du héros et renouvelle les effets, les cartes, les PV et les rencontres. Une ancienne partie retrouve l’arme du héros si elle a survécu à Rouille.
 
 ### Adversaires autonomes
 
@@ -113,7 +121,7 @@ Un seul 6 sur les dés d’esprit libère le héros. Le test a lieu dès le lanc
 
 Les adversaires découverts jouent successivement lorsque le joueur termine son tour. Le [résumé des actions](apercus/mobile-adversaires.png) indique les conséquences même si la caméra regarde ailleurs. Le journal reste accessible dans Pause. Sur [ordinateur](apercus/bureau-salle.png), le panneau latéral montre leur rôle et leur vie après leur apparition.
 
-La démonstration choisit les trajets des monstres par le plus court chemin libre. Les torches et les cristaux de décor n’ont pas d’effet. La quête s’arrête au cristal ou à la défaite de Lyra. La [version installable](README.md) conserve la partie sur l’appareil.
+La démonstration choisit les trajets des monstres par le plus court chemin libre. Les torches et les cristaux de décor n’ont pas d’effet. La quête s’arrête au retour du cristal à l’escalier ou à la défaite du héros. La [version installable](README.md) conserve la partie sur l’appareil.
 
 ## Lisibilité sur téléphone
 

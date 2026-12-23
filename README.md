@@ -49,6 +49,35 @@ Ouvrez **Bestiaire** depuis l’accueil ou le menu Pause. Chaque fiche présente
 
 Une **nouvelle partie** place les huit familles sur le plateau. Les deux gardiens du cristal restent les objectifs principaux. Les autres rencontres sont facultatives. Une sauvegarde antérieure garde les monstres de sa quête et ses gobelins errants.
 
+## Inventaire et armurerie
+
+Ouvrez **Sac** ou touchez le portrait du héros puis **Inventaire**. Les lignes turquoise indiquent les objets portés. Touchez **Équiper** ou **Retirer** pour changer de matériel sans dépenser votre action. Les dés d’attaque et de défense tiennent compte des effets actifs. Au début d’une nouvelle partie, seule l’arme personnelle est fournie.
+
+1. Fouillez les salles pour trouver de l’or. Après avoir vaincu les deux gardiens, fouillez la salle centrale et rejoignez **l’escalier doré** sur la case de départ. Le cristal rapporte 150 pièces d’or en plus du butin.
+2. Ouvrez **Armurerie** après la victoire ou depuis l’accueil. Touchez un article pour voir son effet, le solde après achat et les objets remplacés. Pendant une quête, le catalogue reste consultable depuis le sac et les achats sont fermés.
+3. Choisissez **Repartir** dans l’armurerie pour rejouer la Crypte avec le même héros, son équipement, ses potions et l’or restant. Les PV, les sorts et le donjon sont renouvelés. **Nouvelle partie** réinitialise également l’inventaire et l’or après confirmation.
+
+| Équipement | Prix en or | Effet |
+|---|---:|---|
+| Dague | 25 | 1 dé, jet possible |
+| Bâton | 100 | 1 dé, diagonale, deux mains |
+| Épée courte | 150 | 2 dés |
+| Hachette | 200 | 2 dés, jet possible |
+| Épée large | 250 | 3 dés |
+| Épée longue | 350 | 3 dés, diagonale |
+| Arbalète | 350 | 3 dés, tir à vue sauf au contact direct |
+| Hache de guerre | 450 | 4 dés, deux mains |
+| Casque | 125 | +1 dé de défense |
+| Bouclier | 150 | +1 dé de défense avec une main libre |
+| Cotte de mailles | 500 | +1 dé de défense |
+| Brassards | 550 | +1 dé de défense, accessibles à Mira |
+| Armure de plates | 850 | +2 dés de défense, déplacement à 1 dé |
+| Trousse à outils | 250 | Désarmement des pièges repérés, sans limite d’utilisation |
+
+Mira peut utiliser la dague, le bâton, les brassards et la trousse. Borin désarme sans outils. Le casque et le bouclier peuvent compléter une seule protection parmi la cotte, les brassards et les plates. Équiper le bâton ou la hache de guerre range le bouclier dans le sac. Après le jet de déplacement, attendez le prochain tour pour enfiler ou retirer les plates.
+
+La dague et la hachette s’utilisent au contact sans être perdues. À distance, chaque lancer consomme un exemplaire, même en cas d’échec. Après la perte de la dernière arme portée, le héros attaque à mains nues avec un dé. Ouvrez le sac pour sélectionner une arme de réserve.
+
 ## Premier tour
 
 1. Lancez les dés rouges pour connaître le nombre de cases disponibles.
@@ -76,7 +105,7 @@ La sauvegarde dépend du profil du navigateur ou de l’application installée. 
 Sans compilation, servez la racine du dépôt sur `localhost` pour activer le service worker. Le fichier `index.html` reste jouable seul. Avec Node.js 20 ou plus récent, lancez les tests depuis la racine du dépôt.
 
 ```sh
-node --test tests/dice.test.mjs tests/exploration.test.mjs tests/pwa.test.mjs tests/monsters.test.mjs
+node --test tests/dice.test.mjs tests/exploration.test.mjs tests/pwa.test.mjs tests/monsters.test.mjs tests/armory.test.mjs
 ```
 
 GitHub Pages publie directement la racine de la branche `main`. Lors de toute modification de `index.html`, du manifeste ou des icônes, incrémentez la version du cache dans `sw.js`. Les [règles et choix de conception](ANALYSE.md) et les [ressources graphiques](ILLUSTRATIONS.md) sont documentés dans le dépôt.

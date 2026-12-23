@@ -11,7 +11,7 @@ function quest(...faces){
   const crypto={getRandomValues(a){assert.ok(faces.length,'Jet supplémentaire');a[0]=faces.shift()-1}};
   return runInNewContext(engine+`
     lens={clientWidth:390,clientHeight:0};startGame();
-    return {s,id,zone,doors,profiles,graph,validGame,kindOf,nameOf,monster,powers,spawn,reveal,paths,targets,
+    return {s,id,zone,doors,profiles,graph,validGame,kindOf,nameOf,monster,powers,spawn,reveal,paths,targets,kitFor,
       attackDice,weapon,spellTargets,availableDread,castDread,chooseDread,activateMonster,opponents,beginHeroTurn,
       mindTest,controlledMove,reinforcements,resolveCombat,dread,visible,get modal(){return modal},
       run:doAction,restoreGame:data=>restore({privateContent:{test:data}}),get current(){return s}};
@@ -61,7 +61,7 @@ test('Une action de magie remplace la frappe. Rouille épargne la dague',()=>{
   g.activateMonster(7);assert.equal(g.s.pending.length,1);assert.equal(g.s.pending[0].title,'Rouille');
   assert.equal(g.attackDice(),1);assert.equal(g.weapon(),'Mains nues');
   assert.equal(g.castDread(7,'rust'),false);assert.equal(g.castDread(7,'fear'),false);
-  const w=quest();w.s.hero=2;meet(w,7);assert.equal(w.castDread(7,'rust'),false);
+  const w=quest();w.s.hero=2;w.s.gear=w.kitFor(2);meet(w,7);assert.equal(w.castDread(7,'rust'),false);
 });
 test('Boule de feu et Tempête, résistance sur 5 ou 6 et exactement un tour perdu',()=>{
   const g=quest(5,4);meet(g,7);
@@ -95,7 +95,7 @@ test('Sommeil et Nuage neutralisent la défense, puis un 6 libère le héros',()
   }
 });
 test('Six dés d’esprit de Mira sont sauvegardés sans second tirage',()=>{
-  const g=quest(1,1,1,2,5,6);g.s.hero=2;g.s.life[0]=4;meet(g,11);
+  const g=quest(1,1,1,2,5,6);g.s.hero=2;g.s.gear=g.kitFor(2);g.s.life[0]=4;meet(g,11);
   g.castDread(11,'sleep');assert.equal(g.s.terror.effects.length,0);
   const saved=JSON.parse(JSON.stringify(g.s));assert.ok(g.validGame(saved));
   const q=quest();q.restoreGame(saved);assert.equal(q.modal,'dice');
