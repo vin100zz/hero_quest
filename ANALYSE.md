@@ -2,7 +2,7 @@
 
 ## Plateau continu et partie solo
 
-**Un humain choisit un héros et affronte deux adversaires gérés sur l’appareil.** Le plateau reste entier pendant la partie. Les 26 colonnes, 19 lignes et 22 salles reprennent la géométrie de l’image fournie. Les passages et le décor sont propres à cette démonstration. La caméra est indépendante du mouvement du personnage. Explorer le plan ne consomme rien et ne change pas le tour.
+**Un humain choisit un héros et affronte des adversaires gérés sur l’appareil.** Le plateau reste entier pendant la partie. Les 26 colonnes, 19 lignes et 22 salles reprennent la géométrie de l’image fournie. Les passages et le décor sont propres à cette démonstration. La caméra est indépendante du mouvement du personnage. Explorer le plan ne consomme rien et ne change pas le tour.
 
 L’accueil propose les [quatre profils jouables](README.md#choisir-un-héros). Les exemples ci-dessous utilisent Lyra. Les parties de la première version conservent leurs PV et leur historique. En l’absence de héros enregistré, elles reprennent avec Lyra et le profil du Barbare.
 
@@ -95,6 +95,22 @@ Exécuter `node --test tests/dice.test.mjs tests/exploration.test.mjs` pour cont
 
 ### Adversaires autonomes
 
+La [fiche Ludovox, page 3](https://ludovox.fr/wp-content/uploads/ressources/heroquest.pdf#page=3) définit les conditions de déplacement, de combat et de lancement. Pour compléter les données absentes de cette fiche, les valeurs du [bestiaire](README.md#bestiaire-et-magie-de-la-terreur) reprennent le [tableau des monstres de la boîte de base](https://davesgeektools.com/hq/monster-chart/). Les effets des sorts suivent les cartes américaines identifiées comme telles dans cette [comparaison des éditions](https://forum.yeoldeinn.com/viewtopic.php?f=165&sid=6f958a0b547637ee36ff5dc1af1f94f8&start=80&t=5627).
+
+La quête attribue les sorts à des figurines précises. Les adversaires ordinaires, errants et invoqués ne reçoivent aucun sort. Le lanceur doit voir le héros et renonce à son attaque pour lancer une carte. Les sorts disponibles sont cachés jusqu’à leur emploi. Chaque carte lancée est retirée pour toute la quête, même en cas de résistance.
+
+| Rencontre de cette quête | Sorts et décisions |
+|---|---|
+| Orque | Invocation d’orques à distance. Sur un dé rouge, 1 à 3 appelle quatre orques, 4 ou 5 en appelle cinq et 6 en appelle six. |
+| Abomination | Rouille brise une épée ordinaire. Tempête fait perdre un tour. Boule de feu inflige deux dégâts avec deux dés de résistance. |
+| Guerrier de la Terreur | Commandement, Peur puis Éclair si la cible est alignée et qu’aucun allié ne se trouve sur la trajectoire. |
+| Gargouille | Évasion vers un refuge libre si la créature est blessée et peut s’éloigner. Tempête de feu en salle, sans exposer ses alliés. Nuage de la Terreur paralyse le héros dans la même salle ou le même couloir. |
+| Momie | Sommeil et Invocation de morts-vivants. Sur un dé rouge, 1 ou 2 donne quatre squelettes, 3 ou 4 donne trois squelettes et deux zombies, 5 ou 6 donne deux zombies et deux momies. |
+
+Ces choix de scénario et de priorité sont propres à la Crypte. Les renforts apparaissent au plus près du lanceur sur des cases libres déjà révélées et entrent dans l’ordre de jeu à la prochaine phase adverse. Les attaques de zone touchent aussi les monstres. L’éclair traverse les figurines et s’arrête aux murs et aux portes fermées.
+
+Un seul 6 sur les dés d’esprit libère le héros. Le test a lieu dès le lancement et au début du tour suivant, sauf pour Peur qui se teste à partir du tour du héros. En solo, Commandement rapproche le héros de ses ennemis, sans attaque contre un allié. Le sommeil et la paralysie empêchent aussi de se défendre. Le jeu enregistre les effets, les cartes consommées, les jets en attente et les renforts.
+
 Les adversaires découverts jouent successivement lorsque le joueur termine son tour. Le [résumé des actions](apercus/mobile-adversaires.png) indique les conséquences même si la caméra regarde ailleurs. Le journal reste accessible dans Pause. Sur [ordinateur](apercus/bureau-salle.png), le panneau latéral montre leur rôle et leur vie après leur apparition.
 
 La démonstration choisit les trajets des monstres par le plus court chemin libre. Les torches et les cristaux de décor n’ont pas d’effet. La quête s’arrête au cristal ou à la défaite de Lyra. La [version installable](README.md) conserve la partie sur l’appareil.
@@ -124,7 +140,7 @@ La [Règle Express de Ludovox](https://ludovox.fr/wp-content/uploads/ressources/
 | Page 1 · exploration | Séparer le plan statique de la quête secrète. Ouvrir une porte accessible sans consommer l’action. Révéler les éléments visibles et recalculer la portée. |
 | Page 2 · combat et sorts | Montrer cible, dés d’attaque et défense avant validation. Journaliser les résultats. Vérifier la visibilité et retirer les sorts dépensés. |
 | Pages 2 et 3 · recherches | Déplier « Fouiller » en choix distincts pour trésors, pièges et passages secrets. Expliquer chaque interdiction en fonction de la pièce et du champ de vision. Prévoir le désamorçage séparément. |
-| Page 3 · phase adverse | Après Lyra, activer les deux adversaires encore en jeu. Proposer une réaction de survie admissible avant de retirer un personnage à zéro point de vie. |
+| Page 3 · phase adverse | Activer les adversaires découverts encore en jeu. Proposer une réaction de survie admissible avant de retirer un personnage à zéro point de vie. |
 | Page 3 · fin de quête | Distinguer la réalisation de l’objectif et l’extraction. Au retour, appliquer la récompense une seule fois. Prévoir la défaite de Lyra. |
 
 Un point à clarifier avant de figer les règles est la défense des héros. La page 1 la lie à l’équipement et la page 3 décrit un jet de deux dés. Prévoir une valeur de base et des modificateurs configurables, puis vérifier leur priorité avec l’édition de référence. Les personnages, pouvoirs et valeurs de cette démonstration sont illustratifs.

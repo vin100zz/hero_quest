@@ -2,6 +2,16 @@
 
 L’outil intégré de génération d’images a créé les deux planches originales ci-dessous. Le fichier autonome intègre les versions WebP et la police [Nunito](assets/Nunito-LICENSE.txt). Les icônes de commande ont été dessinées en SVG dans la maquette. Les contours et les couleurs des salles reprennent la disposition de [l’image fournie](assets/plateau.png).
 
+### [Bestiaire](assets/bestiaire.webp)
+
+L’outil intégré imagegen a créé six pions originaux à partir de la [planche existante](assets/pions.webp) comme référence de style. Le fichier WebP transparent est intégré au jeu hors ligne.
+
+Consigne finale
+
+Create a NEW transparent mobile game character sprite sheet of exactly SIX distinct original fantasy enemies in a precise 3-column x 2-row grid, landscape 3:2. Reference image only for art style, scale and layout. Use six different original designs, do NOT recreate the characters pictured. Bold ink contours, bright jewel tones, polished 2D chibi fantasy cartoon, large expressive heads and little feet, crisp highlights and clean cel shading. All six face diagonally LEFT in a battle-ready pose. Precisely center each figure in its square grid cell, keep all parts inside that cell with clear 6% padding on ALL sides. Equal scale and size. Transparent background, NO shadows, text, frame, border, ground, tiles, or UI.
+Top row, left to right: (1) burly green orc with two big white tusks, spiky black mohawk, leather shoulder pad and heavy cleaver. (2) turquoise aquatic amphibian brute with orange fish fins, webbed feet and a small bronze trident. (3) ominous knight wearing chunky dark indigo steel armor, a closed angular helm with glowing red eye slit, long red plume, red cape and mace.
+Bottom row, left to right: (4) mischievous purple stone gargoyle with stubby horns, folded bat wings, yellow eyes and claws. (5) shambling pale mint green zombie with messy navy hair and tattered brown vest reaching forward, no gore. (6) mysterious mummy wrapped in ivory bandages with shining cyan eyes, gold circlet and an Egyptian turquoise collar. Complete full bodies, highly legible silhouettes.
+
 ### [Accueil](assets/accueil.webp)
 
 Illustration créée avec l’outil intégré imagegen à partir de la planche [des pions](assets/pions.webp). Le titre et les boutons sont composés en HTML. La version WebP est intégrée dans la page pour le jeu hors ligne.

@@ -32,6 +32,23 @@ Les anciennes sauvegardes de l’Elfe et de l’Enchanteur proposent de choisir 
 
 ![La crypte sur ordinateur](apercus/bureau-salle.png)
 
+## Bestiaire et magie de la Terreur
+
+Ouvrez **Bestiaire** depuis l’accueil ou le menu Pause. Chaque fiche présente la vie, l’esprit, les dés d’attaque et de défense et le déplacement maximal. **Sorts de la Terreur** décrit les douze pouvoirs adverses. En cours de partie, les sorts déjà lancés y sont signalés.
+
+| Monstre | Mouvement | Attaque | Défense | PV | Esprit |
+|---|---:|---:|---:|---:|---:|
+| Gobelin | 10 | 2 | 1 | 1 | 1 |
+| Orque | 8 | 3 | 2 | 1 | 2 |
+| Abomination | 6 | 3 | 3 | 2 | 3 |
+| Guerrier de la Terreur | 7 | 4 | 4 | 3 | 3 |
+| Gargouille | 6 | 4 | 5 | 3 | 4 |
+| Squelette | 6 | 2 | 2 | 1 | 0 |
+| Zombie | 5 | 2 | 3 | 1 | 0 |
+| Momie | 4 | 3 | 4 | 2 | 0 |
+
+Une **nouvelle partie** place les huit familles sur le plateau. Les deux gardiens du cristal restent les objectifs principaux. Les autres rencontres sont facultatives. Une sauvegarde antérieure garde les monstres de sa quête et ses gobelins errants.
+
 ## Premier tour
 
 1. Lancez les dés rouges pour connaître le nombre de cases disponibles.
@@ -59,7 +76,7 @@ La sauvegarde dépend du profil du navigateur ou de l’application installée. 
 Sans compilation, servez la racine du dépôt sur `localhost` pour activer le service worker. Le fichier `index.html` reste jouable seul. Avec Node.js 20 ou plus récent, lancez les tests depuis la racine du dépôt.
 
 ```sh
-node --test tests/dice.test.mjs tests/exploration.test.mjs tests/pwa.test.mjs
+node --test tests/dice.test.mjs tests/exploration.test.mjs tests/pwa.test.mjs tests/monsters.test.mjs
 ```
 
 GitHub Pages publie directement la racine de la branche `main`. Lors de toute modification de `index.html`, du manifeste ou des icônes, incrémentez la version du cache dans `sw.js`. Les [règles et choix de conception](ANALYSE.md) et les [ressources graphiques](ILLUSTRATIONS.md) sont documentés dans le dépôt.
