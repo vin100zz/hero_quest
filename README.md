@@ -76,6 +76,34 @@ Ouvrez **Bestiaire** depuis l’accueil ou le menu Pause. Chaque fiche présente
 
 La **quête libre** place les huit familles sur le plateau. Les deux gardiens du cristal restent les objectifs principaux. Les autres rencontres sont facultatives. Une sauvegarde antérieure garde les monstres de sa quête et ses gobelins errants. En campagne, chaque chapitre définit sa propre sélection de monstres et de sorts.
 
+## Les 14 artefacts
+
+Chaque chapitre des **Cloches d’ambre** recèle un artefact original. Fouillez les salles de mission après en avoir éliminé les monstres. Les chapitres 5 et 10 remettent leur artefact à l’escalier. Les objets restent cachés jusqu’à leur découverte. Aucun achat n’est nécessaire.
+
+Touchez **Sac → Artefacts** ou ouvrez le sac depuis le grimoire. Chaque fiche explique le pouvoir, son coût et les conditions d’utilisation. Un pouvoir permanent fonctionne dès la découverte. Les pouvoirs limités se rechargent au début de la quête suivante. La collection accompagne le héros en quête libre après la campagne. Une nouvelle partie indépendante commence sans artefacts.
+
+<details>
+<summary>Voir les 14 pouvoirs et leurs lieux de découverte</summary>
+
+| Quête | Artefact | Découverte | Pouvoir |
+|---|---|---|---|
+| 1 | Gourde d’écume | Corde goudronnée | Soigne jusqu’à 2 PV sans action, une fois par quête |
+| 2 | Ancre du passeur | Bourse du passeur | Une action pour rejoindre l’escalier libre, objectifs remplis et aucun ennemi en vue |
+| 3 | Prisme du chenal | Légende du plan | Détecte aussi les portes secrètes lors de la recherche des pièges |
+| 4 | Gant du fondeur | Marteau gravé | Protège l’épée du premier sort de Rouille |
+| 5 | Pointe du guet | Retour à l’escalier | Ajoute un dé à l’attaque armée contre les morts-vivants, sauf sous Peur |
+| 6 | Sceau de cire | Moule de la vanne | Sauve le premier désamorçage raté |
+| 7 | Écu des brisants | Part du convoi | Absorbe un dégât du premier coup qui passe la défense |
+| 8 | Encrier des marées | Registre salé | Restitue un sort terminé à Elio ou Mira sans action, une fois par quête |
+| 9 | Diapason clair | Verre accordé | Ajoute un dé aux tests d’esprit contre la Terreur |
+| 10 | Lanterne grise | Retour à l’escalier | Une action inflige 1 dégât à chaque mort-vivant visible, une fois par quête |
+| 11 | Harnais du treuil | Contrepoids en or | Annule la pénalité de marche des plates |
+| 12 | Médaillon des voix | Plaque d’ambre | À 0 PV, permet de retrouver tous ses PV une fois par quête |
+| 13 | Résine de lune | Résine des verriers | Annule un dégât de chaque Boule de feu ou Tempête de feu ennemie |
+| 14 | Cloche d’ambre | Battant d’ambre | Une action inflige 2 dégâts à une cible visible, une fois par quête |
+
+</details>
+
 ## Inventaire et armurerie
 
 Ouvrez **Sac** ou touchez le portrait du héros puis **Inventaire**. Les lignes turquoise indiquent les objets portés. Touchez **Équiper** ou **Retirer** pour changer de matériel sans dépenser votre action. Les dés d’attaque et de défense tiennent compte des effets actifs. Au début d’une nouvelle partie, seule l’arme personnelle est fournie.

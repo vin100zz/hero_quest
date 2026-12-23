@@ -93,6 +93,13 @@ Exécuter `node --test tests/dice.test.mjs tests/exploration.test.mjs` pour cont
 2. [Attaquer](apercus/mobile-combat.png) le gobelin au contact. S’il survit, il pourra riposter à son tour. Ouvrir la porte du nord-ouest depuis le couloir et observer la [nouvelle salle](apercus/mobile-brouillard.png).
 3. Vaincre le squelette puis revenir dans la salle centrale et fouiller pour récupérer le cristal. Rapporter le cristal à l’escalier doré sur la case de départ. L’arrivée valide immédiatement la quête si le héros y a déjà pris le cristal.
 
+### Artefacts des Cloches d’ambre
+
+Les [pages 1 et 2 de la fiche Ludovox](https://ludovox.fr/wp-content/uploads/ressources/heroquest.pdf) indiquent que les artefacts restent cachés et qu’un trésor spécial se découvre une seule fois. La fiche ne précise pas les pouvoirs. Les [14 artefacts](README.md#les-14-artefacts), leurs illustrations et les règles de recharge ont été créés pour cette campagne solo.
+
+Douze découvertes accompagnent des trésors de mission obligatoires. Elles ne consomment aucune carte de la pioche ordinaire et les conditions de fouille restent applicables. Les deux missions qui ne demandent aucune fouille remettent leur artefact au retour. Aucune découverte ne dépend d’une salle facultative.
+
+Dans les sauvegardes antérieures, les quêtes validées et les salles fouillées déterminent la collection. Les charges utilisées sont sauvegardées avant l’affichage du résultat. Un nouvel essai restitue la collection du départ. Le passage à la quête suivante conserve les découvertes et recharge les pouvoirs limités.
 ### Équipement entre les quêtes
 
 La [fiche Ludovox, pages 2 et 3](https://ludovox.fr/wp-content/uploads/ressources/heroquest.pdf#page=2) associe l’attaque à l’arme, réserve les achats à l’intervalle entre deux quêtes et prévoit la récompense après le retour à l’escalier. Elle ne contient pas les prix. Le [catalogue](README.md#inventaire-et-armurerie) s’appuie sur les [tarifs du jeu de base](https://www.heroscribe.org/baloban/MainGame.htm), les [caractéristiques des cartes](https://www.scribd.com/document/631807916/Heroquest-Armoryv3) et les [précisions sur l’édition de 2021](https://forum.yeoldeinn.com/viewtopic.php?p=114019). Les illustrations des articles sont des pictogrammes SVG originaux intégrés au document.

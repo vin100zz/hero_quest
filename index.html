@@ -562,6 +562,29 @@ body .hq .end{min-height:44px;font-size:17px;padding:6px 8px 10px}
  .hq .window:has(.chapters) .end{font-size:17px}
  .hq .quest-name{font-size:19px}
 }
+.hq .window .reliquary{display:flex;--hi:#a87af1;--lo:#693abe;min-height:44px;font-size:17px}
+.hq .window:has(.collection,.relic,.discovery){max-width:420px;grid-template-columns:minmax(0,1fr);gap:11px;max-height:min(calc(100% - 6px),calc(100svh - 32px))}
+.hq .collection{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;overflow-y:auto;overscroll-behavior:contain;max-height:min(63svh,515px);padding:3px;scrollbar-width:thin;scrollbar-color:#9697ec #262350}
+.hq .collection button,.hq .unfound{display:flex;align-items:center;text-align:left;gap:6px;min-height:66px;background:linear-gradient(135deg,#60469f,#30245f);border:2px solid #1a1440;box-shadow:inset 0 2px #c2b9ff42,0 2px #1c143e;border-radius:12px;padding:5px;font-size:14px}
+.hq .collection button:hover,.hq .collection button:focus-visible{border-color:#ffde84}
+.hq .collection small{display:block;color:#ffdf80;margin-top:3px;font-size:12px}
+.hq .collection svg{width:26%;height:auto;filter:drop-shadow(0 2px #181433)}
+.hq .unfound{color:#b6bce0;background:#282552;justify-content:center;box-shadow:none}
+.hq .unfound svg{width:24px}
+.hq .discovery,.hq .merch.relic{background:radial-gradient(ellipse at 18% 44%,#975aca,#382570 70%);border:2px solid #ffd372;border-radius:17px;box-shadow:inset 0 3px #ffffff42,0 3px #20143b}
+.hq .discovery{display:flex;align-items:center;text-align:left;gap:14px;padding:12px;text-shadow:var(--outline);font-size:20px}
+.hq .discovery svg{width:65px;height:65px;filter:drop-shadow(0 3px #2b175a)}
+.hq .discovery small{display:block;color:#ffdf80;font-size:14px;margin-bottom:4px}
+@container(max-width:365px){
+ .hq .collection{gap:5px;padding:2px}
+ .hq .collection button,.hq .unfound{font-size:12px;gap:4px;padding:4px;min-height:60px}
+ .hq .collection small{font-size:11px}
+ .hq .discovery{gap:10px;font-size:17px}
+ .hq .discovery svg{width:49px;height:49px}
+ .hq .window:has(.discovery,.relic,.collection){gap:7px}
+ .hq .window:has(.discovery,.relic) .note,.hq .window:has(.relic) .inset .line{font-size:14px}
+ .hq .window:has(.relic) .title{font-size:17px}
+}
 </style>
 <script>
 (()=>{
@@ -615,6 +638,21 @@ window.addEventListener('online',()=>offlineReady?updateAppStatus():prepareOffli
 window.addEventListener('offline',updateAppStatus);
 prepareOffline();
 const shapes={
+ flask:'<path fill="#d79745" d="M17 3h14v11H17Z"/><path fill="#b9fbff" d="M14 10h20v6l-4 2q20 25-6 26T18 18l-4-2Z"/><path fill="#159cb8" d="M12 29q4-6 12 0t12 0q1 12-12 12T12 29Z"/><path stroke="white" d="M17 33q4 5 10 2"/>',
+ moor:'<circle cx="24" cy="10" r="7" fill="#ffda59"/><path fill="#7ce7ff" d="M20 17h8v4h7v6h-7v9l8-5-3-3 11-2-2 12-3-2-15 9L9 36l-3 2-2-12 11 2-3 3 8 5v-9h-7v-6h7Z"/>',
+ prism:'<path fill="#ad86ff" d="M24 3 45 38 25 45 3 35Z"/><path fill="#71ebfe" d="M24 3 3 35l23-5 19 8Z"/><path fill="#fff9af" d="m24 3 2 27-23 5Z"/><path d="m26 30-1 15"/>',
+ mitt:'<path fill="#ff8b38" d="M13 44 8 30 3 19q2-6 7-2l5 5-2-14q2-5 7-2l2 11V5q4-5 7 0l1 12 3-10q6-2 6 4l-2 12 4-6q5 1 4 5L35 44Z"/><path fill="#fadb4b" d="M11 35h27v9H11Z"/><path fill="#fa605b" d="m24 18 7 7-7 7-7-7Z"/>',
+ spur:'<path fill="#b48353" d="M5 38 28 15l6 6L10 44Z"/><path fill="#aeeaff" d="m16 20 9-11 20-6-5 19-12 10-1-10Z"/><path stroke="white" d="m29 18 9-8"/><path fill="#ffe36b" d="m9 23 5-6 16 16-6 6Z"/>',
+ seal:'<path fill="#df4768" d="M15 5q9-6 17 1 12-1 10 12 8 10-2 16-1 11-13 9-11 6-16-3Q0 37 6 26q-8-10 2-14Z"/><circle fill="#ff8765" cx="24" cy="23" r="13"/><path fill="#ffdc67" d="m24 13 7 10-7 10-7-10Z"/>',
+ aegis:'<path fill="#ffcf4d" d="M4 10 24 3l20 7q0 26-20 35Q4 36 4 10Z"/><path fill="#3176cd" d="M10 15 24 9l14 6q-1 15-14 23-13-8-14-23Z"/><path stroke="#a9faff" stroke-width="4" d="M15 23q4-4 9 0t9 0"/>',
+ ink:'<path fill="#8761cb" d="M10 24h19l7 8v11H3V32Z"/><path fill="#ffc149" d="M8 18h23v8H8Z"/><path fill="#89f0de" d="M21 27Q17 5 44 3q2 12-4 16h-5l1 3Z"/><path d="M19 30 36 11"/>',
+ fork:'<path fill="#ffcb4b" d="M7 5h8v14q0 9 9 9t9-9V5h8v14q0 13-13 16v10h-8V35Q7 32 7 19Z"/><path fill="#80f2ff" d="m24 6 6 9-6 9-6-9Z"/>',
+ lamp:'<path stroke="#ffe081" stroke-width="4" d="M16 12q0-16 16 0"/><path fill="#adfcef" d="M10 17h28l-3 22H13Z"/><path fill="#8893cb" d="M6 17 17 9h14l11 8ZM9 43l4-7h22l4 7Z"/><path fill="#fff16f" d="m24 18 6 10-6 7-6-7Z"/>',
+ rig:'<path fill="#ce6c3e" d="M9 4h8l7 19 7-19h8l-5 26 6 10H8l6-10Z"/><path fill="#fab83c" d="M6 29h36v12H6Z"/><circle fill="#8ce7ff" cx="24" cy="32" r="8"/>',
+ medal:'<path fill="#64a3fa" d="m6 4 12 1 7 14L32 5l11-1-13 22H18Z"/><circle cx="24" cy="31" r="14" fill="#ffe359"/><path fill="#ec5580" d="M24 39q-15-12-5-14 4 0 5 4 2-4 5-4 11 2-5 14Z"/>',
+ resin:'<path fill="#ff873b" d="M25 2Q43 20 41 30a17 16 0 0 1-34-1Q7 19 25 2Z"/><path fill="#ffe765" d="M32 13Q14 25 35 33 11 42 13 26q2-11 19-13Z"/>',
+ bell:'<circle fill="#ffe875" cx="24" cy="7" r="5"/><circle fill="#ff9a34" cx="24" cy="38" r="7"/><path fill="#ffbf3d" d="M5 36v-5q6-1 6-10a13 13 0 0 1 26 0q0 9 6 10v5Z"/><path stroke="#fff4a8" stroke-width="4" d="M17 23q0-7 6-8"/><path fill="#6ceefa" d="m26 20 5 6-5 6-5-6Z"/>',
+ sealed:'<path stroke="#9796bc" stroke-width="5" d="M14 23V13a10 10 0 0 1 20 0v10"/><rect x="7" y="19" width="34" height="24" rx="6" fill="#8385b7"/><path d="M24 28v6" stroke-width="5"/>',
  stairs:'<path fill="#f3a332" d="M3 43V32h10V22h10V12h10V3h12v40Z"/><path stroke="#fff9bd" d="M6 35h9m1-10h9m1-10h9m1-9h6"/>',
  staff:'<path fill="#bd6634" d="M3 40 29 9l8 7L8 45Z"/><path fill="#ffb932" d="M21 13 34 3l11 9-10 15-12-5Z"/><path fill="#7cfaff" d="M27 13 34 5l8 7-8 9Z"/>',
  hatchet:'<path fill="#bd6634" d="M3 39 34 5l7 6L9 45Z"/><path fill="#a5ceff" d="m17 9 9-5 16 15 3 12-10 6q-2-12-18-28Z"/><path stroke="#fff" d="m24 13 9 8 5 10"/>',
@@ -716,7 +754,7 @@ const dread={
 const mental=['fear','sleep','cloud','command'];
 const elements={air:'Air',fire:'Feu',water:'Eau',earth:'Terre'};
 const spells={
- wind:{group:'air',name:'Vent vif',text:'Double tes dés de déplacement au prochain jet (4 dés, ou 2 en plates).'},
+ wind:{group:'air',name:'Vent vif',text:'Double tes dés de déplacement au prochain jet (4 dés, ou 2 en plates sans harnais).'},
  storm:{group:'air',name:'Tempête',text:'Un monstre visible passe son prochain tour.',target:true},
  genie:{group:'air',name:'Génie',text:'Attaque un monstre visible avec 5 dés ou ouvre à distance une porte repérée.',target:true},
  flame:{group:'fire',name:'Boule de feu',text:'2 dégâts. La cible lance 2 dés rouges et annule 1 dégât par 5 ou 6.',target:true},
@@ -945,7 +983,42 @@ const roomCell=z=>{
  const [x,y,w,h]=zones[z];
  return id(x+Math.floor((w-1)/2),y+Math.floor((h-1)/2));
 };
-const possessions=({gold,potions,tools,gear})=>({gold,potions,tools,gear:JSON.parse(JSON.stringify(gear))});
+// Dans l’ordre de la campagne. Une salle nulle indique une remise à l’escalier.
+const relics=[
+ {key:'flask',room:4,name:'Gourde d’écume',use:'Boire',free:true,text:'Récupère jusqu’à 2 PV pendant ton tour. Ne peut pas te ranimer.'},
+ {key:'moor',room:0,name:'Ancre du passeur',use:'Rentrer',text:'Une fois les objectifs remplis, rejoins directement l’escalier libre si aucun ennemi n’est en vue.'},
+ {key:'prism',room:13,name:'Prisme du chenal',text:'Quand tu cherches des pièges, tu repères aussi les portes secrètes du même lieu.'},
+ {key:'mitt',room:14,name:'Gant du fondeur',auto:true,text:'Intercepte le premier sort de Rouille. Ton épée reste intacte.'},
+ {key:'spur',room:null,name:'Pointe du guet',text:'Ajoute 1 dé aux attaques de ton arme contre les squelettes, zombies et momies, sauf sous Peur.'},
+ {key:'seal',room:18,name:'Sceau de cire',auto:true,text:'Transforme ton premier désamorçage raté en réussite. Une trousse reste nécessaire sauf pour Borin.'},
+ {key:'aegis',room:9,name:'Écu des brisants',auto:true,text:'Absorbe 1 dégât de la première attaque qui franchit ta défense. Les pièges et sorts ne le déclenchent pas.'},
+ {key:'ink',room:6,name:'Encrier des marées',use:'Réécrire',free:true,text:'Elio ou Mira peut récupérer un sort élémentaire déjà lancé dont l’effet a pris fin.'},
+ {key:'fork',room:5,name:'Diapason clair',text:'Lance 1 dé d’esprit supplémentaire pour résister aux sorts de la Terreur ou rompre leur emprise.'},
+ {key:'lamp',room:null,name:'Lanterne grise',use:'Illuminer',text:'Chaque mort-vivant en ligne de vue perd 1 PV sans défense. Les autres créatures sont épargnées.'},
+ {key:'rig',room:20,name:'Harnais du treuil',text:'L’armure de plates ne ralentit plus ta marche. Tu retrouves tes 2 dés de déplacement.'},
+ {key:'medal',room:11,name:'Médaillon des voix',auto:true,text:'À 0 PV, choisis de revenir à la vie avec tous tes PV depuis l’écran Dernière chance.'},
+ {key:'resin',room:0,name:'Résine de lune',text:'Réduit de 1 les dégâts de chaque Boule de feu ou Tempête de feu ennemie après tes jets de résistance.'},
+ {key:'bell',room:21,name:'Cloche d’ambre',use:'Faire sonner',text:'Choisis un ennemi en ligne de vue. L’onde lui retire 2 PV sans défense.'}
+];
+const relicByKey=Object.fromEntries(relics.map((r,i)=>[r.key,{...r,index:i}]));
+const freshRelics=(count=0)=>({count,used:[]});
+// Les quêtes imposent la fouille du lieu désigné avant la sortie. Cela permet
+// aussi de restituer les découvertes des anciennes parties sans rejouer les jets.
+function discoveries(game){
+ const i=game.chapter;
+ return i===undefined?0:i+Number(game.crystal||game.looted.includes(relics[i].room));
+}
+function validRelics(game){
+ const book=game.relics;
+ if(book===undefined)return true;
+ if(!book||!Number.isInteger(book.count)||book.count<0||book.count>relics.length)return false;
+ if(game.chapter!==undefined&&(book.count!==discoveries(game)||game.entry.relics?.count!==game.chapter))return false;
+ return Array.isArray(book.used)&&new Set(book.used).size===book.used.length&&book.used.every(k=>{
+   const r=relicByKey[k];
+   return typeof k==='string'&&r?.index<book.count&&!!(r.auto||r.use);
+ });
+}
+const possessions=({gold,potions,tools,gear,relics})=>({gold,potions,tools,gear:JSON.parse(JSON.stringify(gear)),relics:freshRelics(relics?.count)});
 function chapterSetup(game,index){
  const q=campaign[index];
  game.chapter=index;game.entry=possessions(game);
@@ -1010,7 +1083,7 @@ function validGame(data){
     &&all(data.met,n=>n!==0&&actor(n))&&(data.order===null||all(data.order,actor))
     &&['seen','known','spent','pits','rubble','escape'].every(key=>all(data[key],cell))
     &&['open','secrets','looted'].every(key=>all(data[key],natural))
-    &&all(data.deck,c=>cards.includes(c))&&validBook(data);
+    &&all(data.deck,c=>cards.includes(c))&&validBook(data)&&validRelics(data);
 }
 function createSlot(key){
   let current=null,stamp='',warning='';
@@ -1059,7 +1132,7 @@ function setup(el,device){
  const learned=()=>spellList(s.magic?.groups||[]);
  const remaining=()=>learned().filter(k=>!s.magic.used.includes(k));
  const rescue=()=>s.act?remaining().filter(k=>spells[k].heal):[];
- const lastChance=()=>!s.declined&&(s.potions||rescue().length);
+ const lastChance=()=>!s.declined&&(s.potions||rescue().length||charged('medal'));
  const hero=()=>heroes[s.hero??0];
  const kindOf=n=>s.kinds?.[n-4]??(n===5?5:4);
  const monster=n=>profiles[kindOf(n)];
@@ -1072,7 +1145,20 @@ function setup(el,device){
  const hand=()=>s.gear.worn.find(k=>equipment[k].slot==='hand');
  const held=()=>equipment[hand()];
  const weapon=()=>held()?.name||'Mains nues';
- const moveDice=()=>s.gear.worn.includes('plate')?1:2;
+ const moveDice=()=>s.gear.worn.includes('plate')&&!owns('rig')?1:2;
+ const owns=k=>relicByKey[k]?.index<(s.relics?.count??0);
+ const charged=k=>owns(k)&&!s.relics.used.includes(k);
+ const mindDice=()=>hero().mind+Number(owns('fork'));
+ let relicKey='';
+ function expend(k){
+   s.relics.used.push(k);log('Artefact · '+relicByKey[k].name);
+ }
+ function discover(room){
+   const r=relics[s.chapter];
+   if(!r||r.room!==room||owns(r.key))return null;
+   s.relics.count++;log('Artefact découvert · '+r.name);
+   return r;
+ }
  const stairs=()=>quest()?roomCell(quest().start):id(12,9);
  const reward=()=>quest()?.fee??150;
  const finale=()=>s.chapter===campaign.length-1;
@@ -1251,6 +1337,8 @@ function setup(el,device){
    if(validGame(data)){
      s=data;hasGame=true;selected=s.hero??0;
      s.gear??=kitFor(selected,s.terror?.used.includes('rust'));
+     s.relics??=freshRelics(discoveries(s));
+     if(s.entry)s.entry.relics=freshRelics(s.chapter);
      modal=lobby?'':s.pending.length?'dice':s.crystal?'win':!s.life[0]?(lastChance()?'revive':'loss'):s.escape.length?'escape':'';msg='';parties[device]=s;
      cam={x:X(s.pos[0])+.5,y:Y(s.pos[0])+.5,size:0};previous=null;notice=slot?.warning||'';
    }
@@ -1422,6 +1510,7 @@ function setup(el,device){
  function finishQuest(){
    if(!s.carrying||s.crystal||!s.life[0]||s.pos[0]!==stairs())return false;
    s.carrying=false;s.crystal=true;s.gold+=reward();
+   discover(null);
    log(chapterName()+' · +'+reward()+' or');modal='win';return true;
  }
  function searchBlock(type){
@@ -1461,18 +1550,24 @@ function setup(el,device){
    s.potions--;const before=s.life[0];s.life[0]=Math.min(maxLife(0),before+4);
    result('Potion de soin',hero().name+' récupère '+(s.life[0]-before)+' PV.','potion');afterEffects();
  }
+ function findSecrets(cells){
+   const found=doors.filter(d=>d.secret&&(cells.has(d.a)||cells.has(d.b))&&!s.secrets.includes(d.key));
+   s.secrets.push(...found.map(d=>d.key));
+   return found.length;
+ }
  function search(type){
    if(searchBlock(type))return;
    const cells=location(),z=zone[s.pos[0]];
    consumeAction();
    if(type==='secrets'){
-     const found=doors.filter(d=>d.secret&&(cells.has(d.a)||cells.has(d.b))&&!s.secrets.includes(d.key));
-     s.secrets.push(...found.map(d=>d.key));
-     result(found.length?'Passage secret !':'Aucune découverte',found.length?plural(found.length,'porte révélée','portes révélées')+'. Les portes violettes restent fermées.':'Aucune autre porte secrète ici.','door');
+     const n=findSecrets(cells);
+     result(n?'Passage secret !':'Aucune découverte',n?plural(n,'porte révélée','portes révélées')+'. Les portes violettes restent fermées.':'Aucune autre porte secrète ici.','door');
    }else if(type==='traps'){
      const found=[...cells].filter(p=>trapAt(p)&&!s.pits.includes(p));
      for(const p of found)if(!s.known.includes(p))s.known.push(p);
-     result(found.length?'Danger repéré':'Zone inspectée',found.length?plural(found.length,'piège signalé','pièges signalés')+'. Touche un repère pour voir les options.':'Aucun piège caché dans cette zone.','warn');
+     const extra=owns('prism')?findSecrets(cells):0;
+     const detail=found.length?plural(found.length,'piège signalé','pièges signalés')+'. Touche un repère pour voir les options.':'Aucun piège caché dans cette zone.';
+     result(found.length?'Danger repéré':'Zone inspectée',detail+(extra?' Prisme · '+plural(extra,'porte révélée','portes révélées')+'.':''),extra?'prism':'warn');
    }else if(crystalReady()){
      s.carrying=true;log(hero().name+' libère le cristal.');
      if(!finishQuest())result('Cristal en poche','Rejoins l’escalier doré au centre pour gagner '+reward()+' pièces d’or et accéder à l’armurerie.','gem');
@@ -1485,7 +1580,12 @@ function setup(el,device){
        s.gold+=coins;
        if(gift==='heal')s.potions++;
        if(gift==='kit')s.tools=true;
-       result(label,'+'+coins+' or'+(gift==='heal'?' · Potion de soin':gift==='kit'?' · Trousse à outils':''),'chest');
+       const treasure='+'+coins+' or'+(gift==='heal'?' · Potion de soin':gift==='kit'?' · Trousse à outils':'');
+       const r=discover(z);
+       if(r){
+         result(r.name,label+' · '+treasure,r.key);
+         s.pending.at(-1).discovery=true;
+       }else result(label,treasure,'chest');
      }else if(!quest()&&specials[z]){
        s.gold+=specials[z];
        result('Cache secrète','Trésor unique · +'+specials[z]+' pièces d’or.','coins');
@@ -1558,8 +1658,10 @@ function setup(el,device){
    const from=s.pos[0],disarm=action==='disarm',step=action==='enter';
    if(disarm?!canDisarm(p):step?(!s.steps||!empty(p)||!passage(from,p)||trapAt(p)==='chest'):!landings(p).includes(landing))return;
    if(p!==from)s.steps--;
-   const values=step?[]:dice(1),fail=step||!!count(values,disarm&&hero().expert?'black':'skull');
-   if(!step)checkDie(disarm?'Désamorçage':'Saut',values,fail?'Échec !':disarm?'Piège désamorcé':'Saut réussi',fail?'Le piège se déclenche.':disarm?'La case est sûre.':'Deux cases de mouvement utilisées.');
+   const values=step?[]:dice(1),miss=step||!!count(values,disarm&&hero().expert?'black':'skull');
+   const sealed=disarm&&miss&&charged('seal'),fail=miss&&!sealed;
+   if(sealed)expend('seal');
+   if(!step)checkDie(disarm?'Désamorçage':'Saut',values,fail?'Échec !':disarm?'Piège désamorcé':'Saut réussi',sealed?'Le Sceau de cire annule l’échec.':fail?'Le piège se déclenche.':disarm?'La case est sûre.':'Deux cases de mouvement utilisées.');
    if(disarm||fail){
      s.pos[0]=p;reveal(p);checkCourage();
      if(disarm)consumeAction();
@@ -1582,6 +1684,54 @@ function setup(el,device){
    s.pending.push({kind:'move',values:s.movement});modal='dice';
  }
  const visibleEnemies=()=>enemies().filter(n=>visible(s.pos[n]));
+ const undeadInSight=()=>visibleEnemies().filter(n=>monster(n).undead);
+ const fadedSpells=()=>s.magic?.used.filter(k=>!hasEffect(k)&&!s.magic.moving.includes(k)&&
+   !(k==='sleep'&&s.magic.sleep!==null)&&!(k==='storm'&&s.magic.storm!==null))||[];
+ function relicBlock(k){
+   const r=relicByKey[k];
+   if(!r?.use||!owns(k))return 'Pouvoir indisponible';
+   if(camp()||lobby||s.crystal)return 'Utilisable pendant la quête';
+   if(!charged(k))return 'Déjà utilisé dans cette quête';
+   if(!s.life[0]||s.pending.length||s.order||s.escape.length)return 'Attends ton tour';
+   if(!r.free&&!s.act)return 'Action utilisée';
+   if(k==='flask'&&s.life[0]===maxLife(0))return 'Vie au maximum';
+   if(k==='moor'){
+     if(!s.carrying)return 'Termine les objectifs';
+     if(visibleEnemies().length)return 'Monstre en vue';
+     if(!empty(stairs()))return 'Escalier occupé';
+   }
+   if(k==='ink'&&!s.magic)return 'Elio et Mira uniquement';
+   if(k==='ink'&&!fadedSpells().length)return 'Aucun sort à récupérer';
+   if(k==='lamp'&&!undeadInSight().length)return 'Aucun mort-vivant en vue';
+   if(k==='bell'&&!visibleEnemies().length)return 'Aucun ennemi en vue';
+   return '';
+ }
+ function useRelic(k,target){
+   if(relicBlock(k))return;
+   if(k==='ink'&&!fadedSpells().includes(target))return;
+   if(k==='bell'&&!visibleEnemies().includes(target))return;
+   const r=relicByKey[k];
+   expend(k);
+   if(!r.free)consumeAction();
+   let detail;
+   if(k==='moor'){
+     s.pos[0]=stairs();finishQuest();return;
+   }else if(k==='flask'){
+     const heal=Math.min(maxLife(0)-s.life[0],2);s.life[0]+=heal;
+     detail=hero().name+' récupère '+heal+' PV.';
+   }else if(k==='ink'){
+     s.magic.used=s.magic.used.filter(v=>v!==target);
+     detail=spells[target].name+' rejoint le grimoire.';
+   }else if(k==='lamp'){
+     const victims=undeadInSight();
+     victims.forEach(n=>woundEnemy(n,1));
+     detail=plural(victims.length,'mort-vivant touché','morts-vivants touchés')+' · −1 PV chacun.';
+   }else if(k==='bell'){
+     woundEnemy(target,2);
+     detail=nameOf(target)+(s.life[target]?' perd 2 PV.':' est vaincu.');
+   }
+   result(r.name,detail,k);afterEffects();
+ }
  const knownDoors=()=>doors.filter(d=>!s.open.includes(d.key)&&(!d.secret||s.secrets.includes(d.key))&&(s.seen.includes(d.a)||s.seen.includes(d.b)));
  const spellTargets=k=>visibleEnemies().filter(n=>k!=='sleep'||!monster(n).undead);
  function spellBlock(k){
@@ -1643,7 +1793,8 @@ function setup(el,device){
  function checkCourage(){
    if(hasEffect('courage')&&!visibleEnemies().length){unbind('courage');log('Courage se dissipe.')}
  }
- const attackDice=()=>afflicted('fear')?1:(held()?.attack||1)+(hasEffect('courage')?2:0);
+ const bane=n=>!!(n&&owns('spur')&&held()&&!afflicted('fear')&&monster(n).undead);
+ const attackDice=n=>afflicted('fear')?1:(held()?.attack||1)+(hasEffect('courage')?2:0)+Number(bane(n));
  const defenceDice=()=>hero().defence+s.gear.worn.reduce((v,k)=>v+(equipment[k].defence||0),0)+(hasEffect('skin')?1:0);
  function woundEnemy(n,damage){
    s.life[n]=Math.max(0,s.life[n]-damage);
@@ -1655,7 +1806,7 @@ function setup(el,device){
  }
  function resolveCombat(attacker,defender,genie=false){
    const sleeping=defender===0?afflicted('sleep')||afflicted('cloud'):s.magic?.sleep===defender;
-   const player={attack:genie?5:attackDice(),defence:defenceDice()};
+   const player={attack:genie?5:attackDice(defender),defence:defenceDice()};
    const foe=monster(attacker||defender);
    const r=combat(attacker,defender,genie?0:+s.pits.includes(s.pos[attacker]),sleeping?(defender===0?player.defence:foe.defence):+s.pits.includes(s.pos[defender]),player,foe);
    if(genie)r.genie=true;
@@ -1665,6 +1816,9 @@ function setup(el,device){
      if(held()?.throwable&&!contact(defender)){log(weapon()+' lancée et perdue.');loseWeapon()}
    }
    r.before=s.life[defender];
+   if(defender===0&&r.damage&&charged('aegis')){
+     expend('aegis');r.ward=true;r.damage--;
+   }
    if(defender===0)hurt(r.damage);else woundEnemy(defender,r.damage);
    r.after=s.life[defender];
    s.pending.push(r);
@@ -1710,7 +1864,7 @@ function setup(el,device){
    }
  }
  function mindTest(k,instant=false){
-   const values=dice(hero().mind),free=values.includes(6);
+   const values=dice(mindDice()),free=values.includes(6);
    if(free)s.terror.effects=s.terror.effects.filter(v=>v!==k);
    magicRoll(0,dread[k][0],values,free?(instant?'Sort résisté':'Libération'):'Sous emprise',
      free?'Un 6 suffit pour rompre le sort.':dread[k][1]);
@@ -1720,7 +1874,10 @@ function setup(el,device){
    const [title,text]=dread[k],p=s.pos[n];
    s.terror.used.push(k);
    log(nameOf(n)+' lance '+title+'.');
-   if(k==='orcs'||k==='dead'){
+   if(k==='rust'&&charged('mitt')){
+     expend('mitt');
+     result(title,'Le Gant du fondeur protège ton épée.','mitt');
+   }else if(k==='orcs'||k==='dead'){
      const roll=d6(),places=summonSpaces(n),group=reinforcements(k,roll).slice(0,places.length);
      group.forEach((type,i)=>spawn(type,places[i]));
      const details=[...new Set(group)].map(t=>profiles[t].name+' × '+group.filter(v=>v===t).length).join(' · ');
@@ -1729,9 +1886,11 @@ function setup(el,device){
      const area=k==='inferno';
      const victims=area?[0,...enemies().filter(i=>i!==n&&zone[s.pos[i]]===zone[p])]:[0];
      for(const i of victims){
-       const values=dice(2),damage=(area?3:2)-values.filter(v=>v>=5).length;
+       const values=dice(2),raw=(area?3:2)-values.filter(v=>v>=5).length;
+       const protectedByResin=i===0&&raw>0&&owns('resin');
+       const damage=raw-Number(protectedByResin);
        if(i===0)hurt(damage);else woundEnemy(i,damage);
-       magicRoll(i,title,values,damage?plural(damage,'dégât'):'Sort évité',nameOf(n)+' · Chaque 5 ou 6 annule un dégât.');
+       magicRoll(i,title,values,damage?plural(damage,'dégât'):'Sort évité',nameOf(n)+(protectedByResin?' · Résine de lune · −1 dégât.':' · Chaque 5 ou 6 annule un dégât.'));
      }
    }else if(k==='bolt'){
      const victims=boltTargets(n);
@@ -1870,6 +2029,7 @@ function setup(el,device){
      tray+=r.asleep?'<div class="no-defence outcome">Cible neutralisée, aucune défense.</div>':r.hits?lane(r.defence,nameOf(r.defender)+' · Défense',plural(r.blocks,'blocage')):'<div class="no-defence outcome">Aucun crâne, pas de défense à lancer.</div>';
      summary=!r.hits?'Attaque ratée':!r.damage?'Attaque bloquée':r.after?'−'+r.damage+' PV':r.defender===0?hero().name+' tombe au combat':nameOf(r.defender)+' vaincu !';
      detail=r.hits?plural(r.hits,'touche')+' · '+plural(r.blocks,'bouclier '+shield,'boucliers '+shield)+'<br>'+nameOf(r.defender)+' · '+r.before+' → '+r.after+' PV':'Aucun point de vie perdu.';
+      if(r.ward)detail='Écu des brisants · −1 dégât<br>'+detail;
    }
    const result='<div class="roll-summary" aria-live="polite"><div class="rolling">Les dés roulent…</div><div class="outcome"><strong>'+summary+'</strong>'+detail+'</div></div>';
    return '<div class="veil"><div class="window" role="dialog" aria-modal="true" aria-label="'+heading+'"><div class="title" style="padding:0">'+heading+'</div><div class="rollbox busy '+(move?'moving':'')+'">'+tray+result+btn('advance','Voir le résultat','end')+'</div></div></div>';
@@ -1903,7 +2063,8 @@ function setup(el,device){
  function gearSummary(k){
    const e=equipment[k];
    if(e.attack)return plural(e.attack,'dé')+' · '+(e.ranged?'tir à vue':e.diagonal?'diagonale':e.throwable?'contact / jet':e.twoHands?'deux mains':'contact');
-   return e.defence?'Défense +'+e.defence+(k==='plate'?' · 1 dé de marche':''):'Désarmement';
+   const march=owns('rig')?' · 2 dés de marche':' · 1 dé de marche';
+   return e.defence?'Défense +'+e.defence+(k==='plate'?march:''):'Désarmement';
  }
  function gearRow(k,shop){
    const e=equipment[k],n=quantity(k);
@@ -1936,7 +2097,8 @@ function setup(el,device){
    const e=equipment[item],block=buyBlock(item);
    const replaced=s.gear.worn.filter(j=>j!==item&&(equipment[j].slot===e.slot||j==='shield'&&e.twoHands));
    const effect=item==='kit'?'Utilisation automatique':equipBlock(item)?'Sera rangé dans le sac':replaced.length?'Remplace · '+replaced.map(j=>equipment[j].name).join(' et '):'Équipé à l’achat';
-   return '<div class="merch">'+ico(item)+'</div>'+note(gearSummary(item))+note(e.text)+
+   const text=item==='plate'&&owns('rig')?'Le Harnais du treuil annule la pénalité de marche.':e.text;
+   return '<div class="merch">'+ico(item)+'</div>'+note(gearSummary(item))+note(text)+
      inset(row('Prix',e.price+' or')+(hasGame?row('Bourse de '+hero().name,s.gold+' or'):'')+(!block?row('Après achat',s.gold-e.price+' or'):''))+
      '<div class="shop-note">'+(block||effect)+'</div>'+(!block?btn('buy','Acheter · '+e.price+' or','end'):'')+btn('backshop','Retour à l’armurerie','bluebtn');
  }
@@ -1969,6 +2131,38 @@ function setup(el,device){
    const hint=g?(quest().goals.length>1?(quest().goals.indexOf(g)+1)+'. ':'')+g[2]:'Rejoins l’escalier';
    return btn('brief','<div class="title">'+chapterName()+'</div><div class="goal center">'+ico(g?'flag':'stairs')+hint+'</div>','titlebox mission-title','Objectifs · '+quest().title);
  }
+ function relicStatus(r){
+   if(!r.use&&!r.auto)return 'Permanent';
+   if(camp())return 'Prochaine quête';
+   if(!charged(r.key))return 'Épuisé';
+   if(r.key==='medal')return 'À 0 PV';
+   if(r.auto)return 'Automatique';
+   return r.free?'Sans action':'1 action';
+ }
+ function collectionPage(){
+   const cards=relics.map((r,i)=>{
+     if(!owns(r.key))return '<div class="unfound">'+ico('sealed')+'Quête '+(i+1)+'</div>';
+     return btn('relic-'+r.key,ico(r.key)+'<span>'+r.name+'<small>'+relicStatus(r)+'</small></span>');
+   }).join('');
+   return '<div class="shop-note">'+s.relics.count+' / '+relics.length+' découverts · Un par quête</div>'+
+     '<div class="collection">'+cards+'</div>'+btn('bag','Retour au sac','bluebtn');
+ }
+ function relicPage(r){
+   const k=r.key,block=relicBlock(k);
+   let action='';
+   if(r.use){
+     if(block)action='<div class="warning">'+block+'</div>';
+     else if(k==='ink')action=note('Choisis le sort à récupérer')+fadedSpells().map(v=>btn('rewrite-'+v,spells[v].name,'bluebtn')).join('');
+     else if(k==='bell')action=note('Choisis la cible de la cloche')+visibleEnemies().map(n=>btn('ring-'+n,nameOf(n)+' · '+(X(s.pos[n])+1)+','+(Y(s.pos[n])+1),'bluebtn')).join('');
+     else action=btn('invoke',r.use+(k==='lamp'?' · '+plural(undeadInSight().length,'cible'):''),'end');
+   }
+   return '<div class="merch relic">'+ico(k)+'</div><div class="shop-note">Quête '+(r.index+1)+' · '+campaign[r.index].title+'</div>'+
+     note(r.text)+inset(row(r.use||r.auto?'Une fois par quête':'Pouvoir',relicStatus(r)))+action+
+     btn('relics','Tous les artefacts','page-link');
+ }
+ function discoveryPanel(r){
+   return '<div class="discovery">'+ico(r.key)+'<span><small>Artefact découvert</small>'+r.name+'</span></div>'+note(r.text);
+ }
  function popup(){
     if(!modal)return '';
     if(modal==='dice'&&s.pending[0].kind!=='card')return dicePopup(s.pending[0]);
@@ -1978,7 +2172,11 @@ function setup(el,device){
     const elementBtn=(g,on,full=false)=>'<button type="button" class="element '+g+'" aria-pressed="'+on+'" data-do="'+(full?'group-':'tab-')+g+'"><span>'+ico(g)+elements[g]+'</span>'+
       (full?'<small>'+spellList([g]).map(k=>spells[k].name).join('<br>')+'</small>':'')+'</button>';
     const curses=s.terror?.effects.length?'<div class="curse">'+s.terror.effects.map(k=>dread[k][0]).join(' · ')+'</div>':'';
-    if(modal==='route'){
+    if(modal==='relics'){
+      title='Artefacts';body=collectionPage();
+    }else if(modal==='relic'){
+      title=relicByKey[relicKey].name;body=relicPage(relicByKey[relicKey]);
+    }else if(modal==='route'){
       title='Les Cloches d’ambre';body=routePage();
     }else if(modal==='brief'){
       title=chapterName();body=briefPage();
@@ -2037,7 +2235,12 @@ function setup(el,device){
     }else if(modal==='dice'){
       const card=s.pending[0];
       title=card.title;
+      if(card.discovery&&owns(card.icon)){
+        title='Trésor spécial';
+        body=discoveryPanel(relicByKey[card.icon])+inset(note(card.detail))+pouch+btn('advance','Ranger dans le sac','end');
+      }else{
       body='<div class="reward">'+ico(card.icon)+note(card.detail)+'</div>'+(card.icon==='dread'?stats(0):pouch)+btn('advance',s.pending[1]?.kind==='combat'?'Subir l’attaque':s.forceEnd&&s.pending.length===1?'Fin du tour':'Continuer','end');
+      }
     }else if(modal==='search'){
       title='Fouiller';
       body=note((zone[s.pos[0]]<0?'Couloir':'Salle')+' · '+(s.act?'Une recherche par action':'Action déjà utilisée'))+
@@ -2063,6 +2266,7 @@ function setup(el,device){
     }else if(modal==='revive'){
       title='Dernière chance';
       body=note(hero().name+' est à 0 PV. Choisis un soin pour survivre.')+pouch+
+        (charged('medal')?choice('revive-medal','medal',relicByKey.medal.name,'Retrouver tous tes PV'):'')+
         rescue().map(k=>choice('rescue-'+k,spells[k].group,spells[k].name,'Récupérer 4 PV · 1 action')).join('')+
         (s.potions?btn('drink','Boire la potion','end'):'')+btn('decline','Accepter la défaite','bluebtn');
     }else if(modal==='pause'){
@@ -2089,7 +2293,9 @@ function setup(el,device){
     }else if(modal==='bag'){
       title='Sac de '+hero().name;
       const owned=Object.keys(equipment).filter(k=>quantity(k));
-      body=pouch+packStats()+'<div class="gear-list">'+
+      body=pouch+packStats()+
+        (quest()||s.relics?.count?btn('relics',ico('bell')+'Artefacts · '+s.relics.count+' / '+relics.length,'bluebtn reliquary'):'')+
+        '<div class="gear-list">'+
         (!held()?'<div class="shop-note">Mains nues · 1 dé</div>':'')+owned.map(k=>gearRow(k,false)).join('')+
         (!camp()&&s.potions?choice('drink','potion','Boire une potion',s.life[0]+' / '+maxLife(0)+' PV · Soin +4',s.life[0]===maxLife(0)?'Vie au maximum':''):'')+
         (!camp()&&s.magic?choice('book','book','Grimoire',plural(remaining().length,'sort')+' sur '+learned().length):'')+
@@ -2097,17 +2303,18 @@ function setup(el,device){
         btn('armory',camp()?'Armurerie':'Consulter l’armurerie','bluebtn')+(!camp()?btn('close','Retour au jeu','end'):'');
     }else if(modal==='who'){
       title=nameOf(info);
-      const profile=info===0?{...hero(),attack:attackDice(),defence:defenceDice()}:monster(info);
+     const profile=info===0?{...hero(),mind:mindDice(),attack:attackDice(),defence:defenceDice()}:monster(info);
       const penalty=+s.pits.includes(s.pos[info]);
       body='<div class="face">'+sprite(info)+'</div>'+inset(row(info===0?hero().role:profile.undead?'Mort-vivant':'Monstre',stats(info))+row('Attaque',plural(profile.attack-penalty,'dé'))+row('Défense',plural(profile.defence-penalty,'dé'))+row('Esprit',profile.mind)+(info===0?row('Arme',weapon())+row(quest()?'Quête':'Objet de quête',s.carrying?questItem():quest()?'En cours':'Aucun'):row('Déplacement',profile.move+' cases')))+(info===0?curses+btn('bag','Inventaire','bluebtn'):note(statusOf(info)))+(penalty?note('Oubliettes · −1 dé en combat'):'')+btn('close','Retour au jeu','end');
     }else if(modal==='attack'){
       title=held()?.throwable&&!contact(info)?'Lancer · '+weapon():'Attaquer';
-      body='<div class="center duel">'+sprite(0)+ico('sword')+sprite(info)+'</div>'+inset(row(nameOf(0),stats(0))+row(nameOf(info),stats(info)))+curses+note(plural(attackDice()-Number(s.pits.includes(s.pos[0])),'dé')+' d’attaque contre '+(s.magic?.sleep===info?'un ennemi endormi sans défense':plural(monster(info).defence-Number(s.pits.includes(s.pos[info])),'dé')+' de défense'))+btn('roll','Lancer les dés','end');
+      body='<div class="center duel">'+sprite(0)+ico('sword')+sprite(info)+'</div>'+inset(row(nameOf(0),stats(0))+row(nameOf(info),stats(info)))+curses+note(plural(attackDice(info)-Number(s.pits.includes(s.pos[0])),'dé')+' d’attaque contre '+(s.magic?.sleep===info?'un ennemi endormi sans défense':plural(monster(info).defence-Number(s.pits.includes(s.pos[info])),'dé')+' de défense'))+btn('roll','Lancer les dés','end');
 
-      body=note(held()?.throwable&&!contact(info)?'Arme perdue après le lancer, même en cas d’échec.':weapon())+body;
+      body=note((held()?.throwable&&!contact(info)?'Arme perdue après le lancer, même en cas d’échec.':weapon())+(bane(info)?' · Pointe du guet +1 dé':''))+body;
     }else if(modal==='win'||modal==='loss'){
       title=s.crystal?(quest()?finale()?'Campagne terminée !':'Quête réussie !':'Cristal retrouvé !'):hero().name+' tombe au combat';
-      body='<div class="center"><div class="hero-icon">'+ico(s.crystal?'gem':'sword')+'</div></div>'+
+      const prize=s.crystal&&relics[s.chapter]?.room===null?relics[s.chapter]:null;
+      body=(prize?discoveryPanel(prize):'<div class="center"><div class="hero-icon">'+ico(s.crystal?'gem':'sword')+'</div></div>')+
         (s.crystal?(quest()?note(finale()?'Les quatorze notes résonnent enfin. La brume se lève et les barques rentrent au port.':quest().title+' · '+(s.chapter+1)+' / 14'):'')+
           note('Retour à l’escalier · +'+reward()+' or')+pouch+btn('armory','Armurerie','end'):
           quest()?note('Retente cette quête avec ton équipement de départ. Le butin de cet essai sera perdu.')+btn('retry','Réessayer','end'):note('Les gardiens ont défendu la crypte.'))+btn('menu','Retour à l’accueil','bluebtn');
@@ -2187,6 +2394,23 @@ function setup(el,device){
 
  function doAction(key){
    const a=0;
+   if(key==='relics'&&modal==='bag'&&(quest()||s.relics?.count)){modal='relics';render();return}
+   if(modal==='relics'||modal==='relic'){
+     if(key==='close'||key==='bag'||key==='relics'){
+       modal=modal==='relic'?'relics':'bag';render();return;
+     }
+     if(modal==='relics'){
+       if(key.startsWith('relic-')&&owns(key.slice(6))){
+         relicKey=key.slice(6);modal='relic';render();
+       }
+       return;
+     }
+     if(key==='invoke')useRelic(relicKey);
+     else if(relicKey==='ink'&&key.startsWith('rewrite-'))useRelic('ink',key.slice(8));
+     else if(relicKey==='bell'&&key.startsWith('ring-'))useRelic('bell',+key.slice(5));
+     else return;
+     save();render();return;
+   }
    if(key==='route'&&(lobby&&!modal||modal==='brief')){modal='route';render();return}
    if(key==='brief'&&!lobby&&quest()&&(!modal||modal==='route')){modal='brief';render();return}
    if(key==='overview'&&modal==='brief'){
@@ -2285,7 +2509,10 @@ function setup(el,device){
      save();render();return;
    }
    if(modal==='revive'){
-     if(key.startsWith('rescue-')&&rescue().includes(key.slice(7)))cast(key.slice(7));
+     if(key==='revive-medal'&&charged('medal')){
+       expend('medal');s.life[0]=maxLife(0);
+       result(relicByKey.medal.name,hero().name+' retrouve tous ses PV.','medal');afterEffects();
+     }else if(key.startsWith('rescue-')&&rescue().includes(key.slice(7)))cast(key.slice(7));
      else if(key==='drink')potion();else if(key==='decline'){modal='loss';s.declined=true;s.order=null;s.escape=[]}else return;
      save();render();return;
    }
@@ -2345,6 +2572,7 @@ function setup(el,device){
    s=initial(selected);hasGame=true;lobby=false;modal='';msg='';notice='';focusBefore=null;
    continuing=false;newCampaign=false;
    if(carried)Object.assign(s,carried);
+    s.relics??=freshRelics();
    if(index!==null){chapterSetup(s,index);modal='brief'}else bestiary(s);
    school='';spell='';
    if(hero().groups)prepareBook(s,draft);
