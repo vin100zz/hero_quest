@@ -6,7 +6,34 @@ Un jeu d’exploration de donjon en solo, en français, sur ordinateur et télé
 
 ## Choisir un héros
 
-Sur l’accueil, touchez un portrait pour comparer les héros, puis **Nouvelle partie** pour jouer. **Reprendre** conserve votre héros actuel, même si vous venez de sélectionner un autre portrait. Vous pouvez revenir à cet écran depuis **Pause → Retour à l’accueil**.
+Sur l’accueil, touchez un portrait pour comparer les héros, puis **Campagne** ou **Quête libre** pour jouer. **Reprendre** conserve votre héros actuel, même si vous venez de sélectionner un autre portrait. Vous pouvez revenir à cet écran depuis **Pause → Retour à l’accueil**.
+
+## Les Cloches d’ambre
+
+Cette campagne originale de 14 quêtes suit la disparition d’une cloche dans un port envahi par la brume. Elle utilise le plateau de la Crypte et ses règles solo. Les scénarios et les récompenses ont été écrits pour cette application.
+
+1. Choisissez un héros puis **Campagne → Commencer**. Les chapitres se débloquent dans l’ordre. Une seule sauvegarde est disponible. Confirmez le remplacement uniquement si vous souhaitez recommencer.
+2. Touchez le numéro de quête en haut du plateau pour relire les objectifs. **Voir le plan** situe les drapeaux numérotés. La brume cache les adversaires jusqu’à leur découverte. Le drapeau d’une cible repérée la suit. Une fouille porte sur toute la salle.
+3. Remplissez tous les objectifs puis revenez à l’escalier doré du départ. Le butin trouvé et la prime de retour sont distincts. Dans **Armurerie**, achetez votre équipement puis touchez le numéro de la quête suivante.
+4. Le héros conserve ses armes, protections, outils, potions et pièces d’or. Il retrouve tous ses PV et peut choisir de nouveaux groupes de sorts. En cas de défaite, **Réessayer** restaure le paquetage du début du chapitre. Les gains de la tentative ratée sont annulés.
+5. Après la dernière victoire, l’armurerie permet de poursuivre en quête libre avec le même héros. L’application demande confirmation avant de quitter la campagne terminée.
+
+| Quête | Mission | Prime |
+|---|---|---:|
+| 1 · La corde coupée | Fouiller le poste de guet | 100 |
+| 2 · Le passeur muet | Vaincre le geôlier et libérer le passeur | 110 |
+| 3 · Le plan noyé | Réunir le tracé et sa légende | 120 |
+| 4 · La pièce sourde | Trouver un passage secret et le marteau | 130 |
+| 5 · Les deux veilleurs | Faire taire les deux veilleurs | 150 |
+| 6 · La cire bleue | Prendre le moule et découvrir quatre salles | 160 |
+| 7 · Le dernier bac | Vaincre la sentinelle et libérer les bateliers | 175 |
+| 8 · L’encre des marées | Repérer la porte cachée et voler le registre | 180 |
+| 9 · Le faux carillon | Reprendre les diapasons et vaincre le musicien | 195 |
+| 10 · La marée grise | Frapper les maîtres des deux écluses | 210 |
+| 11 · La grue de sel | Défendre le treuil et actionner la grue | 230 |
+| 12 · Les noms effacés | Rassembler les trois plaques | 240 |
+| 13 · La fêlure | Trouver la résine, repérer la galerie et vaincre le chef | 265 |
+| 14 · La quatorzième note | Abattre les deux gardiens et rapporter le battant | 350 |
 
 | Héros | PV | Dés d’attaque | Dés de défense | Particularité |
 |---|---:|---:|---:|---|
@@ -17,7 +44,7 @@ Sur l’accueil, touchez un portrait pour comparer les héros, puis **Nouvelle p
 
 ## Choisir et lancer les sorts
 
-Avec Elio ou Mira, sélectionnez **Nouvelle partie**, puis touchez les éléments souhaités. Comme vous jouez un seul héros, les quatre éléments sont disponibles au départ. Touchez à nouveau un élément pour le retirer. Validez le choix avant de remplacer une sauvegarde.
+Avec Elio ou Mira, choisissez un mode, puis touchez les éléments souhaités. Comme vous jouez un seul héros, les quatre éléments sont disponibles au départ. Touchez à nouveau un élément pour le retirer. Validez le choix avant de remplacer une sauvegarde.
 
 | Élément | Sorts | Utilité |
 |---|---|---|
@@ -47,15 +74,15 @@ Ouvrez **Bestiaire** depuis l’accueil ou le menu Pause. Chaque fiche présente
 | Zombie | 5 | 2 | 3 | 1 | 0 |
 | Momie | 4 | 3 | 4 | 2 | 0 |
 
-Une **nouvelle partie** place les huit familles sur le plateau. Les deux gardiens du cristal restent les objectifs principaux. Les autres rencontres sont facultatives. Une sauvegarde antérieure garde les monstres de sa quête et ses gobelins errants.
+La **quête libre** place les huit familles sur le plateau. Les deux gardiens du cristal restent les objectifs principaux. Les autres rencontres sont facultatives. Une sauvegarde antérieure garde les monstres de sa quête et ses gobelins errants. En campagne, chaque chapitre définit sa propre sélection de monstres et de sorts.
 
 ## Inventaire et armurerie
 
 Ouvrez **Sac** ou touchez le portrait du héros puis **Inventaire**. Les lignes turquoise indiquent les objets portés. Touchez **Équiper** ou **Retirer** pour changer de matériel sans dépenser votre action. Les dés d’attaque et de défense tiennent compte des effets actifs. Au début d’une nouvelle partie, seule l’arme personnelle est fournie.
 
-1. Fouillez les salles pour trouver de l’or. Après avoir vaincu les deux gardiens, fouillez la salle centrale et rejoignez **l’escalier doré** sur la case de départ. Le cristal rapporte 150 pièces d’or en plus du butin.
+1. Fouillez les salles pour trouver de l’or. En **quête libre**, après avoir vaincu les deux gardiens, fouillez la salle centrale et rejoignez **l’escalier doré** sur la case de départ. Le cristal rapporte 150 pièces d’or en plus du butin.
 2. Ouvrez **Armurerie** après la victoire ou depuis l’accueil. Touchez un article pour voir son effet, le solde après achat et les objets remplacés. Pendant une quête, le catalogue reste consultable depuis le sac et les achats sont fermés.
-3. Choisissez **Repartir** dans l’armurerie pour rejouer la Crypte avec le même héros, son équipement, ses potions et l’or restant. Les PV, les sorts et le donjon sont renouvelés. **Nouvelle partie** réinitialise également l’inventaire et l’or après confirmation.
+3. Choisissez **Repartir** pour rejouer la quête libre ou le numéro du chapitre suivant en campagne. Les PV, les sorts et le donjon sont renouvelés.
 
 | Équipement | Prix en or | Effet |
 |---|---:|---|
@@ -96,7 +123,7 @@ Lancez le jeu depuis son icône une première fois avec Internet. Attendez la me
 
 ## Reprendre une partie
 
-Chaque action enregistre la partie sur cet appareil, y compris les résultats des dés avant leur animation. Rouvrez le jeu et choisissez **Reprendre** pour retrouver les mêmes points de vie, les mêmes cartes et les mêmes salles découvertes. **Pause** indique l’heure de sauvegarde. **Nouvelle partie** demande confirmation avant de remplacer une partie en cours.
+Chaque action enregistre la partie sur cet appareil, y compris les résultats des dés avant leur animation. Rouvrez le jeu et choisissez **Reprendre** pour retrouver les mêmes points de vie, les mêmes cartes et les mêmes salles découvertes. **Pause** indique l’heure de sauvegarde. Le jeu demande confirmation avant de remplacer une partie en cours.
 
 La sauvegarde dépend du profil du navigateur ou de l’application installée. Commencez la partie dans la version que vous comptez utiliser. Il n’y a pas de synchronisation entre appareils. La navigation privée ou l’effacement des données du site peuvent entraîner la perte de la partie.
 
@@ -105,7 +132,7 @@ La sauvegarde dépend du profil du navigateur ou de l’application installée. 
 Sans compilation, servez la racine du dépôt sur `localhost` pour activer le service worker. Le fichier `index.html` reste jouable seul. Avec Node.js 20 ou plus récent, lancez les tests depuis la racine du dépôt.
 
 ```sh
-node --test tests/dice.test.mjs tests/exploration.test.mjs tests/pwa.test.mjs tests/monsters.test.mjs tests/armory.test.mjs
+node --test tests/*.test.mjs
 ```
 
 GitHub Pages publie directement la racine de la branche `main`. Lors de toute modification de `index.html`, du manifeste ou des icônes, incrémentez la version du cache dans `sw.js`. Les [règles et choix de conception](ANALYSE.md) et les [ressources graphiques](ILLUSTRATIONS.md) sont documentés dans le dépôt.

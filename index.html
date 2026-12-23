@@ -529,6 +529,39 @@ body .hq .end{min-height:44px;font-size:17px;padding:6px 8px 10px}
  .hq .pack-stats svg{width:17px}
  .hq .window:has(.gear-list,.merch){gap:7px}
 }
+.hq .modes{display:grid;grid-template-columns:1.24fr 1fr;gap:9px}
+.hq .modes .end,.hq .modes .bluebtn{font-size:clamp(17px,4.8cqw,22px);min-height:54px;padding:5px 3px 9px;line-height:1.08;display:flex;flex-direction:column;gap:1px}
+.hq .modes small{display:block;font-size:13px}
+.hq .window:has(.chapters,.quest-name){gap:11px;width:100%;max-width:414px;max-height:min(calc(100% - 6px),calc(100svh - 32px))}
+.hq .window:has(.chapters) .title{font-size:clamp(17px,5.25cqw,24px)}
+.hq .chapters{margin:0;list-style:none;padding:4px 8px;display:block;text-align:left;background:#201b49;max-height:min(46svh,410px);overflow-y:auto;overscroll-behavior:contain;border-radius:16px;scrollbar-width:thin;scrollbar-color:#9697ec #262350}
+.hq .chapters li{padding:9px 4px;display:flex;gap:8px;align-items:center;font-size:15px;color:#d9dbff}
+.hq .chapters li+li{border-top:1px solid #494375}
+.hq .chapters li.current{color:#ffdc6b}
+.hq .chapters li.done{color:#81f6c2}
+.hq .chapters b{flex:none;display:grid;place-items:center;width:26px;height:26px;font-size:14px;border:2px solid #6866b0;background:#373677;border-radius:50%}
+.hq .chapters .current b{background:#ffbc37;border-color:#fff085;color:#432657}
+.hq .chapters small{white-space:nowrap;margin-left:auto;color:#ffdf86}
+.hq .quest-name{color:#ffdb65;font-size:22px;text-shadow:var(--outline)}
+.hq .mission-step{display:flex;align-items:center;text-align:left;gap:10px;font-size:16px}
+.hq .mission-step small{display:block;color:#a8e8ff;margin-top:3px}
+.hq .mission-step+.mission-step{border-top:1px solid #4a4272;padding-top:8px}
+.hq .mission-title{min-width:0;flex:1}
+.hq .mission-title .title{font-size:clamp(16px,5cqw,23px)}
+.hq .mission-title .goal{font-size:clamp(13px,3.8cqw,16px)}
+.hq .mission-title .goal:after{content:'›';font-size:18px;line-height:1}
+.hq .beacon{position:absolute;pointer-events:none;z-index:4;transform:translate(-50%,-92%);filter:drop-shadow(0 2px 3px #24123c)}
+.hq .beacon svg{width:44px;height:44px}
+.hq .beacon b{position:absolute;background:#30235a;color:#fff4af;border:2px solid #ffdc65;top:3px;right:1px;font:900 20px/1.1 Quete,Arial,sans-serif;text-align:center;border-radius:50%;width:26px;height:26px}
+.hq .beacon.found{transform:translate(24%,-106%) scale(.68)}
+.hq .distant .beacon{transform:translate(-50%,-90%) scale(1.6);transform-origin:bottom}
+@media(max-height:650px),(max-width:360px){
+ .hq .modes .end,.hq .modes .bluebtn{min-height:46px;font-size:16px}
+ .hq .window:has(.chapters,.quest-name){gap:7px}
+ .hq .window:has(.chapters,.quest-name) .note,.hq .chapters li,.hq .mission-step{font-size:14px}
+ .hq .window:has(.chapters) .end{font-size:17px}
+ .hq .quest-name{font-size:19px}
+}
 </style>
 <script>
 (()=>{
@@ -846,6 +879,91 @@ function bestiary(game){
 }
 const initial=(hero=0)=>({version:5,hero,pos:[id(12,9),-1,-1,-1,id(14,6),id(11,4)],life:[heroes[hero].hp,0,0,0,1,1],round:1,steps:0,movement:null,pending:[],act:true,mode:'idle',crystal:false,log:[heroes[hero].name+' entre dans la crypte.'],seen:zone.flatMap((z,i)=>z===21?[i]:[]),open:[],met:[],
  gold:0,potions:0,tools:false,gear:kitFor(hero),deck:makeDeck(),looted:[],secrets:[],known:[],spent:[],pits:[],rubble:[],forceEnd:false,escape:[],order:null});
+// Les Cloches d’ambre. Les salles suivent l’ordre de zones. Un adversaire
+// est défini par son type, sa salle et les sorts propres à cette rencontre.
+// Un objectif de combat désigne l’index de la figurine dans le groupe initial.
+const campaign=[
+ {title:'La corde coupée',start:21,fee:100,roamer:4,
+  story:'La cloche du port s’est tue en plein brouillard. Une corde fraîchement tranchée mène au poste de guet.',
+  goals:[['loot',4,'Retrouver la corde']],
+  foes:[[4,4],[5,5],[4,3]],loot:{4:['Corde goudronnée',25],5:['Sac du guetteur',40,'heal']},traps:[id(14,8)]},
+ {title:'Le passeur muet',start:4,fee:110,roamer:4,
+  story:'Le passeur a noué un message dans les fibres. Son geôlier porte la clef du ponton.',
+  goals:[['kill',0,'Vaincre le geôlier'],['loot',0,'Libérer le passeur']],
+  foes:[[6,1],[4,0],[4,2],[5,21]],loot:{0:['Bourse du passeur',35,'heal'],2:['Péage volé',65]},traps:[id(3,5),id(11,10)]},
+ {title:'Le plan noyé',start:2,fee:120,roamer:5,
+  story:'Le passeur dessine deux croix sur ta manche. Les moitiés du plan sèchent dans les salles voisines.',
+  goals:[['loot',12,'Prendre le tracé'],['loot',13,'Prendre la légende']],
+  foes:[[5,12],[10,13],[4,10],[6,14]],loot:{12:['Tracé des canaux',30],13:['Légende du plan',30],10:['Baume de rive',20,'heal']},traps:[id(4,12),id(7,9)]},
+ {title:'La pièce sourde',start:10,fee:130,roamer:5,
+  story:'Sur le plan, une cloison double coupe la forge. Cherche son passage secret, puis récupère le marteau du fondeur.',
+  goals:[['secret',11,'Trouver le passage'],['loot',14,'Prendre le marteau']],
+  foes:[[10,11],[6,14],[4,12],[5,15]],loot:{14:['Marteau gravé',45,'kit'],11:['Tablier du fondeur',50]},traps:[id(11,10),id(12,15)]},
+ {title:'Les deux veilleurs',start:14,fee:150,roamer:4,
+  story:'Deux veilleurs frappent les tuyaux à tour de rôle. Fais taire les deux signaux pour ouvrir la voie aux barques.',
+  goals:[['kill',0,'Vaincre le guetteur'],['kill',1,'Vaincre le sonneur']],
+  foes:[[6,15],[7,16,['tempest']],[5,21],[4,17],[5,18]],loot:{15:['Cuivre des veilleurs',65],16:['Boîte à remèdes',25,'heal']},traps:[id(16,14),id(11,10),id(23,12)]},
+ {title:'La cire bleue',start:16,fee:160,roamer:10,
+  story:'Un sceau de cire bleue ferme le canal. Pour le reproduire, retrouve le moule et découvre au moins quatre autres salles.',
+  goals:[['loot',18,'Retrouver le moule'],['scout',4,'Explorer 4 salles']],
+  foes:[[11,18,['sleep']],[4,17],[10,20],[5,19],[6,15]],loot:{18:['Moule de la vanne',35,'heal'],19:['Caissette scellée',70]},traps:[id(23,12),id(15,3),id(14,8)]},
+ {title:'Le dernier bac',start:20,fee:175,roamer:6,
+  story:'Les amarres ont gelé. Une sentinelle tient la jetée et les bateliers sont enfermés dans un entrepôt.',
+  goals:[['kill',0,'Briser la sentinelle'],['loot',9,'Libérer les bateliers']],
+  foes:[[8,19,['fear']],[6,9],[4,8],[5,17],[10,7]],loot:{19:['Fiole de dégel',20,'heal'],9:['Part du convoi',75]},traps:[id(17,6),id(16,14),id(23,12)]},
+ {title:'L’encre des marées',start:9,fee:180,roamer:5,
+  story:'Les bateliers ont vu une main écrire dans l’eau. Trouve la porte cachée des archives et vole le registre des marées.',
+  goals:[['secret',7,'Sonder les archives'],['loot',6,'Voler le registre']],
+  foes:[[7,7,['rust']],[11,6,['sleep']],[10,8],[4,5],[6,21]],loot:{7:['Réserve du copiste',40,'heal'],6:['Registre salé',80]},traps:[id(17,6),id(14,3),id(23,12)]},
+ {title:'Le faux carillon',start:6,fee:195,roamer:6,
+  story:'Trois notes du registre sonnent faux. Reprends les deux diapasons et élimine le musicien qui brouille les appels.',
+  goals:[['loot',5,'Diapason de verre'],['loot',4,'Diapason de cuivre'],['kill',0,'Vaincre le musicien']],
+  foes:[[8,21,['bolt']],[5,5],[6,4],[4,1],[10,3],[7,16]],loot:{5:['Verre accordé',40,'heal'],4:['Cuivre accordé',50],21:['Pupitre creux',80]},traps:[id(14,8),id(11,10),id(3,5)]},
+ {title:'La marée grise',start:21,fee:210,roamer:10,
+  story:'Les morts remontent par les écluses. Chasse les deux maîtres de la marée avant la prochaine crue.',
+  goals:[['kill',0,'Écluse de l’ouest'],['kill',1,'Écluse de l’est']],
+  foes:[[11,3,['dead']],[11,8,['sleep']],[5,2],[10,9],[5,12],[10,17]],loot:{3:['Éclats d’ambre',90],8:['Eau de source',45,'heal'],12:['Réserve du quai',55]},traps:[id(7,9),id(17,6),id(14,8),id(15,16)]},
+ {title:'La grue de sel',start:8,fee:230,roamer:6,
+  story:'Une grue de pierre retient la cloche sous l’eau. Terrasse la créature du treuil puis fouille la cabine de levage.',
+  goals:[['kill',0,'Défendre le treuil'],['loot',20,'Actionner la grue']],
+  foes:[[9,17,['cloud']],[7,20,['ball']],[6,19],[5,18],[4,9],[10,16]],loot:{17:['Flacon de sel',60,'heal'],20:['Contrepoids en or',100]},traps:[id(23,12),id(16,14),id(12,15)]},
+ {title:'Les noms effacés',start:18,fee:240,roamer:7,
+  story:'Sous la cloche, trois plaques portent des noms effacés. Rassemble-les pour rendre leur voix aux disparus.',
+  goals:[['loot',16,'Plaque du marin'],['loot',15,'Plaque de la guide'],['loot',11,'Plaque de l’enfant']],
+  foes:[[8,16,['command']],[6,15],[11,11,['sleep']],[10,10],[5,14],[7,21]],loot:{16:['Plaque de sel',40,'heal'],15:['Plaque de cuivre',60],11:['Plaque d’ambre',80]},traps:[id(16,14),id(7,9),id(4,12)]},
+ {title:'La fêlure',start:11,fee:265,roamer:6,
+  story:'La cloche se fend. Récupère la résine des verriers et trouve la galerie cachée. Un chef de guerre te suit à la trace.',
+  goals:[['loot',0,'Prendre la résine'],['secret',1,'Repérer la galerie'],['kill',0,'Vaincre le chef']],
+  foes:[[8,3,['fear','bolt']],[6,0,['orcs']],[5,1],[4,2],[7,4],[5,12],[10,21]],loot:{0:['Résine des verriers',80],1:['Coffret de soins',40,'heal'],3:['Solde de la garnison',110]},traps:[id(3,5),id(7,9),id(10,2),id(14,8)]},
+ {title:'La quatorzième note',start:1,fee:350,roamer:7,
+  story:'La brume engloutit les dernières maisons. Vaincs les deux gardiens du silence, puis rapporte le battant à la surface.',
+  goals:[['kill',0,'Gardien de brume'],['kill',1,'Gardien de braise'],['loot',21,'Saisir le battant']],
+  foes:[[8,4,['command','bolt']],[9,5,['inferno','cloud']],[11,21,['sleep']],[5,0],[6,3],[7,6],[10,15],[8,16]],
+  loot:{4:['Perle de brume',60,'heal'],5:['Perle de braise',60,'heal'],21:['Battant d’ambre',150]},traps:[id(14,8),id(11,10),id(7,9),id(19,11),id(17,6)]}
+];
+const roomCell=z=>{
+ const [x,y,w,h]=zones[z];
+ return id(x+Math.floor((w-1)/2),y+Math.floor((h-1)/2));
+};
+const possessions=({gold,potions,tools,gear})=>({gold,potions,tools,gear:JSON.parse(JSON.stringify(gear))});
+function chapterSetup(game,index){
+ const q=campaign[index];
+ game.chapter=index;game.entry=possessions(game);
+ game.pos=[roomCell(q.start),-1,-1,-1];game.life=game.life.slice(0,4);
+ game.seen=zone.flatMap((z,i)=>z===q.start?[i]:[]);
+ game.terror={used:[],effects:[]};
+ game.kinds=q.foes.map(([kind,z])=>{
+   game.pos.push(roomCell(z));game.life.push(profiles[kind].hp);return kind;
+ });
+ game.log=[heroes[game.hero].name+' · '+q.title];
+}
+function validChapter(game){
+ if(game.chapter===undefined)return game.entry===undefined;
+ const q=campaign[game.chapter],base=game.entry;
+ return Number.isInteger(game.chapter)&&!!q&&!!base?.gear&&validGear({...base,hero:game.hero})
+   &&[base.gold,base.potions].every(v=>Number.isSafeInteger(v)&&v>=0)&&typeof base.tools==='boolean'
+   &&!!game.terror&&q.foes.every(([kind],i)=>game.kinds?.[i]===kind);
+}
 const btn=(a,t,c='',alt='')=>'<button type="button" class="cursor-interaction '+c+'" data-do="'+a+'"'+(alt?' aria-label="'+alt+'"':'')+'>'+t+'</button>';
 const square=(a,k,alt)=>btn(a,ico(k),'smallbtn',alt);
 const face=n=>'<span class="portrait p'+n+' now">'+pawn(n)+'</span>';
@@ -881,7 +999,7 @@ function validGame(data){
     &&data.kinds.every((k,i)=>data.life[i+4]<=profiles[k].hp);
   return all(data.pos,p=>p===-1||cell(p))&&cell(data.pos[0])&&data.pos.length>=6&&data.pos.length<=12+zones.length+11
     &&all(data.life,natural)&&data.life.length===data.pos.length
-    &&validRoster()&&validGear(data)
+    &&validRoster()&&validGear(data)&&validChapter(data)
     &&(data.carrying===undefined||typeof data.carrying==='boolean'&&!(data.crystal&&data.carrying))
     &&data.life[0]<=heroes[data.hero??0].hp
     &&[data.round,data.steps,data.gold,data.potions].every(natural)
@@ -945,16 +1063,22 @@ function setup(el,device){
  const hero=()=>heroes[s.hero??0];
  const kindOf=n=>s.kinds?.[n-4]??(n===5?5:4);
  const monster=n=>profiles[kindOf(n)];
- const powers=n=>s.terror&&kindOf(n)===n?encounters[n]?.cards||[]:[];
+ const quest=()=>campaign[s.chapter];
+ const powers=n=>quest()?quest().foes[n-4]?.[2]||[]:s.terror&&kindOf(n)===n?encounters[n]?.cards||[]:[];
  const sprite=n=>pawn(n===0?s.hero??0:kindOf(n));
- const nameOf=n=>n===0?hero().name:n>5&&kindOf(n)===4?'Gobelin errant':monster(n).name;
+ const nameOf=n=>n===0?hero().name:!quest()&&n>5&&kindOf(n)===4?'Gobelin errant':monster(n).name;
  const maxLife=n=>n===0?hero().hp:monster(n).hp;
  const afflicted=k=>!!s.terror?.effects.includes(k);
  const hand=()=>s.gear.worn.find(k=>equipment[k].slot==='hand');
  const held=()=>equipment[hand()];
  const weapon=()=>held()?.name||'Mains nues';
  const moveDice=()=>s.gear.worn.includes('plate')?1:2;
- const stairs=id(12,9),reward=150;
+ const stairs=()=>quest()?roomCell(quest().start):id(12,9);
+ const reward=()=>quest()?.fee??150;
+ const finale=()=>s.chapter===campaign.length-1;
+ const chapterName=()=>quest()?'Quête '+(s.chapter+1)+' / '+campaign.length:'Crypte de cristal';
+ const questItem=()=>quest()?'Mission accomplie':'Cristal';
+ let newCampaign=false;
  const camp=()=>hasGame&&s.crystal&&!s.pending.length;
  let continuing=false,section='hand',item='',feedback='';
  const quantity=k=>k==='kit'?Number(s.tools):s.gear.stock[k]||0;
@@ -999,6 +1123,8 @@ function setup(el,device){
    log(feedback);save();
  }
  const playable=()=>hasGame&&(s.pending.length||!s.crystal&&(s.life[0]||lastChance()));
+ const failed=()=>!!quest()&&!playable()&&!camp();
+ const protect=()=>playable()||camp()||failed();
  let cam={x:13,y:9.5,size:0},previous=null,lens,world,notice='',timer;
  const pointers=new Map();
  let gesture=null, dragged=false,ignoreClick=false,touchHandled=false;
@@ -1132,7 +1258,11 @@ function setup(el,device){
  }
  const enemies=()=>s.met.filter(n=>s.life[n]>0);
  const through=(p,q)=>!s.rubble.includes(q)&&(zone[p]===zone[q]||s.open.includes(edge(p,q)));
- const trapAt=p=>s.pits.includes(p)?'pit':s.spent.includes(p)?null:hazards.get(p);
+ function trapAt(p){
+   if(s.pits.includes(p))return 'pit';
+   if(s.spent.includes(p)||quest()&&!quest().traps.includes(p))return null;
+   return hazards.get(p);
+ }
  const knownTrap=p=>s.known.includes(p)&&trapAt(p);
  const passage=(p,q)=>graph[p].includes(q)&&through(p,q);
  const empty=p=>s.seen.includes(p)&&!s.pos.includes(p)&&!s.rubble.includes(p);
@@ -1178,6 +1308,7 @@ function setup(el,device){
    for(let n=4;n<s.pos.length;n++)if(s.life[n]&&!s.met.includes(n)&&seen.has(s.pos[n])){
      s.met.push(n);notice=nameOf(n)+' en vue !';log(notice);
    }
+    checkGoals();
  }
  function travel(path){
    if(path.length&&s.pos.includes(path[path.length-1])){msg='Case occupée';return false}
@@ -1213,7 +1344,20 @@ function setup(el,device){
  }
  function decorations(seen){
    const routes=moves();
-   let html=scenery.filter(o=>seen.has(o.cell)&&!(o.chest&&s.looted.includes(zone[o.cell]))).map(o=>o.html).join('');
+   let html=scenery.filter(o=>seen.has(o.cell)&&!(o.chest&&(quest()||s.looted.includes(zone[o.cell])))).map(o=>o.html).join('');
+   if(quest()){
+     const boxes=new Map(Object.keys(quest().loot).map(Number).map(z=>[z,id(...zones[z])]));
+     for(const p of quest().traps)if(hazards.get(p)==='chest')boxes.set(zone[p],p);
+     for(const [z,p] of boxes){
+       if(seen.has(p)&&!s.looted.includes(z))html+=art('treasure',X(p)+.5,Y(p)+.5);
+     }
+     for(const [i,g] of quest().goals.entries()){
+       if(goalDone(g)||g[0]==='scout')continue;
+       const p=goalCell(g);
+       const number=quest().goals.length>1?'<b>'+(i+1)+'</b>':'';
+       html+='<i class="beacon'+(seen.has(p)?' found':'')+'" style="left:'+(X(p)+.5)*U+'px;top:'+(Y(p)+.5)*U+'px">'+ico('flag')+number+'</i>';
+     }
+   }
    for(const d of doors){
      const {a,b,key,x,y,vertical}=d;
      if(d.secret&&!s.secrets.includes(key))continue;
@@ -1259,11 +1403,26 @@ function setup(el,device){
    }
    return cells;
  }
- const crystalReady=()=>!s.carrying&&!s.crystal&&zone[s.pos[0]]===21&&[4,5].every(n=>!s.life[n])&&!enemies().some(n=>zone[s.pos[n]]===21);
+ const scouted=()=>new Set(s.seen.map(p=>zone[p]).filter(z=>z>=0&&z!==quest().start)).size;
+ function goalDone([kind,key]){
+   if(kind==='kill')return !s.life[4+key];
+   if(kind==='loot')return s.looted.includes(key);
+   if(kind==='secret')return doors.some(d=>d.secret&&(zone[d.a]===key||zone[d.b]===key)&&s.secrets.includes(d.key));
+   return kind==='scout'&&scouted()>=key;
+ }
+ function goalCell([kind,key]){
+   if(kind!=='kill')return roomCell(key);
+   return s.met.includes(4+key)?s.pos[4+key]:roomCell(quest().foes[key][1]);
+ }
+ function checkGoals(){
+   if(!quest()||s.crystal||s.carrying||!quest().goals.every(goalDone))return;
+   s.carrying=true;notice='Objectifs remplis · Rejoins l’escalier';log(notice);
+ }
+ const crystalReady=()=>!quest()&&!s.carrying&&!s.crystal&&zone[s.pos[0]]===21&&[4,5].every(n=>!s.life[n])&&!enemies().some(n=>zone[s.pos[n]]===21);
  function finishQuest(){
-   if(!s.carrying||s.crystal||!s.life[0]||s.pos[0]!==stairs)return false;
-   s.carrying=false;s.crystal=true;s.gold+=reward;
-   log('Cristal rapporté · +'+reward+' or');modal='win';return true;
+   if(!s.carrying||s.crystal||!s.life[0]||s.pos[0]!==stairs())return false;
+   s.carrying=false;s.crystal=true;s.gold+=reward();
+   log(chapterName()+' · +'+reward()+' or');modal='win';return true;
  }
  function searchBlock(type){
    if(!s.act)return 'Action déjà utilisée';
@@ -1289,6 +1448,7 @@ function setup(el,device){
    s.life[0]=Math.max(0,s.life[0]-n);
  }
  function afterEffects(){
+   checkGoals();
    if(s.pending.length){modal='dice';return}
    if(!s.life[0]){modal=lastChance()?'revive':'loss';return}
    if(s.escape.length){modal='escape';return}
@@ -1315,12 +1475,18 @@ function setup(el,device){
      result(found.length?'Danger repéré':'Zone inspectée',found.length?plural(found.length,'piège signalé','pièges signalés')+'. Touche un repère pour voir les options.':'Aucun piège caché dans cette zone.','warn');
    }else if(crystalReady()){
      s.carrying=true;log(hero().name+' libère le cristal.');
-     if(!finishQuest())result('Cristal en poche','Rejoins l’escalier doré au centre pour gagner '+reward+' pièces d’or et accéder à l’armurerie.','gem');
+     if(!finishQuest())result('Cristal en poche','Rejoins l’escalier doré au centre pour gagner '+reward()+' pièces d’or et accéder à l’armurerie.','gem');
    }else{
      const chest=[...cells].find(p=>trapAt(p)==='chest');
      if(chest!==undefined){trigger(chest,s.pos[0]);return}
      s.looted.push(z);
-     if(specials[z]){
+     if(quest()?.loot[z]){
+       const [label,coins,gift]=quest().loot[z];
+       s.gold+=coins;
+       if(gift==='heal')s.potions++;
+       if(gift==='kit')s.tools=true;
+       result(label,'+'+coins+' or'+(gift==='heal'?' · Potion de soin':gift==='kit'?' · Trousse à outils':''),'chest');
+     }else if(!quest()&&specials[z]){
        s.gold+=specials[z];
        result('Cache secrète','Trésor unique · +'+specials[z]+' pièces d’or.','coins');
      }else drawTreasure();
@@ -1339,8 +1505,8 @@ function setup(el,device){
      // When surrounded, place it on the nearest free square in the room.
      const p=slots[0]??[...location()].filter(empty).sort((a,b)=>distance(a,hero)-distance(b,hero))[0];
      if(p===undefined){result('Passage bloqué','Aucune place pour le monstre errant.','shield');return}
-     const n=spawn(4,p);
-     result('Monstre errant !',slots.length?'Un gobelin surgit et attaque immédiatement.':'Un gobelin surgit à proximité.','sword');
+     const n=spawn(quest()?.roamer??4,p);
+     result('Monstre errant !',monster(n).name+(slots.length?' · Attaque immédiate.':' · Surgit à proximité.'),'sword');
      if(slots.length)resolveCombat(n,0);
    }else{
      hurt(1);result(card==='gas'?'Gaz toxique':'Fléchette cachée',hero().name+' perd 1 PV sans défense.','warn');
@@ -1483,6 +1649,7 @@ function setup(el,device){
    s.life[n]=Math.max(0,s.life[n]-damage);
    if(s.life[n])return;
    s.pos[n]=-1;
+    checkGoals();
    for(const k of ['sleep','storm'])if(s.magic?.[k]===n)s.magic[k]=null;
    checkCourage();
  }
@@ -1617,7 +1784,7 @@ function setup(el,device){
  function controlledMove(){
    // En solo il n'y a pas d'allié à attaquer. L'IA expose le héros au contact.
    const values=dice(moveDice()),foes=enemies(),blocked=foes.map(n=>s.pos[n]);
-   const routes=paths(s.pos[0],blocked.concat([...hazards.keys()]));
+   const routes=paths(s.pos[0],blocked.concat([...hazards.keys()].filter(trapAt)));
    const danger=p=>foes.reduce((v,n)=>v+(passage(p,s.pos[n])?monster(n).attack:0),0);
    let goal=s.pos[0],score=danger(goal);
    for(const [p,path] of routes){
@@ -1671,7 +1838,7 @@ function setup(el,device){
  function team(){
    const active=enemies();
    const rank=n=>!s.life[n]?1000:distance(s.pos[n],s.pos[0])+(visible(s.pos[n])?0:100);
-   const list=s.met.filter(i=>i<6||s.life[i]).sort((a,b)=>rank(a)-rank(b));
+   const list=s.met.filter(i=>!quest()&&i<6||s.life[i]).sort((a,b)=>rank(a)-rank(b));
    const foes=list.map(i=>{
      const location=s.life[i]&&active.some(n=>n!==i&&kindOf(i)===kindOf(n))?' · '+(X(s.pos[i])+1)+','+(Y(s.pos[i])+1):'';
      return btn('who'+i,sprite(i)+'<span>'+nameOf(i)+'<small>'+statusOf(i)+location+'</small></span>'+stats(i),'rival'+(s.life[i]?'':' out'));
@@ -1759,9 +1926,11 @@ function setup(el,device){
    const keys=Object.keys(equipment).filter(k=>section==='armor'?equipment[k].defence:equipment[k].slot===section);
    const tabs=Object.entries(groups).map(([k,name])=>'<button type="button" data-do="aisle-'+k+'" aria-pressed="'+(k===section)+'">'+name+'</button>').join('');
    const banner=hasGame?'<div class="line wallet"><span>'+sprite(0)+hero().name+'</span><span>'+ico('coins')+s.gold+' or</span></div>':'';
-   return banner+'<div role="status" class="shop-note">'+(slot?.warning||feedback||(trading?'Choisis un objet pour voir ses effets.':'Achats après le retour du cristal.'))+'</div>'+
+   const next=quest()?(finale()?'Quête libre':'Quête '+(s.chapter+2)):'Repartir';
+   const prompt=trading&&quest()?(finale()?'Campagne terminée · 14 / 14':next+' · '+campaign[s.chapter+1].title):trading?'Choisis un objet pour voir ses effets.':'Achats après le retour à l’escalier.';
+   return banner+'<div role="status" class="shop-note">'+(slot?.warning||feedback||prompt)+'</div>'+
      '<div class="aisles">'+tabs+'</div><div class="gear-list">'+keys.map(k=>gearRow(k,true)).join('')+'</div>'+
-     (trading?'<div class="shortcuts">'+btn('pack','Inventaire','bluebtn')+btn('depart','Repartir','end')+'</div>':btn(lobby?'close':'bag',lobby?'Retour':'Inventaire','bluebtn'));
+     (trading?'<div class="shortcuts">'+btn('pack','Inventaire','bluebtn')+btn('depart',next,'end')+'</div>':btn(lobby?'close':'bag',lobby?'Retour':'Inventaire','bluebtn'));
  }
  function itemPage(){
    const e=equipment[item],block=buyBlock(item);
@@ -1770,6 +1939,35 @@ function setup(el,device){
    return '<div class="merch">'+ico(item)+'</div>'+note(gearSummary(item))+note(e.text)+
      inset(row('Prix',e.price+' or')+(hasGame?row('Bourse de '+hero().name,s.gold+' or'):'')+(!block?row('Après achat',s.gold-e.price+' or'):''))+
      '<div class="shop-note">'+(block||effect)+'</div>'+(!block?btn('buy','Acheter · '+e.price+' or','end'):'')+btn('backshop','Retour à l’armurerie','bluebtn');
+ }
+ function routePage(){
+   const completed=quest()?s.chapter+Number(s.crystal):0;
+   const rows=campaign.map((q,i)=>{
+     const done=i<completed,now=i===completed;
+     return '<li class="'+(done?'done':now?'current':'')+'"><b>'+(done?ico('ok'):i+1)+'</b>'+q.title+'<small>'+q.fee+' or</small></li>';
+   }).join('');
+   return '<div class="shop-note">Campagne originale · '+completed+' / 14 réussies</div>'+
+     '<ol class="chapters" tabindex="0">'+rows+'</ol>'+
+     (lobby?btn('begin','Commencer avec '+heroes[selected].name,'end')+note(protect()?'Nouvelle campagne dès la quête 1. Confirmation avant remplacement.':'Garde ton or et ton équipement entre les quêtes.'):btn('brief','Objectifs en cours','bluebtn'));
+ }
+ function briefPage(){
+   const q=quest();
+   const objectives=q.goals.map((g,i)=>{
+     const [kind,key,label]=g,done=goalDone(g);
+     const detail=done?'Accompli':kind==='loot'?'Fouiller → Trésors':kind==='secret'?'Fouiller → Portes secrètes':
+       kind==='scout'?scouted()+' / '+key+' hors du départ':'Vaincre la cible au drapeau';
+     const number=q.goals.length>1?(i+1)+'. ':'';
+     return '<div class="mission-step">'+ico(done?'ok':kind==='scout'?'map':'flag')+'<span>'+number+label+'<small>'+detail+'</small></span></div>';
+   }).join('');
+   return '<div class="quest-name">'+q.title+'</div>'+note(q.story)+inset(objectives+
+     '<div class="mission-step">'+ico('stairs')+'<span>Rejoindre l’escalier<small>Retour au départ · +'+q.fee+' or</small></span></div>')+
+     btn('close','Jouer','end')+'<div class="shortcuts">'+btn('overview','Voir le plan','bluebtn')+btn('route','Campagne','bluebtn')+'</div>';
+ }
+ function questHeader(){
+   if(!quest())return '<div class="titlebox"><div class="title">Crypte de cristal</div><div class="goal center">'+ico('gem')+objective()+'</div></div>';
+   const g=quest().goals.find(t=>!goalDone(t));
+   const hint=g?(quest().goals.length>1?(quest().goals.indexOf(g)+1)+'. ':'')+g[2]:'Rejoins l’escalier';
+   return btn('brief','<div class="title">'+chapterName()+'</div><div class="goal center">'+ico(g?'flag':'stairs')+hint+'</div>','titlebox mission-title','Objectifs · '+quest().title);
  }
  function popup(){
     if(!modal)return '';
@@ -1780,7 +1978,14 @@ function setup(el,device){
     const elementBtn=(g,on,full=false)=>'<button type="button" class="element '+g+'" aria-pressed="'+on+'" data-do="'+(full?'group-':'tab-')+g+'"><span>'+ico(g)+elements[g]+'</span>'+
       (full?'<small>'+spellList([g]).map(k=>spells[k].name).join('<br>')+'</small>':'')+'</button>';
     const curses=s.terror?.effects.length?'<div class="curse">'+s.terror.effects.map(k=>dread[k][0]).join(' · ')+'</div>':'';
-    if(modal==='armory'){
+    if(modal==='route'){
+      title='Les Cloches d’ambre';body=routePage();
+    }else if(modal==='brief'){
+      title=chapterName();body=briefPage();
+    }else if(modal==='epilogue'){
+      title='Après la campagne';
+      body=note('Repartir en quête libre remplace la campagne terminée. Tu gardes ton or, ton sac et ton héros.')+btn('leave','Partir en quête libre','end')+btn('close','Rester ici','bluebtn');
+    }else if(modal==='armory'){
       title='Armurerie';body=shopPage();
     }else if(modal==='item'){
       title=equipment[item].name;body=itemPage();
@@ -1877,7 +2082,7 @@ function setup(el,device){
       body='<div class="help">'+guide+'</div>'+inset('<div data-offline></div>'+note('Ouvre le jeu installé une première fois avec Internet et attends « Prêt hors ligne ». La partie reste sur cet appareil.'))+btn(lobby?'close':'pause','Retour','end');
     }else if(modal==='new'){
       title='Nouvelle partie ?';
-      body=note(camp()?'Une nouvelle partie effacera l’or et l’équipement de '+hero().name+'. Pour les garder, choisis Repartir dans l’armurerie.':'Commencer avec '+heroes[selected].name+' remplacera la partie de '+hero().name+' à la manche '+s.round+'.')+btn('close','Garder ma partie','end')+btn('reset','Remplacer et jouer','bluebtn');
+      body=note('Commencer '+(newCampaign?'la campagne':'une quête libre')+' avec '+heroes[selected].name+' remplacera la sauvegarde de '+hero().name+' ('+chapterName()+') et son équipement.')+btn('close','Garder ma partie','end')+btn('reset','Remplacer et jouer','bluebtn');
     }else if(modal==='journal'){
       title='Journal';
       body='<div class="inset history">'+s.log.map(t=>'<div>'+t+'</div>').join('')+'</div>'+btn('close','Retour au jeu','end');
@@ -1888,22 +2093,24 @@ function setup(el,device){
         (!held()?'<div class="shop-note">Mains nues · 1 dé</div>':'')+owned.map(k=>gearRow(k,false)).join('')+
         (!camp()&&s.potions?choice('drink','potion','Boire une potion',s.life[0]+' / '+maxLife(0)+' PV · Soin +4',s.life[0]===maxLife(0)?'Vie au maximum':''):'')+
         (!camp()&&s.magic?choice('book','book','Grimoire',plural(remaining().length,'sort')+' sur '+learned().length):'')+
-        (!camp()?inset(row('Vie',stats(0))+row('Désarmement',hero().expert?'Nain':s.tools?'Trousse':'Sans outils')+row('Salles fouillées',s.looted.length)+row('Passages secrets',s.secrets.length)+(s.carrying?row('Objet de quête','Cristal'):'')):'')+'</div>'+
+        (!camp()?inset(row('Vie',stats(0))+row('Désarmement',hero().expert?'Nain':s.tools?'Trousse':'Sans outils')+row('Salles fouillées',s.looted.length)+row('Passages secrets',s.secrets.length)+(s.carrying?row(quest()?'Quête':'Objet de quête',questItem()):'')):'')+'</div>'+
         btn('armory',camp()?'Armurerie':'Consulter l’armurerie','bluebtn')+(!camp()?btn('close','Retour au jeu','end'):'');
     }else if(modal==='who'){
       title=nameOf(info);
       const profile=info===0?{...hero(),attack:attackDice(),defence:defenceDice()}:monster(info);
       const penalty=+s.pits.includes(s.pos[info]);
-      body='<div class="face">'+sprite(info)+'</div>'+inset(row(info===0?hero().role:profile.undead?'Mort-vivant':'Monstre',stats(info))+row('Attaque',plural(profile.attack-penalty,'dé'))+row('Défense',plural(profile.defence-penalty,'dé'))+row('Esprit',profile.mind)+(info===0?row('Arme',weapon())+row('Objet de quête',s.carrying?'Cristal':'Aucun'):row('Déplacement',profile.move+' cases')))+(info===0?curses+btn('bag','Inventaire','bluebtn'):note(statusOf(info)))+(penalty?note('Oubliettes · −1 dé en combat'):'')+btn('close','Retour au jeu','end');
+      body='<div class="face">'+sprite(info)+'</div>'+inset(row(info===0?hero().role:profile.undead?'Mort-vivant':'Monstre',stats(info))+row('Attaque',plural(profile.attack-penalty,'dé'))+row('Défense',plural(profile.defence-penalty,'dé'))+row('Esprit',profile.mind)+(info===0?row('Arme',weapon())+row(quest()?'Quête':'Objet de quête',s.carrying?questItem():quest()?'En cours':'Aucun'):row('Déplacement',profile.move+' cases')))+(info===0?curses+btn('bag','Inventaire','bluebtn'):note(statusOf(info)))+(penalty?note('Oubliettes · −1 dé en combat'):'')+btn('close','Retour au jeu','end');
     }else if(modal==='attack'){
       title=held()?.throwable&&!contact(info)?'Lancer · '+weapon():'Attaquer';
       body='<div class="center duel">'+sprite(0)+ico('sword')+sprite(info)+'</div>'+inset(row(nameOf(0),stats(0))+row(nameOf(info),stats(info)))+curses+note(plural(attackDice()-Number(s.pits.includes(s.pos[0])),'dé')+' d’attaque contre '+(s.magic?.sleep===info?'un ennemi endormi sans défense':plural(monster(info).defence-Number(s.pits.includes(s.pos[info])),'dé')+' de défense'))+btn('roll','Lancer les dés','end');
 
       body=note(held()?.throwable&&!contact(info)?'Arme perdue après le lancer, même en cas d’échec.':weapon())+body;
     }else if(modal==='win'||modal==='loss'){
-      title=s.crystal?'Cristal retrouvé !':hero().name+' tombe au combat';
+      title=s.crystal?(quest()?finale()?'Campagne terminée !':'Quête réussie !':'Cristal retrouvé !'):hero().name+' tombe au combat';
       body='<div class="center"><div class="hero-icon">'+ico(s.crystal?'gem':'sword')+'</div></div>'+
-        (s.crystal?note('Retour à l’escalier · +'+reward+' or')+pouch+btn('armory','Armurerie','end'):note('Les gardiens ont défendu la crypte.'))+btn('menu','Retour à l’accueil','bluebtn');
+        (s.crystal?(quest()?note(finale()?'Les quatorze notes résonnent enfin. La brume se lève et les barques rentrent au port.':quest().title+' · '+(s.chapter+1)+' / 14'):'')+
+          note('Retour à l’escalier · +'+reward()+' or')+pouch+btn('armory','Armurerie','end'):
+          quest()?note('Retente cette quête avec ton équipement de départ. Le butin de cet essai sera perdu.')+btn('retry','Réessayer','end'):note('Les gardiens ont défendu la crypte.'))+btn('menu','Retour à l’accueil','bluebtn');
     }
     const lock=['win','loss','revive','escape','dice'].includes(modal);
     return '<div class="veil"><div class="window" role="dialog" aria-modal="true" aria-label="'+title+'"><div class="'+(lock?'center':'line')+'"><div class="title"'+(lock?' style="padding:0"':'')+'>'+title+'</div>'+(lock?'':square('close','x','Fermer'))+'</div>'+body+'</div></div>';
@@ -1918,14 +2125,16 @@ function setup(el,device){
        pawn(n)+'<span><b>'+h.role+'</b><small>'+h.name+'</small></span>'+(n===selected?ico('ok'):'')+'</button>';
    }).join('');
    const stat=(icon,n,label)=>'<span>'+ico(icon)+(icon==='heart'?n+' '+label:label+' '+n)+'</span>';
-    const resume=camp()?btn('armory',sprite(0)+'<span>Armurerie<small>'+hero().name+' · '+s.gold+' or · Repartir</small></span>'+ico('next'),'bluebtn resume'):
-      playable()?btn('resume',pawn(s.hero??0)+'<span>Reprendre<small>'+hero().name+' · Manche '+s.round+' · '+s.life[0]+' PV</small></span>'+ico('next'),'bluebtn resume'):'';
+    const sub=quest()?chapterName():'Manche '+s.round;
+    const resume=camp()?btn('armory',sprite(0)+'<span>Armurerie<small>'+hero().name+' · '+s.gold+' or · '+(finale()?'14 / 14':quest()?'Quête '+(s.chapter+2):'Repartir')+'</small></span>'+ico('next'),'bluebtn resume'):
+      failed()?btn('retry',sprite(0)+'<span>Réessayer<small>'+hero().name+' · '+sub+'</small></span>'+ico('next'),'bluebtn resume'):
+      playable()?btn('resume',pawn(s.hero??0)+'<span>Reprendre<small>'+hero().name+' · '+sub+' · '+s.life[0]+' PV</small></span>'+ico('next'),'bluebtn resume'):'';
    const cover='<div class="cover"><h1><span>Crypte</span> <span>de cristal</span></h1></div>';
    const menu='<div class="start-menu">'+resume+
      '<h2>Choisis ton héros</h2><div class="roster" role="group" aria-label="Héros pour la nouvelle partie">'+cards+'</div>'+
      '<div class="attributes" aria-live="polite"><div>'+stat('heart',pick.hp,'PV')+stat('sword',pick.attack,'Attaque')+stat('shield',pick.defence,'Défense')+'</div>'+
      '<p>'+pick.trait+'</p></div>'+
-     btn('new','Nouvelle partie'+ico('next'),'end')+
+     '<div class="modes">'+btn('route','Campagne<small>14 quêtes</small>','end')+btn('new','Quête libre','bluebtn')+'</div>'+
      (slot?.warning?'<div role="alert" class="warning">'+slot.warning+'</div>':'')+
       '<div class="lobby-foot"><span data-offline></span>'+(camp()?'':btn('armory','Armurerie','manual'))+btn('bestiary','Bestiaire','manual')+btn('install','Installer','install')+'</div></div>';
    el.innerHTML='<div class="lobby"><div class="front'+(resume?' has-save':'')+'" '+(modal?'inert':'')+'>'+cover+menu+'</div>'+popup()+'</div>';
@@ -1946,7 +2155,7 @@ function setup(el,device){
      const hazard=knownTrap(v);
      let c='tile '+(on?'reach':attack?'target':i===a?'active':'')+(i>3?' bad':'')+(hazard?' danger':'');
      const label=i<0?'Colonne '+(X(v)+1)+', ligne '+(1+Y(v))+(on?', accessible':''):nameOf(i)+', '+s.life[i]+' points de vie';
-      if(s.carrying&&v===stairs&&i<0)return btn('t'+v,ico('stairs'),c+' stairs','Escalier · sortir avec le cristal');
+      if(s.carrying&&v===stairs()&&i<0)return btn('t'+v,ico('stairs'),c+' stairs','Escalier · terminer la quête');
       if(i<0&&!on&&!hazard)return cell;
      const mark=hazard?'<span class="hazard-icon">'+ico(s.pits.includes(v)?'pit':'warn')+'</span>':'';
      return btn('t'+v,(i<0?'':'<span class="token">'+sprite(i)+bar(i)+'</span>')+mark,c,label+(hazard?', '+trapName[hazard]:''));
@@ -1958,7 +2167,7 @@ function setup(el,device){
     const hint=msg?band('book',msg,s.act?'Action disponible':'Action utilisée'):s.mode==='attack'?band('sword','Choisis une cible','Ennemi en rouge'):!s.movement?ready:s.steps?band('die',remaining,guide):s.act?band('sword','Action disponible','Choisis une action'):band('ok','Actions terminées','Finis ton tour');
     const cmd=(key,k,t,c,spent)=>btn(key,ico(k)+t,'cmd '+c+(s.mode===key?' selected':'')+(spent?' spent':''));
     const tools='<div class="tools"><div class="counter">'+ico('flag')+'Manche '+s.round+'</div>'+btn('minus','−','tool','Dézoomer')+'<span class="scale"></span>'+btn('plus','+','tool','Zoomer')+btn('home',ico('aim'),'tool','Retrouver '+hero().name)+'</div>';
-    const field='<div class="field"><div class="top">'+square('pause','pause','Pause et adversaires')+'<div class="titlebox"><div class="title">Crypte de cristal</div><div class="goal center">'+ico('gem')+objective()+'</div></div>'+square('map','map','Voir tout le plateau')+'</div><div class="scene"><div class="room"><div class="lens" role="group" aria-label="Plateau de 26 colonnes par 19 lignes. Glisser pour explorer, zoomer avec la molette ou deux doigts."><div class="world">'+mist+'<div class="tiles">'+tiles+'</div>'+decor+'</div></div>'+tools+(notice?'<div role="status" class="turnlog">'+notice+'</div>':'')+'</div></div></div>';
+    const field='<div class="field"><div class="top">'+square('pause','pause','Pause et adversaires')+questHeader()+square('map','map','Voir tout le plateau')+'</div><div class="scene"><div class="room"><div class="lens" role="group" aria-label="Plateau de 26 colonnes par 19 lignes. Glisser pour explorer, zoomer avec la molette ou deux doigts."><div class="world">'+mist+'<div class="tiles">'+tiles+'</div>'+decor+'</div></div>'+tools+(notice?'<div role="status" class="turnlog">'+notice+'</div>':'')+'</div></div></div>';
     const side='<div class="panel"><div class="line desktop"><span class="sub">Adversaires · IA</span>'+btn('journal',ico('book')+' Journal','center','Journal')+'</div><div class="desktop">'+team()+'</div>'+hint+
        btn('who'+a,face(s.hero??0)+'<span class="hero-info"><b>'+nameOf(a)+'</b>'+bar(a)+'</span>'+stats(a),'person',nameOf(a)+', fiche du héros')+
        '<div class="buttons">'+cmd('walk','boot','Bouger','',!!s.movement&&!s.steps)+cmd('attack','sword','Attaquer','red',!s.act)+cmd('search','search','Fouiller','green',!s.act)+(s.magic?cmd('book','book','Sac / Sorts','violet spellbag',false):cmd('bag','bag','Sac','violet',false))+'</div>'+
@@ -1978,6 +2187,18 @@ function setup(el,device){
 
  function doAction(key){
    const a=0;
+   if(key==='route'&&(lobby&&!modal||modal==='brief')){modal='route';render();return}
+   if(key==='brief'&&!lobby&&quest()&&(!modal||modal==='route')){modal='brief';render();return}
+   if(key==='overview'&&modal==='brief'){
+     modal='';render();if(cam.size>scaleMin()+.01)toggleMap();return;
+   }
+   if(key==='retry'&&failed()&&(modal==='loss'||lobby&&!modal)){
+     selected=s.hero;draft=s.magic?.groups||[];startGame(false,true);render();return;
+   }
+   if(modal==='epilogue'){
+     if(key==='leave')depart();else if(key==='close')modal='armory';
+     render();return;
+   }
    if(key==='armory'&&((lobby&&!modal)||modal==='win'||modal==='bag')){
      if(camp()){lobby=true;selected=s.hero??0;focusBefore=null}
      feedback='';section='hand';modal='armory';render();return;
@@ -2002,8 +2223,7 @@ function setup(el,device){
      else if(key.startsWith('view-')&&Object.hasOwn(equipment,k)){item=k;modal='item'}
      else if((key==='pack'&&camp())||(key==='bag'&&!lobby))modal='bag';
      else if(key==='depart'&&camp()){
-       selected=s.hero??0;draft=[];upgrading=false;continuing=true;
-       if(hero().groups)modal='schools';else startGame(true);
+       if(finale())modal='epilogue';else depart();
      }else return;
      render();return;
    }
@@ -2030,17 +2250,17 @@ function setup(el,device){
            prepareBook(s,draft);lobby=false;save();restore({privateContent:{[device]:s}});return;
          }
          if(continuing&&camp())startGame(true);
-         else if(playable()||camp())modal='new';else startGame();
+         else if(protect())modal='new';else startGame();
        }
      }
-     else if(modal)return;
+     else if(key==='new'&&!modal||key==='begin'&&modal==='route'){
+       newCampaign=key==='begin';draft=[];upgrading=false;continuing=false;
+       if(heroes[selected].groups)modal='schools';
+       else if(protect())modal='new';else startGame();
+     }else if(modal)return;
      else if(key==='install')modal='install';
      else if(/^pick[0-3]$/.test(key))selected=Number(key.slice(4));
-     else if(key==='new'){
-       draft=[];upgrading=false;continuing=false;
-       if(heroes[selected].groups)modal='schools';
-       else if(playable()||camp())modal='new';else startGame();
-     }else if(key==='resume'&&playable()){
+     else if(key==='resume'&&playable()){
        if(hero().groups&&!s.magic){upgrading=true;draft=[];modal='schools'}
        else{lobby=false;restore({privateContent:{[device]:s}});return}
      }else return;
@@ -2111,19 +2331,24 @@ function setup(el,device){
       else if(i<=0&&knownTrap(v)&&!(i===0&&s.pits.includes(v))){info=v;modal='hazard'}
       else if(i>=0){info=i;modal=i>=4&&s.act&&targets().includes(i)?'attack':'who'}
      else if(s.steps&&reach().includes(v)){travel(moves().get(v))}
-     else if(v===stairs&&s.carrying)msg=s.movement?'Escalier hors de portée':'Lance les dés pour sortir';
+     else if(v===stairs()&&s.carrying)msg=s.movement?'Escalier hors de portée':'Lance les dés pour sortir';
    }
    save();render();
  }
- function startGame(keep=false){
-   const carried=keep&&camp()&&selected===(s.hero??0)?{gold:s.gold,potions:s.potions,tools:s.tools,gear:s.gear}:null;
+ function depart(){
+   selected=s.hero??0;draft=[];upgrading=false;continuing=true;newCampaign=false;
+   if(hero().groups)modal='schools';else startGame(true);
+ }
+ function startGame(keep=false,retry=false){
+   const carried=retry?possessions(s.entry):keep&&camp()&&selected===(s.hero??0)?possessions(s):null;
+   const index=retry?s.chapter:keep&&quest()&&!finale()?s.chapter+1:newCampaign?0:null;
    s=initial(selected);hasGame=true;lobby=false;modal='';msg='';notice='';focusBefore=null;
-   continuing=false;
+   continuing=false;newCampaign=false;
    if(carried)Object.assign(s,carried);
-   bestiary(s);
+   if(index!==null){chapterSetup(s,index);modal='brief'}else bestiary(s);
    school='';spell='';
    if(hero().groups)prepareBook(s,draft);
-   cam={x:13,y:9.5,size:0};previous=null;
+   cam={x:X(s.pos[0])+.5,y:Y(s.pos[0])+.5,size:0};previous=null;
    save(true);
  }
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)doAction(b.dataset.do)});
