@@ -20,7 +20,7 @@ function game(...bytes) {
     lens={clientWidth:390,clientHeight:410}; cam.size=47;
     s.life[0]=6; // Scénarios de la quête initiale avec Lyra déjà blessée.
     return {s,id,graph,zone,paths,doors,searchBlock,visible,reveal,travel,decorations,
-      furniture,furnishing,campaign,chapterSetup,hazards,bestiary,trapAt,empty,validGame,prepareBook,restore,
+      treasures,legacyDeck,makeDeck,possessions,canStrike,attackDice,defenceDice,drawTreasure,furniture,furnishing,campaign,chapterSetup,hazards,bestiary,trapAt,empty,validGame,prepareBook,restore,
       targets,reach,trigger,opponents,resolveCombat,get modal(){return modal},
       run(...actions){for(const key of actions)doAction(key)}};
   }
@@ -97,7 +97,7 @@ test('Chaque meuble partage la fouille de sa salle et remet son gain une seule f
     if(f.gift==='heal')assert.equal(s.potions,1);
     else if(f.gift==='ration')assert.equal(s.life[0],7);
     else if(f.gift==='dagger')assert.equal(s.gear.stock.dagger,1);
-    else assert.equal(s.gold,f.gift==='scroll'?30:f.gift==='deck'?10:f.gift);
+    else assert.equal(s.gold,f.gift==='scroll'?30:f.gift==='deck'?15:f.gift);
     g.run('advance','pass','search','loot');
     assert.equal(s.looted.length,1);
     assert.equal(g.searchBlock('loot'),'Salle déjà fouillée');
@@ -152,7 +152,7 @@ test('La campagne pioche pour un meuble ordinaire et réserve les caches aux sal
   g.chapterSetup(s,0);
   g.here(2,2);
   g.run('search','inspect','loot');
-  assert.equal(s.gold,10);
+  assert.equal(s.gold,15);
   assert.equal(s.deck.length,23);
   g.run('advance','pass');
   s.life[6]=0;g.here(7,6);
@@ -182,6 +182,133 @@ test('Une ancienne sauvegarde garde son piège désarmé et permet de quitter un
   assert.ok(s.spent.includes(p)&&s.known.includes(p));
   assert.equal(g.trapAt(p),null);
   assert.ok(g.paths(p).has(g.id(15,2)));
+});
+test('Les 24 cartes sont identifiables, résolues et sauvegardées exactement une fois',()=>{
+  const deck=game().treasures;
+  assert.equal(new Set(deck.map(c=>c.id)).size,24);
+  assert.deepEqual(['gold','tonic','roamer','trap'].map(type=>deck.filter(c=>c.type===type).length),[8,6,6,4]);
+  for(const [i,c] of deck.entries()){
+    const g=game(i,1,1),{s}=g;
+    g.run('search','loot');
+    assert.equal(s.pending[0].draw,c.id);
+    assert.equal(s.deck.includes(c.id),!!(c.roamer||c.trap));
+    assert.equal(s.gold,c.gold||0);
+    assert.deepEqual([...s.tonics],c.tonic?[c.tonic]:[]);
+    assert.equal(s.life[0],c.trap?5:6);
+    assert.equal(s.pending.length,c.roamer?2:1);
+    assert.ok(g.validGame(s),c.name);
+    const copy=JSON.parse(JSON.stringify(s));
+    const resumed=game();
+    resumed.restore({privateContent:{test:copy}});
+    assert.equal(resumed.modal,'dice');
+    resumed.run('advance');
+    if(c.roamer)resumed.run('advance');
+    assert.equal(copy.gold,s.gold);
+    assert.equal(copy.life[0],s.life[0]);
+    assert.deepEqual(copy.deck,[...s.deck]);
+    assert.equal(copy.pending.length,0);
+  }
+});
+
+test('Les quatorze récompenses quittent la pioche, les dix dangers peuvent revenir',()=>{
+  const g=game(...Array(14).fill(0),6,6),{s}=g;
+  for(let i=0;i<14;i++)g.drawTreasure();
+  assert.equal(s.deck.length,10);
+  assert.equal(s.gold,250);
+  assert.equal(s.tonics.length,6);
+  g.drawTreasure();g.drawTreasure();
+  assert.equal(s.deck.length,10);
+  assert.equal(s.life[0],4);
+  assert.equal(s.pending.at(-1).draw,s.pending.at(-2).draw);
+  assert.ok(g.validGame(s));
+  assert.equal(g.makeDeck().length,24);
+});
+
+test('La migration conserve le nombre de cartes, le butin passé et la carte à lire',()=>{
+  const g=game(),{s}=g;
+  s.deck=g.legacyDeck();s.deck.splice(9,1);s.deck.splice(0,1);
+  delete s.tonics;delete s.boons;
+  s.gold=10;s.potions=1;
+  s.pending.push({kind:'card',title:'Potion de soin',icon:'potion',detail:'Acquise'});
+  g.restore({privateContent:{test:s}});
+  assert.equal(g.modal,'dice');
+  assert.equal(s.deck.length,22);
+  assert.ok(s.deck.every(k=>g.makeDeck().includes(k)));
+  assert.equal(s.tonics.length,0);
+  g.run('advance');
+  assert.equal(s.gold,10);
+  assert.equal(s.potions,1);
+  assert.ok(g.validGame(s));
+  for(const data of [{deck:[]},{deck:[...s.deck,s.deck[0]]},{deck:s.deck.slice(0,-1)},
+    {boons:['guard','guard']},{tonics:['unknown']},{pending:[{kind:'card',title:'',detail:'',icon:'gem',draw:'bad'}]}]){
+    assert.equal(g.validGame({...s,...data}),false);
+  }
+});
+
+test('Eau de marée peut sauver à 0 PV et ne se gaspille pas à pleine vie',()=>{
+  const g=game(20,5),{s}=g;
+  s.tonics.push('tide');s.life[0]=8;
+  g.run('bag','tonic-tide','close');
+  assert.equal(s.tonics.length,1);
+  s.life[0]=1;
+  g.run('search','loot','advance');
+  assert.equal(g.modal,'revive');
+  g.run('tonic-tide');
+  assert.equal(s.pending[0].values[0],6);
+  assert.equal(s.life[0],6);
+  assert.equal(s.tonics.length,0);
+  g.run('advance');
+  assert.equal(s.round,2);
+  assert.ok(s.act);
+});
+
+test('La force et la défense se dépensent sur les bons jets',()=>{
+  const g=game(...Array(22).fill(1),0,1,1,1,1,1),{s}=g;
+  s.tonics.push('guard','might','might');
+  g.run('bag','tonic-guard','advance','bag','tonic-might','advance','bag','tonic-might','close');
+  assert.equal(s.tonics.length,1);
+  assert.equal(g.attackDice(),5);
+  assert.equal(g.defenceDice(),4);
+  g.resolveCombat(4,0);
+  assert.equal(g.defenceDice(),4);
+  g.resolveCombat(0,4,true);
+  assert.equal(g.attackDice(),5);
+  g.resolveCombat(0,4);
+  assert.equal(s.pending.at(-1).attack.length,5);
+  assert.equal(g.attackDice(),3);
+  assert.equal(g.defenceDice(),4);
+  const h=game(0,1,1,1,1,1);
+  h.s.tonics.push('guard');
+  h.run('bag','tonic-guard','advance');
+  h.resolveCombat(4,0);
+  assert.equal(h.s.pending[0].defence.length,4);
+  assert.equal(h.defenceDice(),2);
+});
+
+test('Double lame donne exactement une seconde attaque, sans restituer une autre action',()=>{
+  const g=game(...Array(6).fill(1)),{s}=g;
+  s.tonics.push('fury');
+  g.run('bag','tonic-fury','close');
+  assert.equal(s.tonics.length,1);
+  s.met=[4,5];s.pos[4]=g.id(11,9);s.pos[5]=g.id(13,9);
+  g.run('bag','tonic-fury','advance','t'+s.pos[4],'roll','advance');
+  assert.equal(s.act,false);
+  assert.ok(g.canStrike()&&g.searchBlock('loot'));
+  assert.ok(g.validGame(s));
+  g.run('t'+s.pos[5],'roll');
+  assert.equal(s.pending[0].defender,5);
+  g.run('advance');
+  assert.ok(!g.canStrike()&&!s.act);
+  assert.equal(s.tonics.length,0);
+});
+
+test('Les fioles restantes suivent le héros, les bonus temporaires restent dans la quête',()=>{
+  const g=game(),{s}=g;
+  s.tonics.push('guard','tide');s.boons.push('might');
+  const next=g.possessions(s);
+  s.tonics.pop();
+  assert.deepEqual([...next.tonics],['guard','tide']);
+  assert.equal(next.boons,undefined);
 });
 test('Un monstre hors de la salle ne bloque que les recherches à vue',()=>{
   const g=game();
@@ -216,7 +343,7 @@ test('Le passage secret reste invisible puis fermé jusqu’à son ouverture',()
 test('Le trésor ordinaire ne peut pas être repris et ne condamne pas le cristal',()=>{
   const g=game(0);
   g.run('search','loot','advance','pass');
-  assert.equal(g.s.gold,10);
+  assert.equal(g.s.gold,15);
   assert.equal(g.s.deck.length,23);
   assert.ok(g.searchBlock('loot'));
   g.s.life[4]=g.s.life[5]=0;
@@ -226,14 +353,15 @@ test('Le trésor ordinaire ne peut pas être repris et ne condamne pas le crista
 });
 
 test('Une potion est consommable et un piège de pioche retourne dans le paquet',()=>{
-  const g=game(9,20);
-  g.run('search','loot','advance','bag','drink','advance');
+  const g=game(9,2,20);
+  g.run('search','loot','advance','bag','tonic-tide','advance');
   assert.equal(g.s.life[0],8);
   assert.equal(g.s.potions,0);
   g.here(7,2);
   g.run('pass','search','loot','advance');
   assert.equal(g.s.life[0],7);
   assert.equal(g.s.deck.length,23);
+  assert.equal(g.s.round,3);
 });
 
 test('Un monstre errant attaque immédiatement et laisse le mouvement disponible',()=>{

@@ -91,7 +91,10 @@ Le [livret Hasbro, pages 14 à 19](https://www.hasbro.com/common/documents/60D52
 
 Les valeurs suivantes sont des choix pour **la Crypte de cristal**. Le PDF ne fournit ni les cartes complètes ni les notes de cette quête originale.
 
-- La pioche contient 24 cartes, dont neuf bourses de 10 à 50 pièces, cinq potions de soin, cinq gobelins errants et cinq dangers causant 1 dégât sans défense. Une potion rend jusqu’à 4 PV et peut être utilisée immédiatement à 0 PV.
+- La [fiche Ludovox, page 2](https://ludovox.fr/wp-content/uploads/ressources/heroquest.pdf#page=2) précise les conditions de fouille et l’attaque du monstre errant. Le [livret Hasbro](https://www.hasbro.com/common/documents/60D52426B94D40B98A9E78EE4DD8BF94/98F182D542EF4C82A63E1A446009C31D.pdf#page=3) indique la taille du paquet. Les [24 cartes de la Crypte](README.md#les-24-cartes-trésor) ont des noms, des illustrations et des textes originaux.
+- La pioche réunit huit richesses, six potions, six monstres errants et quatre pièges. Le hasard porte sur les cartes restantes, y compris les dangers remis en jeu. La galerie suit la numérotation des cartes sans révéler le prochain tirage.
+- Le moteur applique le résultat et enregistre la carte et les éventuels dés de combat avant l’animation. Reprendre une partie en cours de pioche affiche le résultat enregistré. Pour une ancienne sauvegarde, la migration conserve le nombre de cartes restantes, l’inventaire et les récompenses déjà versées.
+- Une fiole d’Eau de marée rend le résultat d’un dé rouge. Les potions de soin de quête ou de mobilier rendent jusqu’à 4 PV. Les deux permettent de se relever à 0 PV. Les bonus d’attaque et de défense s’épuisent au jet concerné. La seconde attaque de Double lame expire en fin de tour.
 - Trois caches spéciales contiennent 50, 75 ou 100 pièces. Chacune peut être récupérée une fois. Le cristal est un objectif indépendant qui se débloque après la défaite des deux gardiens. Fouiller la salle centrale plus tôt ne bloque pas la fin de quête.
 - La trousse à outils s’achète à l’armurerie. Les anciennes sauvegardes conservent leur trousse. La disposition des pièges et des portes secrètes est propre au scénario. Un coffre piégé contient une aiguille qui coûte 1 PV et met fin au tour. Son contenu reste disponible lors d’un tour ultérieur.
 

@@ -133,6 +133,23 @@ Mira peut utiliser la dague, le bâton, les brassards et la trousse. Borin désa
 
 La dague et la hachette s’utilisent au contact sans être perdues. À distance, chaque lancer consomme un exemplaire, même en cas d’échec. Après la perte de la dernière arme portée, le héros attaque à mains nues avec un dé. Ouvrez le sac pour sélectionner une arme de réserve.
 
+## Les 24 cartes Trésor
+
+Choisissez **Fouiller → Trésors** dans une salle sans monstre. En l’absence de butin spécial, une carte se retourne. **Fouiller → Pioche** permet de consulter les 24 cartes et leurs effets sans utiliser d’action. Une carte grisée a déjà été obtenue dans cette quête.
+
+| Quantité | Type | Effet |
+|---:|---|---|
+| 8 | Richesses | Deux cartes de chaque valeur, 15, 25, 35 et 50 pièces d’or |
+| 3 | Eau de marée | Lancez un dé rouge et récupérez autant de PV, même à 0 PV |
+| 1 | Force du ressac | Deux dés en plus à la prochaine attaque physique |
+| 1 | Peau de nacre | Deux dés en plus au prochain jet de défense |
+| 1 | Double lame | Deux attaques dans le même tour, avec changement de cible possible |
+| 6 | Monstre errant | Le monstre de la quête surgit et attaque immédiatement s’il peut apparaître à côté du héros |
+| 4 | Pièges | Deux projectiles et deux chutes font perdre 1 PV sans défense et terminent le tour |
+
+Buvez les potions depuis le **Sac**. Activez Double lame avant d’attaquer, avec une cible à portée. Les potions non bues suivent le héros entre les quêtes. Les potions de soin fixes des meubles et des missions rendent toujours 4 PV au maximum.
+
+Les richesses et potions quittent la pioche jusqu’à la prochaine quête. Les dangers y retournent immédiatement. Un tirage interrompu reprend sur la même carte, y compris hors ligne. L’animation respecte la préférence de réduction des mouvements de l’appareil.
 ## Les 15 meubles
 
 Touchez un meuble sur le plateau ou choisissez **Fouiller** puis son nom. Examiner sa fiche est gratuit. Le mobilier apparaît à la découverte de la salle. Un meuble occupe une ou deux cases et reste en place après la fouille.

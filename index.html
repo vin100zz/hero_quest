@@ -591,6 +591,61 @@ body .hq .end{min-height:44px;font-size:17px;padding:6px 8px 10px}
  .hq .window:has(.discovery,.relic) .note,.hq .window:has(.relic) .inset .line{font-size:14px}
  .hq .window:has(.relic) .title{font-size:17px}
 }
+/* Pioche de la Crypte */
+.hq .dice-row.many:has(.die-stage:nth-child(8)){display:grid;grid-template-columns:repeat(5,max-content);gap:14px 10px;padding-block:6px}
+.hq .deck-link{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:44px;background:#282054;border-radius:14px;color:#ffe690;box-shadow:inset 0 2px 3px #170f38}
+.hq .deck-link svg:first-child{width:32px;height:32px}
+.hq .deck-link svg:last-child{width:18px;filter:brightness(0) invert(1)}
+.hq .gold{--hue:#f8ad39;--shade:#a34518}
+.hq .tonic{--hue:#77ffdd;--shade:#127182}
+.hq .roamer{--hue:#fc8197;--shade:#9e2155}
+.hq .trap{--hue:#d5a5ff;--shade:#5a288d}
+.hq .draw-scene{position:relative;margin:3px auto 6px;width:min(100%,264px);perspective:950px}
+.hq .draw-flip{position:relative;transform-style:preserve-3d}
+.hq .draw-back,.hq .draw-face{backface-visibility:hidden;border-radius:19px;border:3px solid #210f34;box-shadow:inset 0 0 0 4px #ffda7c,inset 0 0 0 6px #9f6135,0 6px 0 #21143b,0 12px 17px -5px #100933be}
+.hq .draw-back{position:absolute;inset:0;display:grid;place-items:center;transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#50299188 0 9px,transparent 9px 18px),repeating-linear-gradient(-45deg,#8257bd 0 9px,#60369b 9px 18px)}
+.hq .draw-back div{display:grid;place-items:center;width:48%;aspect-ratio:1;transform:rotate(45deg);border:4px double #ffe08d;border-radius:18%;background:#342465;box-shadow:0 0 0 5px #391656,0 0 0 8px #f4b352}
+.hq .draw-back svg{width:82%;height:82%;transform:rotate(-45deg)}
+.hq .draw-face{position:relative;overflow:hidden;padding:10px;display:grid;grid-template-rows:auto auto 1fr;background:linear-gradient(155deg,var(--shade),#28163e)}
+.hq .draw-label{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 0;color:#fff4d0;letter-spacing:.7px;font-size:13px;text-transform:uppercase;text-shadow:0 2px 0 #170f3888}
+.hq .draw-art{display:grid;place-items:center;position:relative;height:clamp(113px,20svh,164px);background:radial-gradient(closest-side,var(--hue),transparent),repeating-conic-gradient(#ffffff0e 0deg 12deg,transparent 12deg 24deg);mask-image:radial-gradient(ellipse,#000 59%,transparent 73%)}
+.hq .draw-art:before,.hq .draw-art:after{content:"✦";position:absolute;color:#fff5a9;font-size:28px;left:19%;top:20%;text-shadow:4px 49px #fff9}
+.hq .draw-art:after{left:73%;top:12%;font-size:20px;text-shadow:6px 58px white}
+.hq .draw-art>*,.hq .deck-row>div>*{width:100%;height:100%;aspect-ratio:1;filter:drop-shadow(0 4px 0 #2b113958)}
+.hq .draw-art>*{position:absolute;width:auto;height:73%}
+.hq .brew{display:block;position:relative}
+.hq .draw-art>.brew{position:absolute;height:74%;width:auto;inset:13% auto auto 50%;transform:translateX(-50%)}
+.hq .brew svg{width:100%;height:100%}
+.hq .brew.guard>svg{filter:hue-rotate(235deg)}
+.hq .brew.might>svg{filter:hue-rotate(55deg)}
+.hq .brew.fury>svg{filter:hue-rotate(-70deg)}
+.hq .brew i{position:absolute;width:37%;height:37%;top:45%;left:32%}
+.hq .draw-body{display:grid;align-content:center;gap:6px;min-height:108px;padding:12px 9px 14px;background:linear-gradient(#fff6d8,#ffdda0);box-shadow:inset 0 -3px #ecaa62,0 -2px #321432;border-radius:10px;color:#351933;text-shadow:none;font-size:16px;line-height:1.2}
+.hq .draw-body b{color:#762642;font-size:clamp(20px,5.7cqw,23px);line-height:1.04;letter-spacing:-.6px}
+.hq .draw-status{color:#ffebac;font-size:15px}
+.hq .deck-row{display:flex;align-items:center;gap:12px;text-align:left;background:#241e51;border-radius:14px;padding:8px 10px;border-left:4px solid var(--hue);line-height:1.16}
+.hq .deck-row>div{flex:none;width:42px;height:42px;border-radius:9px;background:radial-gradient(var(--hue),var(--shade))}
+.hq .deck-row b{font-size:16px;color:var(--hue)}
+.hq .deck-row small{display:block;font-size:14px;margin-top:3px}
+.hq .deck-row.drawn{filter:grayscale(.85);opacity:.8}
+@keyframes hq-draw{
+ 0%{transform:translate(-23%,25%) rotateZ(-14deg) rotateY(180deg) scale(.5)}
+ 28%{transform:translate(-4%,-1%) rotateZ(-6deg) rotateY(180deg) scale(.91)}
+ 74%{transform:translateY(-2%) rotateZ(2deg) rotateY(-12deg) scale(1.02)}
+ 100%{transform:rotateY(0deg)}
+}
+@keyframes hq-shine{from{transform:translateX(-80%) rotate(18deg)}to{transform:translateX(80%) rotate(18deg)}}
+@keyframes hq-reveal{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .hq .draw-flip{animation:hq-draw .86s ease-in-out both}
+ .hq .draw-face:after{content:"";position:absolute;inset:-50%;background:linear-gradient(90deg,transparent 41%,#fff6 50%,transparent 59%);animation:hq-shine .48s .5s both;pointer-events:none}
+ .hq .draw-status,.hq .draw-status+.end{animation:hq-reveal .24s .55s both}
+}
+@container(max-width:355px){
+ .hq .draw-label{font-size:12px}
+ .hq .draw-body{font-size:15px}
+ .hq .window:has(.deck-link){gap:8px}
+}
 </style>
 <script>
 (()=>{
@@ -644,6 +699,10 @@ window.addEventListener('online',()=>offlineReady?updateAppStatus():prepareOffli
 window.addEventListener('offline',updateAppStatus);
 prepareOffline();
 const shapes={
+ diadem:'<path fill="#ffb521" d="M3 11l12 9 9-16 9 16 12-9-5 27Q24 44 8 38Z"/><path d="M9 33q15 4 30 0M12 25l-3-7m27 7 3-7" stroke="#fff195"/><path fill="#ff4381" d="M24 13l7 10-7 9-7-9Z"/><path d="M23 20l-2 3" stroke="#ffdfef"/>',
+ necklace:'<path d="M6 6Q1 28 24 31 47 28 42 6" stroke-width="8"/><path d="M6 6Q1 28 24 31 47 28 42 6" stroke="#ffe05a" stroke-width="4"/><g fill="#6efbff"><circle cx="7" cy="16" r="4"/><circle cx="41" cy="16" r="4"/><path d="M24 20l10 12-10 13-10-13Z"/></g><path stroke="#fff" d="M24 26l-4 6" />',
+ quarrel:'<path stroke-width="9" d="M9 39 34 14"/><path stroke="#f6af56" stroke-width="4" d="M9 39 34 14"/><path fill="#cdf8ff" d="M17 11l28-8-7 28-6-12Z"/><path fill="#fd4856" d="M4 35l12-12v9h9L13 44H4Z"/><path stroke="#fff" d="M29 12l9-3"/>',
+ deck:'<g transform="rotate(-12 24 24)"><rect x="5" y="6" width="31" height="38" rx="5" fill="#fff1bc"/></g><g transform="rotate(10 24 24)"><rect x="12" y="3" width="30" height="40" rx="5" fill="#8054cf"/><path fill="#ffdf65" d="M27 8l4 10 7 5-7 5-4 10-4-10-7-5 7-5Z"/><circle cx="27" cy="23" r="4" fill="#56ede2"/></g>',
  flask:'<path fill="#d79745" d="M17 3h14v11H17Z"/><path fill="#b9fbff" d="M14 10h20v6l-4 2q20 25-6 26T18 18l-4-2Z"/><path fill="#159cb8" d="M12 29q4-6 12 0t12 0q1 12-12 12T12 29Z"/><path stroke="white" d="M17 33q4 5 10 2"/>',
  moor:'<circle cx="24" cy="10" r="7" fill="#ffda59"/><path fill="#7ce7ff" d="M20 17h8v4h7v6h-7v9l8-5-3-3 11-2-2 12-3-2-15 9L9 36l-3 2-2-12 11 2-3 3 8 5v-9h-7v-6h7Z"/>',
  prism:'<path fill="#ad86ff" d="M24 3 45 38 25 45 3 35Z"/><path fill="#71ebfe" d="M24 3 3 35l23-5 19 8Z"/><path fill="#fff9af" d="m24 3 2 27-23 5Z"/><path d="m26 30-1 15"/>',
@@ -944,7 +1003,65 @@ const hazards=new Map([
  [16,14,'spear'],[12,15,'pit']
 ].map(([x,y,type])=>[id(x,y),type]));
 for(const f of furniture)if(f.trap)hazards.set(f.at,'chest');
-const makeDeck=()=>[10,10,15,20,20,25,30,40,50, ...Array(5).fill('heal'),...Array(5).fill('roamer'),...Array(3).fill('dart'),...Array(2).fill('gas')];
+const legacyDeck=()=>[10,10,15,20,20,25,30,40,50, ...Array(5).fill('heal'),...Array(5).fill('roamer'),...Array(3).fill('dart'),...Array(2).fill('gas')];
+// La pioche est un ensemble de cartes physiques. L’identifiant enregistré
+// reste stable même si le nom ou l’ordre d’affichage change.
+const tonics={
+ tide:{name:'Eau de marée',icon:'heart',text:'Lance 1 dé rouge et récupère autant de PV, même à 0 PV.'},
+ might:{name:'Force du ressac',icon:'sword',text:'+2 dés pour ta prochaine attaque avec une arme ou à mains nues.'},
+ guard:{name:'Peau de nacre',icon:'shield',text:'+2 dés pour ton prochain jet de défense.'},
+ fury:{name:'Double lame',icon:'hatchet',text:'Attaque deux fois ce tour. Tu peux changer de cible.'}
+};
+const treasures=[
+ {id:'purse',name:'Bourse du mousse',gold:15,icon:'coins'},
+ {id:'toll',name:'Péage du pont',gold:15,icon:'coins'},
+ {id:'wages',name:'Solde du pilote',gold:25,icon:'chest'},
+ {id:'bounty',name:'Prime de sauvetage',gold:25,icon:'coins'},
+ {id:'glass',name:'Verre de lune',gold:35,icon:'gem'},
+ {id:'opal',name:'Opale des récifs',gold:35,icon:'prism'},
+ {id:'crown',name:'Diadème du large',gold:50,icon:'diadem'},
+ {id:'chain',name:'Collier des îles',gold:50,icon:'necklace'},
+ {id:'spring',name:'Source de corail',tonic:'tide'},
+ {id:'dew',name:'Rosée des quais',tonic:'tide'},
+ {id:'rain',name:'Pluie du large',tonic:'tide'},
+ {id:'surge',name:'Force du ressac',tonic:'might'},
+ {id:'pearl',name:'Peau de nacre',tonic:'guard'},
+ {id:'twins',name:'Double lame',tonic:'fury'},
+ {id:'wake',name:'Un pas dans ton dos',roamer:true},
+ {id:'patrol',name:'Patrouille de nuit',roamer:true},
+ {id:'whistle',name:'Coup de sifflet',roamer:true},
+ {id:'watch',name:'Relève du guet',roamer:true},
+ {id:'shadow',name:'Ombre à la porte',roamer:true},
+ {id:'echo',name:'Écho de bottes',roamer:true},
+ {id:'string',name:'Corde tendue',icon:'quarrel',trap:'Une flèche jaillit du mur.'},
+ {id:'bolt',name:'Carreau caché',icon:'quarrel',trap:'Un carreau te frappe au bras.'},
+ {id:'slab',name:'Dalle instable',icon:'pit',trap:'Le sol se dérobe sous tes pieds.'},
+ {id:'plank',name:'Plancher vermoulu',icon:'pit',trap:'Une planche cède sous ton poids.'}
+].map((c,i)=>({...c,number:String(i+1).padStart(2,'0'),type:c.gold?'gold':c.tonic?'tonic':c.roamer?'roamer':'trap',
+ icon:c.icon||(c.tonic?'potion':'dread')}));
+const treasureById=new Map(treasures.map(c=>[c.id,c]));
+const makeDeck=()=>treasures.map(c=>c.id);
+const ordinary=c=>!!(c.gold||c.tonic);
+const validTonics=a=>a===undefined||Array.isArray(a)&&a.every(k=>typeof k==='string'&&Object.hasOwn(tonics,k));
+function validDeck(deck){
+ if(!Array.isArray(deck))return false;
+ if(deck.every(id=>treasureById.has(id))){
+   return new Set(deck).size===deck.length&&treasures.every(c=>ordinary(c)||deck.includes(c.id));
+ }
+ const old=legacyDeck();
+ for(const key of deck){
+   const i=old.indexOf(key);
+   if(i<0)return false;
+   old.splice(i,1);
+ }
+ return old.every(k=>typeof k==='number'||k==='heal');
+}
+function upgradeDeck(deck){
+ if(treasureById.has(deck[0]))return deck;
+ // Les 14 anciennes récompenses ont chacune une place, les dangers restent en jeu.
+ const old=legacyDeck(),next=makeDeck();
+ return deck.map(k=>{const i=old.indexOf(k);old[i]=null;return next[i]});
+}
 function cardIndex(size){
  const bytes=new Uint8Array(1),limit=256-256%size;
  do{crypto.getRandomValues(bytes)}while(bytes[0]>=limit);
@@ -967,7 +1084,7 @@ function bestiary(game){
  }
 }
 const initial=(hero=0)=>({version:5,hero,pos:[id(12,9),-1,-1,-1,id(14,6),id(11,4)],life:[heroes[hero].hp,0,0,0,1,1],round:1,steps:0,movement:null,pending:[],act:true,mode:'idle',crystal:false,log:[heroes[hero].name+' entre dans la crypte.'],seen:zone.flatMap((z,i)=>z===21?[i]:[]),open:[],met:[],
- gold:0,potions:0,tools:false,gear:kitFor(hero),deck:makeDeck(),looted:[],secrets:[],known:[],spent:[],pits:[],rubble:[],forceEnd:false,escape:[],order:null});
+ gold:0,potions:0,tonics:[],boons:[],tools:false,gear:kitFor(hero),deck:makeDeck(),looted:[],secrets:[],known:[],spent:[],pits:[],rubble:[],escape:[],forceEnd:false,order:null});
 // Les Cloches d’ambre. Les salles suivent l’ordre de zones. Un adversaire
 // est défini par son type, sa salle et les sorts propres à cette rencontre.
 // Un objectif de combat désigne l’index de la figurine dans le groupe initial.
@@ -1069,7 +1186,7 @@ function validRelics(game){
    return typeof k==='string'&&r?.index<book.count&&!!(r.auto||r.use);
  });
 }
-const possessions=({gold,potions,tools,gear,relics})=>({gold,potions,tools,gear:JSON.parse(JSON.stringify(gear)),relics:freshRelics(relics?.count)});
+const possessions=({gold,potions,tools,gear,relics,tonics=[]})=>({gold,potions,tools,tonics:[...tonics],gear:JSON.parse(JSON.stringify(gear)),relics:freshRelics(relics?.count)});
 function chapterSetup(game,index){
  const q=campaign[index];
  game.chapter=index;game.entry=possessions(game);
@@ -1085,7 +1202,7 @@ function validChapter(game){
  if(game.chapter===undefined)return game.entry===undefined;
  const q=campaign[game.chapter],base=game.entry;
  return Number.isInteger(game.chapter)&&!!q&&!!base?.gear&&validGear({...base,hero:game.hero})
-   &&[base.gold,base.potions].every(v=>Number.isSafeInteger(v)&&v>=0)&&typeof base.tools==='boolean'
+   &&[base.gold,base.potions].every(v=>Number.isSafeInteger(v)&&v>=0)&&typeof base.tools==='boolean'&&validTonics(base.tonics)
    &&!!game.terror&&q.foes.every(([kind],i)=>game.kinds?.[i]===kind);
 }
 const btn=(a,t,c='',alt='')=>'<button type="button" class="cursor-interaction '+c+'" data-do="'+a+'"'+(alt?' aria-label="'+alt+'"':'')+'>'+t+'</button>';
@@ -1103,18 +1220,18 @@ function validGame(data){
   const natural=n=>Number.isSafeInteger(n)&&n>=0;
   const cell=p=>natural(p)&&p<W*H;
   const safeText=t=>typeof t==='string'&&!/[<>]/.test(t);
-  const roll=a=>all(a,v=>natural(v)&&v>=1&&v<=6)&&a.length<=7;
+  const roll=a=>all(a,v=>natural(v)&&v>=1&&v<=6)&&a.length<=10;
   const movement=a=>roll(a)&&[1,2,4].includes(a.length);
   const actor=n=>n===0||natural(n)&&n>=4&&n<data.pos.length;
   const validEvent=r=>{
     if(r?.kind==='move')return movement(r.values);
     if(r?.kind==='magic')return roll(r.values)&&[r.title,r.summary,r.detail,r.label].every(safeText);
     if(r?.kind==='test')return roll(r.values)&&[r.title,r.summary,r.detail].every(safeText);
-    if(r?.kind==='card')return [r.title,r.detail,r.icon].every(safeText)&&Object.hasOwn(shapes,r.icon);
+    if(r?.kind==='card')return [r.title,r.detail,r.icon].every(safeText)&&Object.hasOwn(shapes,r.icon)
+      &&(r.draw===undefined||treasureById.has(r.draw));
     return r?.kind==='combat'&&actor(r.attacker)&&actor(r.defender)&&roll(r.attack)&&roll(r.defence)
       &&[r.before,r.after,r.hits,r.blocks,r.damage].every(natural);
   };
-  const cards=makeDeck();
   const terror=data.terror;
   const validRoster=()=>!terror&&data.kinds===undefined||
     terror&&all(data.kinds,k=>natural(k)&&k>=4&&k<=11)&&data.kinds.length===data.pos.length-4
@@ -1134,7 +1251,9 @@ function validGame(data){
     &&all(data.met,n=>n!==0&&actor(n))&&(data.order===null||all(data.order,actor))
     &&['seen','known','spent','pits','rubble','escape'].every(key=>all(data[key],cell))
     &&['open','secrets','looted'].every(key=>all(data[key],natural))
-    &&all(data.deck,c=>cards.includes(c))&&validBook(data)&&validRelics(data);
+    &&validDeck(data.deck)&&validTonics(data.tonics)
+    &&(data.boons===undefined||all(data.boons,k=>['might','guard','fury','again'].includes(k))&&new Set(data.boons).size===data.boons.length)
+    &&validBook(data)&&validRelics(data);
 }
 function createSlot(key){
   let current=null,stamp='',warning='';
@@ -1183,7 +1302,7 @@ function setup(el,device){
  const learned=()=>spellList(s.magic?.groups||[]);
  const remaining=()=>learned().filter(k=>!s.magic.used.includes(k));
  const rescue=()=>s.act?remaining().filter(k=>spells[k].heal):[];
- const lastChance=()=>!s.declined&&(s.potions||rescue().length||charged('medal'));
+ const lastChance=()=>!s.declined&&(s.potions||s.tonics.includes('tide')||rescue().length||charged('medal'));
  const hero=()=>heroes[s.hero??0];
  const kindOf=n=>s.kinds?.[n-4]??(n===5?5:4);
  const monster=n=>profiles[kindOf(n)];
@@ -1388,6 +1507,7 @@ function setup(el,device){
    if(validGame(data)){
      s=data;hasGame=true;selected=s.hero??0;
      s.gear??=kitFor(selected,s.terror?.used.includes('rust'));
+     s.deck=upgradeDeck(s.deck);s.tonics??=[];s.boons??=[];
      // Rattacher les anciens pièges de coffre au meuble de leur salle.
      for(const key of ['known','spent'])s[key]=[...new Set(s[key].map(p=>oldLocks.get(p)??p))];
      s.relics??=freshRelics(discoveries(s));
@@ -1585,6 +1705,7 @@ function setup(el,device){
  }
  function consumeAction(){
    s.act=false;
+   clearBoon('fury');
    if(s.movement&&s.steps<sum(s.movement))s.steps=0;
    s.mode=s.steps?'walk':'idle';
  }
@@ -1678,23 +1799,54 @@ function setup(el,device){
    s.gold+=gold;result(f.name,'+'+gold+' pièces d’or.','coins');
  }
  function drawTreasure(){
-   const i=cardIndex(s.deck.length),card=s.deck[i];
-   if(typeof card==='number'||card==='heal')s.deck.splice(i,1);
-   if(typeof card==='number'){
-     s.gold+=card;result('Bourse d’or','+'+card+' pièces. Total en sac · '+s.gold+'.','coins');
-   }else if(card==='heal'){
-     s.potions++;result('Potion de soin','Range-la dans ton sac. Elle restaure jusqu’à 4 PV.','potion');
-   }else if(card==='roamer'){
+   const i=cardIndex(s.deck.length),card=treasureById.get(s.deck[i]);
+   if(ordinary(card))s.deck.splice(i,1);
+   const revealCard=detail=>{
+     result(card.name,detail,card.icon);
+     s.pending.at(-1).draw=card.id;
+   };
+   if(card.gold){
+     s.gold+=card.gold;
+     revealCard('+'+card.gold+' pièces d’or · '+s.gold+' en sac');
+   }else if(card.tonic){
+     s.tonics.push(card.tonic);
+     revealCard(tonics[card.tonic].text);
+   }else if(card.roamer){
      const hero=s.pos[0],slots=graph[hero].filter(p=>empty(p)&&through(hero,p));
-     // When surrounded, place it on the nearest free square in the room.
      const p=slots[0]??[...location()].filter(empty).sort((a,b)=>distance(a,hero)-distance(b,hero))[0];
-     if(p===undefined){result('Passage bloqué','Aucune place pour le monstre errant.','shield');return}
+     if(p===undefined){revealCard('Aucune place pour le monstre errant.');return}
      const n=spawn(quest()?.roamer??4,p);
-     result('Monstre errant !',monster(n).name+(slots.length?' · Attaque immédiate.':' · Surgit à proximité.'),'sword');
+     revealCard(monster(n).name+(slots.length?' · Attaque immédiate !':' · Surgit à proximité sans attaquer.'));
      if(slots.length)resolveCombat(n,0);
    }else{
-     hurt(1);result(card==='gas'?'Gaz toxique':'Fléchette cachée',hero().name+' perd 1 PV sans défense.','warn');
+     hurt(1);s.forceEnd=true;s.steps=0;s.mode='idle';
+     revealCard(card.trap+' −1 PV sans défense. Fin du tour.');
    }
+ }
+ const boosted=k=>s.boons.includes(k);
+ const clearBoon=k=>{s.boons=s.boons.filter(v=>v!==k)};
+ const canStrike=()=>s.act||boosted('again');
+ function tonicBlock(k){
+   if(!s.tonics.includes(k)||camp())return 'Indisponible';
+   if(boosted(k))return 'Effet déjà actif';
+   if(k==='tide'&&s.life[0]===maxLife(0))return 'Vie au maximum';
+   if(k==='fury'&&(!s.act||!targets().length))return s.act?'Aucune cible à portée':'Action déjà utilisée';
+   if(k==='might'&&afflicted('fear'))return 'Sous l’effet de Peur';
+   return '';
+ }
+ function drinkTonic(k){
+   if(tonicBlock(k))return;
+   s.tonics.splice(s.tonics.indexOf(k),1);
+   const t=tonics[k];
+   if(k==='tide'){
+     const before=s.life[0],value=d6();
+     s.life[0]=Math.min(maxLife(0),before+value);
+     magicRoll(0,t.name,[value],'+'+(s.life[0]-before)+' PV',hero().name+' · '+s.life[0]+' / '+maxLife(0)+' PV');
+   }else{
+     s.boons.push(k);
+     result(t.name,t.text,t.icon);
+   }
+   afterEffects();
  }
  const distance=(a,b)=>Math.abs(X(a)-X(b))+Math.abs(Y(a)-Y(b));
  const direction=(from,to)=>({1:'Est','-1':'Ouest',26:'Sud','-26':'Nord'})[to-from];
@@ -1882,8 +2034,8 @@ function setup(el,device){
    if(hasEffect('courage')&&!visibleEnemies().length){unbind('courage');log('Courage se dissipe.')}
  }
  const bane=n=>!!(n&&owns('spur')&&held()&&!afflicted('fear')&&monster(n).undead);
- const attackDice=n=>afflicted('fear')?1:(held()?.attack||1)+(hasEffect('courage')?2:0)+Number(bane(n));
- const defenceDice=()=>hero().defence+s.gear.worn.reduce((v,k)=>v+(equipment[k].defence||0),0)+(hasEffect('skin')?1:0);
+ const attackDice=n=>afflicted('fear')?1:(held()?.attack||1)+(hasEffect('courage')?2:0)+Number(bane(n))+(boosted('might')?2:0);
+ const defenceDice=()=>hero().defence+s.gear.worn.reduce((v,k)=>v+(equipment[k].defence||0),0)+(hasEffect('skin')?1:0)+(boosted('guard')?2:0);
  function woundEnemy(n,damage){
    s.life[n]=Math.max(0,s.life[n]-damage);
    if(s.life[n])return;
@@ -1899,7 +2051,9 @@ function setup(el,device){
    const r=combat(attacker,defender,genie?0:+s.pits.includes(s.pos[attacker]),sleeping?(defender===0?player.defence:foe.defence):+s.pits.includes(s.pos[defender]),player,foe);
    if(genie)r.genie=true;
    if(sleeping)r.asleep=true;
+   if(defender===0&&r.defence.length)clearBoon('guard');
    if(attacker===0&&!genie){
+     clearBoon('might');
      unbind('courage');
      if(held()?.throwable&&!contact(defender)){log(weapon()+' lancée et perdue.');loseWeapon()}
    }
@@ -2055,6 +2209,7 @@ function setup(el,device){
    }
  }
  function opponents(){
+   clearBoon('again');clearBoon('fury');
    if(!s.order){
      if(afflicted('command')&&!afflicted('sleep')&&!afflicted('cloud'))controlledMove();
      s.order=enemies();
@@ -2166,7 +2321,7 @@ function setup(el,device){
  function packStats(){
    const penalty=camp()?0:+s.pits.includes(s.pos[0]);
    const attack=camp()?held()?.attack||1:attackDice()-penalty;
-   const defence=defenceDice()-(camp()&&hasEffect('skin')?1:penalty);
+   const defence=defenceDice()-(camp()?Number(hasEffect('skin'))+2*Number(boosted('guard')):penalty);
    return '<div class="pack-stats">'+[['sword','Attaque',attack],['shield','Défense',defence],['boot','Marche',moveDice()+'D6']].map(([icon,label,v])=>'<span>'+ico(icon)+label+' '+v+'</span>').join('')+'</div>';
  }
  function shopPage(){
@@ -2251,12 +2406,37 @@ function setup(el,device){
  function discoveryPanel(r){
    return '<div class="discovery">'+ico(r.key)+'<span><small>Artefact découvert</small>'+r.name+'</span></div>'+note(r.text);
  }
+ const treasureLabels={gold:'Richesse',tonic:'Potion',trap:'Piège',roamer:'Monstre errant'};
+ function treasureArt(c){
+   if(c.roamer)return pawn(quest()?.roamer??4);
+   if(!c.tonic)return ico(c.icon);
+   return '<span class="brew '+c.tonic+'">'+ico('potion')+'<i>'+ico(tonics[c.tonic].icon)+'</i></span>';
+ }
+ function drawPanel(event){
+   const c=treasureById.get(event.draw);
+   const tag=c.tonic?tonics[c.tonic].name:treasureLabels[c.type];
+   const status=c.gold?'Or ajouté au sac':c.tonic?'Potion dans le sac':'Carte remise en jeu';
+   const flavor=c.tonic&&c.name===tag?'Potion':tag;
+   return '<div class="draw-scene '+c.type+'"><div class="draw-flip">'+
+     '<div class="draw-back" aria-hidden="true"><div>'+ico('moor')+'</div></div>'+
+     '<div class="draw-face"><div class="draw-label"><span>'+flavor+'</span><span>'+c.number+' / 24</span></div>'+
+     '<div class="draw-art">'+treasureArt(c)+'</div><div class="draw-body"><b>'+c.name+'</b><span>'+event.detail+'</span></div></div></div></div>'+
+     '<div class="draw-status">'+status+' · '+s.deck.length+' en pioche</div>';
+ }
+ function treasureList(){
+   return note(s.deck.length+' cartes en jeu · Les dangers reviennent dans la pioche après chaque tirage.')+
+     '<div class="gear-list treasure-list">'+treasures.map(c=>{
+       const detail=c.gold?'+'+c.gold+' or':c.tonic?tonics[c.tonic].text:c.trap?c.trap+' −1 PV et fin du tour.':profiles[quest()?.roamer??4].name+' · Attaque immédiate si adjacent.';
+       const taken=!s.deck.includes(c.id);
+       return '<div class="deck-row '+c.type+(taken?' drawn':'')+'"><div>'+treasureArt(c)+'</div><span><b>'+c.number+' · '+c.name+'</b><small>'+(taken?'Déjà reçue · ':'')+detail+'</small></span></div>';
+     }).join('')+'</div>';
+ }
  function popup(){
     if(!modal)return '';
     if(modal==='dice'&&s.pending[0].kind!=='card')return dicePopup(s.pending[0]);
     let title='',body='';
     const choice=(key,icon,label,detail,disabled='')=>'<button type="button" class="choice cursor-interaction" data-do="'+key+'"'+(disabled?' disabled':'')+'>'+ico(icon)+'<span><b>'+label+'</b><small>'+(disabled||detail)+'</small></span></button>';
-    const pouch='<div class="pouch"><span>'+ico('coins')+s.gold+' or</span><span>'+ico('potion')+plural(s.potions,'potion')+'</span></div>';
+    const pouch='<div class="pouch"><span>'+ico('coins')+s.gold+' or</span><span>'+ico('potion')+plural(s.potions+s.tonics.length,'potion')+'</span></div>';
     const elementBtn=(g,on,full=false)=>'<button type="button" class="element '+g+'" aria-pressed="'+on+'" data-do="'+(full?'group-':'tab-')+g+'"><span>'+ico(g)+elements[g]+'</span>'+
       (full?'<small>'+spellList([g]).map(k=>spells[k].name).join('<br>')+'</small>':'')+'</button>';
     const curses=s.terror?.effects.length?'<div class="curse">'+s.terror.effects.map(k=>dread[k][0]).join(' · ')+'</div>':'';
@@ -2323,12 +2503,18 @@ function setup(el,device){
     }else if(modal==='dice'){
       const card=s.pending[0];
       title=card.title;
-      if(card.discovery&&owns(card.icon)){
+      if(card.draw){
+        title='Carte Trésor';
+        body=drawPanel(card)+btn('advance',s.pending[1]?.kind==='combat'?'Voir l’attaque':s.forceEnd&&s.life[0]?'Fin du tour':'Continuer','end');
+      }else if(card.discovery&&owns(card.icon)){
         title='Trésor spécial';
         body=discoveryPanel(relicByKey[card.icon])+inset(note(card.detail))+pouch+btn('advance','Ranger dans le sac','end');
       }else{
       body='<div class="reward">'+ico(card.icon)+note(card.detail)+'</div>'+(card.icon==='dread'?stats(0):pouch)+btn('advance',s.pending[1]?.kind==='combat'?'Subir l’attaque':s.forceEnd&&s.pending.length===1?'Fin du tour':'Continuer','end');
       }
+    }else if(modal==='treasures'){
+      title='Cartes Trésor';
+      body=treasureList()+btn('search','Retour à la fouille','bluebtn');
     }else if(modal==='search'){
       title='Fouiller';
       const f=furnishedRoom.get(zone[s.pos[0]]);
@@ -2336,7 +2522,8 @@ function setup(el,device){
        (f?choice('inspect','search',f.name,'Examiner le meuble · Gratuit'):'')+
        choice('loot',crystalReady()?'gem':'chest',crystalReady()?'Récupérer le cristal':'Trésors',crystalReady()?'Les gardiens sont vaincus':'Fouiller toute la salle',searchBlock('loot'))+
        choice('traps','warn','Pièges','Examiner le sol et le mobilier',searchBlock('traps'))+
-       choice('secrets','door','Portes secrètes','Inspecter les murs',searchBlock('secrets'))+pouch;
+       choice('secrets','door','Portes secrètes','Inspecter les murs',searchBlock('secrets'))+
+       btn('treasures',ico('deck')+' Pioche · '+s.deck.length+' / 24 '+ico('next'),'deck-link','Consulter les cartes Trésor')+pouch;
     }else if(modal==='furniture'){
       const f=furnishing.get(info),danger=knownTrap(info),here=f.room===zone[s.pos[0]];
       title=f.name;
@@ -2374,7 +2561,8 @@ function setup(el,device){
       body=note(hero().name+' est à 0 PV. Choisis un soin pour survivre.')+pouch+
         (charged('medal')?choice('revive-medal','medal',relicByKey.medal.name,'Retrouver tous tes PV'):'')+
         rescue().map(k=>choice('rescue-'+k,spells[k].group,spells[k].name,'Récupérer 4 PV · 1 action')).join('')+
-        (s.potions?btn('drink','Boire la potion','end'):'')+btn('decline','Accepter la défaite','bluebtn');
+        (s.tonics.includes('tide')?btn('tonic-tide','Eau de marée · 1 dé','end'):'')+
+        (s.potions?btn('drink','Boire la potion · 4 PV','end'):'')+btn('decline','Accepter la défaite','bluebtn');
     }else if(modal==='pause'){
       title='Pause';
       body=team()+curses+'<div class="inset progress" role="status">'+
@@ -2402,6 +2590,11 @@ function setup(el,device){
       body=pouch+packStats()+
         (quest()||s.relics?.count?btn('relics',ico('bell')+'Artefacts · '+s.relics.count+' / '+relics.length,'bluebtn reliquary'):'')+
         '<div class="gear-list">'+
+        (!camp()&&s.boons.length?note(s.boons.map(k=>k==='again'?'Seconde attaque disponible':tonics[k].name+' · actif').join('<br>')):'')+
+        [...new Set(s.tonics)].map(k=>{
+          const t=tonics[k],label=t.name+' × '+s.tonics.filter(v=>v===k).length;
+          return camp()?inset(row(label,'En réserve')):choice('tonic-'+k,t.icon,'Boire · '+label,t.text,tonicBlock(k));
+        }).join('')+
         (!held()?'<div class="shop-note">Mains nues · 1 dé</div>':'')+owned.map(k=>gearRow(k,false)).join('')+
         (!camp()&&s.potions?choice('drink','potion','Boire une potion',s.life[0]+' / '+maxLife(0)+' PV · Soin +4',s.life[0]===maxLife(0)?'Vie au maximum':''):'')+
         (!camp()&&s.magic?choice('book','book','Grimoire',plural(remaining().length,'sort')+' sur '+learned().length):'')+
@@ -2477,13 +2670,13 @@ function setup(el,device){
     const single=moveDice()===1&&!hasEffect('wind');
     const ready=btn('walk','<span class="pair">'+ico('die')+(single?'':ico('die'))+'</span>Lancer '+(single?'le dé':'les dés')+ico('next'),'roll-now','Lancer les dés de déplacement');
     const guide=moving('rockWalk')?'✦ Traverser un mur':moving('mist')?'Voile de brume actif':s.open.length?'Choisis une case marquée':'Touche une porte dorée';
-    const hint=msg?band('book',msg,s.act?'Action disponible':'Action utilisée'):s.mode==='attack'?band('sword','Choisis une cible','Ennemi en rouge'):!s.movement?ready:s.steps?band('die',remaining,guide):s.act?band('sword','Action disponible','Choisis une action'):band('ok','Actions terminées','Finis ton tour');
+    const hint=msg?band('book',msg,s.act?'Action disponible':'Action utilisée'):s.mode==='attack'?band('sword','Choisis une cible','Ennemi en rouge'):boosted('again')?band('sword','Seconde attaque','Choisis une cible'):!s.movement?ready:s.steps?band('die',remaining,guide):s.act?band('sword','Action disponible','Choisis une action'):band('ok','Actions terminées','Finis ton tour');
     const cmd=(key,k,t,c,spent)=>btn(key,ico(k)+t,'cmd '+c+(s.mode===key?' selected':'')+(spent?' spent':''));
     const tools='<div class="tools"><div class="counter">'+ico('flag')+'Manche '+s.round+'</div>'+btn('minus','−','tool','Dézoomer')+'<span class="scale"></span>'+btn('plus','+','tool','Zoomer')+btn('home',ico('aim'),'tool','Retrouver '+hero().name)+'</div>';
     const field='<div class="field"><div class="top">'+square('pause','pause','Pause et adversaires')+questHeader()+square('map','map','Voir tout le plateau')+'</div><div class="scene"><div class="room"><div class="lens" role="group" aria-label="Plateau de 26 colonnes par 19 lignes. Glisser pour explorer, zoomer avec la molette ou deux doigts."><div class="world">'+mist+'<div class="tiles">'+tiles+'</div>'+decor+'</div></div>'+tools+(notice?'<div role="status" class="turnlog">'+notice+'</div>':'')+'</div></div></div>';
     const side='<div class="panel"><div class="line desktop"><span class="sub">Adversaires · IA</span>'+btn('journal',ico('book')+' Journal','center','Journal')+'</div><div class="desktop">'+team()+'</div>'+hint+
        btn('who'+a,face(s.hero??0)+'<span class="hero-info"><b>'+nameOf(a)+'</b>'+bar(a)+'</span>'+stats(a),'person',nameOf(a)+', fiche du héros')+
-       '<div class="buttons">'+cmd('walk','boot','Bouger','',!!s.movement&&!s.steps)+cmd('attack','sword','Attaquer','red',!s.act)+cmd('search','search','Fouiller','green',!s.act)+(s.magic?cmd('book','book','Sac / Sorts','violet spellbag',false):cmd('bag','bag','Sac','violet',false))+'</div>'+
+       '<div class="buttons">'+cmd('walk','boot','Bouger','',!!s.movement&&!s.steps)+cmd('attack','sword','Attaquer','red',!canStrike())+cmd('search','search','Fouiller','green',!s.act)+(s.magic?cmd('book','book','Sac / Sorts','violet spellbag',false):cmd('bag','bag','Sac','violet',false))+'</div>'+
        btn('pass','Fin du tour'+ico('next'),'end')+'<div class="foot desktop center">Solo · <span data-offline></span></div></div>';
     const old=el.querySelector(':focus')?.dataset.do;
     el.innerHTML='<div class="game"><div style="display:contents" '+(modal?'inert':'')+'>'+field+side+'</div>'+popup()+'</div>';
@@ -2618,7 +2811,8 @@ function setup(el,device){
      if(key==='revive-medal'&&charged('medal')){
        expend('medal');s.life[0]=maxLife(0);
        result(relicByKey.medal.name,hero().name+' retrouve tous ses PV.','medal');afterEffects();
-     }else if(key.startsWith('rescue-')&&rescue().includes(key.slice(7)))cast(key.slice(7));
+     }else if(key==='tonic-tide')drinkTonic('tide');
+     else if(key.startsWith('rescue-')&&rescue().includes(key.slice(7)))cast(key.slice(7));
      else if(key==='drink')potion();else if(key==='decline'){modal='loss';s.declined=true;s.order=null;s.escape=[]}else return;
      save();render();return;
    }
@@ -2628,6 +2822,7 @@ function setup(el,device){
    msg='';notice='';
    if(key==='close'&&s.life[0]&&!s.crystal){modal=''}
    else if(key==='drink'&&modal==='bag'){potion()}
+   else if(key.startsWith('tonic-')&&modal==='bag'){drinkTonic(key.slice(6))}
    else if(key==='book'&&s.magic){
      if(!s.magic.groups.includes(school))school=s.magic.groups[0];
      modal='book';
@@ -2640,6 +2835,7 @@ function setup(el,device){
      else if(key.startsWith('enemy-')&&spells[spell].target)cast(spell,+key.slice(6));
      else if(key.startsWith('gate-'))cast(spell,null,+key.slice(5));
    }
+   else if(modal==='search'&&key==='treasures'){modal='treasures'}
    else if(modal==='search'&&key==='inspect'&&furnishedRoom.has(zone[s.pos[0]])){
      info=furnishedRoom.get(zone[s.pos[0]]).at;modal='furniture';
    }
@@ -2654,13 +2850,16 @@ function setup(el,device){
    else if(key.startsWith('door')){openDoor(doors.find(d=>d.key===+key.slice(4)))}
    else if(key==='walk'){if(!s.movement)rollMovement();else if(s.steps){s.mode='walk';centerHero()}else msg='Déplacement déjà joué'}
    else if(key==='attack'){
-     if(!s.act)msg='Action déjà jouée';
+     if(!canStrike())msg='Action déjà jouée';
      else if(!targets().length)msg=!enemies().length?'Aucun ennemi':held()?.ranged?'Pas de tir au contact':'Ennemi hors de portée';
      else if(targets().length===1){info=targets()[0];modal='attack'}
      else {s.mode='attack';centerHero()}
    }else if(key==='roll'){
-     if(modal!=='attack'||!s.act||!targets().includes(info))return;
+     if(modal!=='attack'||!canStrike()||!targets().includes(info))return;
+     const twice=boosted('fury');
+     clearBoon('again');
      resolveCombat(a,info);consumeAction();modal='dice';
+     if(twice)s.boons.push('again');
    }else if(key==='search'){
      modal='search';
    }else if(key==='pass'){
@@ -2670,7 +2869,7 @@ function setup(el,device){
       if(!s.seen.includes(v)&&i>=0){msg='Passage bloqué'}
       else if(i<0&&s.seen.includes(v)&&furnishing.has(v)){info=furnishing.get(v).at;modal='furniture'}
       else if(i<=0&&!furnishing.has(v)&&knownTrap(v)&&!(i===0&&s.pits.includes(v))){info=v;modal='hazard'}
-      else if(i>=0){info=i;modal=i>=4&&s.act&&targets().includes(i)?'attack':'who'}
+      else if(i>=0){info=i;modal=i>=4&&canStrike()&&targets().includes(i)?'attack':'who'}
      else if(s.steps&&reach().includes(v)){travel(moves().get(v))}
      else if(v===stairs()&&s.carrying)msg=s.movement?'Escalier hors de portée':'Lance les dés pour sortir';
    }
