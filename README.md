@@ -1,6 +1,6 @@
-# Crypte de cristal
+<a href="https://vin100zz.github.io/hero_quest/"><img src="docs/affiche.jpg" alt="Crypte de cristal" width="100%"></a>
 
-[Jouer sur GitHub Pages](https://vin100zz.github.io/hero_quest/)
+# Crypte de cristal
 
 Un jeu d’exploration de donjon en solo, en français, sur ordinateur et téléphone. Choisissez un héros, affrontez les gardiens de la crypte et rapportez le cristal. Ce prototype est un projet non officiel inspiré du jeu de plateau HeroQuest.
 
