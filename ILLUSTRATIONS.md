@@ -1,6 +1,31 @@
-## Ressources des maquettes
+# Illustrations de la Crypte de cristal
 
-L’outil intégré de génération d’images a créé les deux planches originales ci-dessous. Le fichier autonome intègre les versions WebP et la police [Nunito](assets/Nunito-LICENSE.txt). Les icônes de commande ont été dessinées en SVG dans la maquette. Les contours et les couleurs des salles reprennent la disposition de [l’image fournie](assets/plateau.png).
+Les illustrations du jeu sont produites avec l’outil intégré ImageGen, puis regroupées en planches WebP. Les [consignes de génération](assets/peintures/PROMPTS.md) prennent le Diadème du large comme référence. Le plan fourni conserve sa géométrie, ses portes et ses couleurs. Les points des dés rouges sont disposés par le moteur selon le résultat du lancer.
+
+| Fichier | Utilisation | Disposition |
+|---|---|---|
+| [Trésors](assets/peintures/tresors.webp) | Pioche et catalogue | 4 colonnes × 6 rangées, dans l’ordre des cartes |
+| [Dos des cartes](assets/peintures/dos.webp) | Animation de retournement | Ancre sur cuir bleu |
+| [Icônes](assets/peintures/icones.webp) | Commandes, équipement, artefacts, magie, dés de combat et décors | 8 × 10, selon la liste `shapes` |
+| [Petits meubles](assets/peintures/petits-meubles.webp) et [grands meubles](assets/peintures/grands-meubles.webp) | Plateau et fiches | 3 × 1 et 3 × 3, selon la liste `props` |
+| [Héros](assets/peintures/heros.webp) et [monstres](assets/peintures/monstres.webp) | Pions, sélection et combat | Deux planches de 3 × 2 |
+| [Portraits](assets/peintures/portraits.webp) | Fiches du bestiaire et monstre errant de la quête | 4 × 2 |
+| [Accueil](assets/peintures/accueil.webp) et [dalle](assets/peintures/dalle.webp) | Accueil et texture des salles | Images individuelles |
+| [Icône](icons/512.png) | Installation de la PWA | Trois tailles et une variante à masque |
+
+Après modification des planches, lancer `node scripts/illustrations.mjs`, puis changer la version du cache dans `sw.js`. Les images du jeu restent intégrées à `index.html`. Le service worker précache également les icônes d’installation. La commande `node --test tests/*.test.mjs` vérifie la correspondance avec les fichiers du projet.
+
+### [Diadème du large](assets/diademe-du-large.png)
+
+Illustration créée avec l’outil intégré ImageGen à partir de la capture fournie. La carte et la miniature utilisent la septième image de la planche Trésors.
+
+Consigne finale
+
+Repaint the reference crown as a lavish hand-painted fantasy treasure card illustration. Full bleed landscape 3:2. A single magnificent three-pointed gold diadem with a large faceted pink ruby in a diamond-shaped setting, delicate wave engravings and tiny turquoise inlays. Show real volume and rich luminous brushwork, polished golden edges, a glimpse of the inner curve, a magical glint on the gem. A soft pool of warm amber light falls from the upper left on the crown resting on deep midnight-blue velvet in a softly blurred coastal treasure vault. A few golden dust motes. Iconic silhouette, elegant and exquisitely crafted, instantly legible at phone size. Center the entire crown, occupying 58% of the width and at most 72% of height with breathing room on all sides. No text, borders, UI, flat vector shapes, heavy outlines, graphic rays or watermarks.
+
+## Maquettes initiales
+
+Les images de cette section documentent la première version graphique. Les planches ci-dessus sont celles de la version actuelle.
 
 ### [Bestiaire](assets/bestiaire.webp)
 
